@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Join Amara and Daniel for their wedding celebration in the gardens of Cape Town.">
+<meta name="referrer" content="no-referrer"><title>Amara &amp; Daniel — The Garden Letter</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="main.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to invitation</a>
+<header class="topbar"><a class="monogram" href="../" aria-label="Wedding invitation collection">A <span>&amp;</span> D</a><nav aria-label="Invitation navigation"><a href="#story">Our story</a><a href="#celebration">The celebration</a><a href="#details">Guest details</a><a class="nav-rsvp" href="#rsvp">RSVP</a></nav></header>
+<main id="main">
+<section class="hero">
+<div class="hero-copy"><p class="date">Saturday, 16 October 2027 · Cape Town</p><h1>Amara<br><span>&amp;</span> Daniel</h1><p class="welcome">Together with our families, we invite you to share in a day filled with love, good food and the people who mean the most to us.</p><a class="button" href="#rsvp">Respond to our invitation <span aria-hidden="true">↗</span></a></div>
+<div class="hero-art"><img src="assets/garden-illustration.svg" alt="Botanical illustration framing a golden sun over a leafy garden" width="1000" height="1000" fetchpriority="high"><div class="art-caption">A day in the garden</div></div>
+</section>
+<section id="story" class="story section"><div><h2>Love, in the little things</h2><p class="lead">From an unexpected first meeting to a thousand ordinary moments, the best part of our story has always been sharing it.</p></div><div><p>We met on a summer afternoon, when a conversation about books turned into an evening we didn't want to end. Since then we have built a life around slow Sundays, long walks and making room for the people we love.</p><p>This October, we are bringing our favourite people together to celebrate the next chapter. Come as you are, stay a little longer, and make the day yours too.</p></div></section>
+<section id="celebration" class="celebration">
+<div class="section celebration-inner"><div><h2>The celebration</h2><p class="lead">A garden ceremony, a shared table and a night under the stars.</p><p>Saturday, 16 October 2027<br> The Olive Garden Estate, Cape Town</p><a class="text-link" data-calendar href="#details">Save the date <span aria-hidden="true">↓</span></a></div><ol class="schedule"><li><time>14:30</time><div><h3>Arrival &amp; welcome</h3><p>Find your seat and enjoy a welcome drink.</p></div></li><li><time>15:30</time><div><h3>The ceremony</h3><p>Join us in the garden as we exchange our vows.</p></div></li><li><time>16:30</time><div><h3>Garden cocktails</h3><p>Canapés, conversation and photographs.</p></div></li><li><time>18:00</time><div><h3>Dinner &amp; dancing</h3><p>A family-style meal, speeches and the dance floor.</p></div></li></ol></div>
+</section>
+<section id="details" class="section details"><div><h2>Make yourself at home</h2><p class="lead">A few things to help you enjoy the day.</p></div><div class="detail-grid"><article><h3>Getting there</h3><p>Allow extra travel time for the afternoon. Please arrive by 14:30 so everyone can be seated before the ceremony. Parking will be available at the venue.</p></article><article><h3>What to wear</h3><p>Garden formal. Natural tones and comfortable shoes work beautifully on the lawn. We recommend a light layer for the evening.</p></article><article><h3>Our gift to each other</h3><p>Your company is more than enough. If you would like to celebrate with a gift, a handwritten note is always welcome.</p></article><article><h3>Food and accessibility</h3><p>Let us know about dietary requirements or accessibility needs in your RSVP so we can plan thoughtfully.</p></article></div></section>
+<section class="section faq"><div><h2>Good to know</h2><p>Everything else you might be wondering.</p></div><div class="questions"><details><summary>Can I bring a guest?</summary><p>Please refer to your invitation. If your invitation includes a guest, select two attendees in your RSVP.</p></details><details><summary>What if it rains?</summary><p>The wedding will go ahead with a covered celebration area. Bring a layer and enjoy the day with us.</p></details><details><summary>When is the RSVP deadline?</summary><p>Kindly respond by 18 September 2027 to help us finalise arrangements.</p></details><details><summary>Can I take photographs?</summary><p>We would love an unplugged ceremony. Please take as many photographs as you wish afterwards.</p></details></div></section>
+<section id="rsvp" class="rsvp section" data-rsvp><div><h2>Will you celebrate with us?</h2><p class="lead">Kindly respond by 18 September 2027.</p><p>Prepare your response and share it with your hosts.</p></div><div class="form-area">
+<form>
+<label for="name">Your full name</label><input id="name" name="name" maxlength="100" autocomplete="name" required placeholder="Full name">
+<fieldset><legend>Will you be attending?</legend><label class="radio"><input type="radio" name="attendance" value="accept" required> Joyfully accepts</label><label class="radio"><input type="radio" name="attendance" value="decline" required> Regretfully declines</label></fieldset>
+<div data-guest-details hidden><label for="guests">Number attending</label><select id="guests" name="guests" disabled><option value="1">One person</option><option value="2">Two people</option></select><label for="dietary">Dietary or accessibility requirements (optional)</label><textarea id="dietary" name="dietary" rows="3" maxlength="250" disabled placeholder="Anything we should know?"></textarea></div>
+<button class="button" type="submit">Review RSVP <span aria-hidden="true">↗</span></button>
+</form>
+<div data-review hidden tabindex="-1"><h3>Your RSVP</h3><label for="rsvp-text">Review your response</label><textarea id="rsvp-text" data-rsvp-text readonly rows="7"></textarea><div class="review-actions"><button class="button" data-copy type="button">Copy RSVP</button><button class="text-link" data-edit type="button">Edit response</button></div></div>
+<p data-feedback role="status" aria-live="polite"></p>
+</div></section>
+</main>
+<footer><p>With love, Amara &amp; Daniel</p><a href="../">Discover more invitation designs <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
