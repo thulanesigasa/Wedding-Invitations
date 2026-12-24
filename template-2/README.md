@@ -1,0 +1,56 @@
+# Coastal Vows
+
+![Next.js](https://img.shields.io/badge/Next.js-16.5-App_Router?style=flat-square&logo=nextdotjs&logoColor=white&color=000000)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Template](https://img.shields.io/badge/Template-02-214d67?style=flat-square)
+
+Coastal Vows is a standalone, modern wedding invitation inspired by the South African coastline. Nia and Luca's invitation combines a chalk-blue horizon, sand and ocean colors, custom sailboat and shoreline artwork, and locally bundled Manrope and Newsreader typography.
+
+## Features
+
+- Horizon-led invitation, story, four-part wedding itinerary, travel and guest guidance, FAQ and RSVP.
+- Local calendar file export with matching event dates.
+- Accessible, responsive RSVP review and copy workflow; no backend, guest-data storage or automatic transmission.
+- Responsive desktop and phone layouts, keyboard navigation, reduced-motion support, local vector art and fonts.
+- Strict TypeScript, dependency lockfile, static export and route-specific Content Security Policy.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/app/` | Root route, metadata, application layout, icon and global styles |
+| `src/features/coastal-vows/` | Template-specific React composition, content and scoped styles |
+| `src/components/` | RSVP form, calendar download and vector icon |
+| `src/lib/` | Typed RSVP formatting and iCalendar serialization |
+| `public/templates/coastal-vows/` | Original shoreline artwork |
+| `scripts/` | Production security-header generator and local preview |
+| `tests/` | Project, RSVP and calendar tests |
+| `docs/` | Security and privacy guidance |
+
+## Technology stack
+
+Next.js App Router, React, strict TypeScript, CSS, Fontsource variable Manrope and Newsreader (SIL Open Font License), local SVG, Node.js 22.18+ and npm. Fully independent static production export, no backend.
+
+## Run locally
+
+Prerequisite: Node.js 22.18 or newer. From this directory:
+
+```bash
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+For production validation:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run preview
+npm audit --omit=dev --audit-level=high
+```
+
+The export is in `out/`. See [Security and privacy](docs/SECURITY.md) for required response headers. Design follows the [six-source collection standards](../AGENTS.md). All people, venue details and event arrangements are fictional and customizable.
