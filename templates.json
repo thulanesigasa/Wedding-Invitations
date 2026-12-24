@@ -7,7 +7,7 @@
       "path": "template-1/",
       "description": "An intimate botanical celebration, with olive ink, warm ivory and a quiet editorial rhythm.",
       "status": "complete",
-      "image": "/templates/garden-letter/garden-illustration.svg"
+      "image": "template-1/public/templates/garden-letter/garden-illustration.svg"
     }
   ]
 }

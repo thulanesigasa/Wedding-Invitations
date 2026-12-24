@@ -7,7 +7,7 @@ import './style.css';
 export default function GardenLetter() {
  return <div className="garden-letter">
   <a className="skip" href="#main">Skip to invitation</a>
-  <header className="topbar"><a className="monogram" href="/" aria-label="Wedding invitation collection">A <span>&amp;</span> D</a><nav aria-label="Invitation navigation"><a href="#story">Our story</a><a href="#celebration">The celebration</a><a href="#details">Guest details</a><a className="nav-rsvp" href="#rsvp">RSVP</a></nav></header>
+  <header className="topbar"><a className="monogram" href="#main" aria-label="Back to invitation">A <span>&amp;</span> D</a><nav aria-label="Invitation navigation"><a href="#story">Our story</a><a href="#celebration">The celebration</a><a href="#details">Guest details</a><a className="nav-rsvp" href="#rsvp">RSVP</a></nav></header>
   <main id="main">
    <section className="hero">
     <div className="hero-copy"><p className="date">Saturday, 16 October 2027 · Cape Town</p><h1>Amara<br/><span>&amp;</span> Daniel</h1><p className="welcome">Together with our families, we invite you to share in a day filled with love, good food and the people who mean the most to us.</p><a className="button" href="#rsvp">Respond to our invitation <Arrow/></a></div>
@@ -22,6 +22,6 @@ export default function GardenLetter() {
    <section className="section faq"><div><h2>Good to know</h2><p>Everything else you might be wondering.</p></div><div className="questions">{questions.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
    <section id="rsvp" className="rsvp section"><div><h2>Will you celebrate with us?</h2><p className="lead">Kindly respond by 18 September 2027.</p><p>Prepare your response and share it with your hosts.</p></div><RsvpForm/></section>
   </main>
-  <footer><p>With love, Amara &amp; Daniel</p><a href="/">Discover more invitation designs <Arrow/></a></footer>
+  <footer><p>With love, Amara &amp; Daniel</p><a href="#main">Back to top <Arrow/></a></footer>
  </div>;
 }
