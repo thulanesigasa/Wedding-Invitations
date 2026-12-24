@@ -1,0 +1,33 @@
+# Design roadmap
+
+Every template has its own composition, palette, type choices and visual language. Shared code is limited to accessibility, calendar utilities and local RSVP formatting. Maintain separate styles and markup rather than applying superficial theme switches.
+
+| Template | Direction | Visual palette and composition |
+| --- | --- | --- |
+| 01 | The Garden Letter | Ivory and olive; split botanical editorial |
+| 02 | Coastal Vows | Chalk blue and sand; horizon-led seaside composition |
+| 03 | The City Ceremony | Black, ivory and vermilion; urban typographic poster |
+| 04 | Golden Hour | Apricot and bronze; warm cinematic image-led sequence |
+| 05 | A Classic Affair | Deep navy and pearl; formal centered stationery |
+| 06 | Desert Promise | Terracotta and cream; expansive desert-inspired layout |
+| 07 | Modern Museum | White, black and cobalt; gallery-like asymmetrical grid |
+| 08 | Mountain Weekend | Forest green and stone; outdoors itinerary journal |
+| 09 | The Velvet Evening | Aubergine and champagne; evening theatre-inspired flow |
+| 10 | Little White Chapel | White and charcoal; intimate minimalist single-column |
+| 11 | Tropical Union | Emerald, coral and ivory; vibrant editorial image blocks |
+| 12 | Art Deco Soirée | Black and gold; restrained geometric architecture |
+| 13 | Country Table | Oat, cranberry and pine; warm rustic menu-like layout |
+| 14 | Sundown on the Veld | Ochre and indigo; landscape-driven composition |
+| 15 | Modern Monogram | Cream and espresso; typographic identity-led front |
+| 16 | Spring in Bloom | Lilac, sage and white; airy botanical panels |
+| 17 | The Wedding Gazette | Cream, maroon and navy; newspaper-style columns |
+| 18 | A Night in Paris | Rose, charcoal and bone; elegant illustrated itinerary |
+| 19 | Mediterranean Terrace | Olive oil yellow, white and azure; tiled rhythm |
+| 20 | The Vinyl Invitation | Warm red, cream and charcoal; record sleeve-inspired |
+| 21 | Winter Assembly | Ice blue, pine and white; quiet seasonal photography |
+| 22 | Heritage & Home | Rust, cream and espresso; textile-inspired ornament |
+| 23 | Lakeside Letters | Slate, teal and ivory; conversational letter sequence |
+| 24 | The Grand Reception | Burgundy, cream and gold; luxurious grand-scale editorial |
+| 25 | A Celebration of Colour | Butter yellow, ink and ocean blue; playful modern composition |
+
+Build one unfinished template at a time. Update the catalog, README, and this roadmap as necessary after each verified delivery. Never duplicate a layout simply by swapping colours. Use locally hosted assets and system/type choices intentionally.
