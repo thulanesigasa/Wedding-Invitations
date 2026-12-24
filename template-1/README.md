@@ -6,13 +6,13 @@
 ![Node.js](https://img.shields.io/badge/Node.js-22.18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Template](https://img.shields.io/badge/Template-01-405843?style=flat-square)
 
-The Garden Letter is a standalone wedding invitation website composed for an intimate garden celebration. Warm ivory, olive ink, original botanical art and editorial typography create a distinct invitation for Amara and Daniel.
+The Garden Letter is a standalone wedding invitation website composed for an intimate garden celebration. A forest-green opening, original ivory wild-rose artwork, warm stationery surfaces, and locally bundled Cormorant Garamond and DM Sans create an editorial invitation for Amara and Daniel.
 
 ## Features
 
 - Complete invitation, personal story, ceremony and reception schedule, guest guidance and FAQ.
 - Downloadable calendar event and interactive RSVP review and copy flow.
-- Responsive, keyboard-accessible layouts, reduced-motion support and local artwork.
+- Responsive, keyboard-accessible layouts, reduced-motion support, local OFL typography and original vector artwork.
 - Next.js App Router metadata and static production output with page-specific Content Security Policy.
 - No backend, accounts, analytics, data persistence or automatic RSVP transmission.
 
@@ -31,7 +31,9 @@ The Garden Letter is a standalone wedding invitation website composed for an int
 
 ## Technology stack
 
-Next.js 16, React 19, TypeScript, scoped CSS, local SVG artwork, Node.js 22.18+ and npm. The website is a static export, with client-only React components for interactive functionality.
+Next.js 16, React 19, TypeScript, scoped CSS, locally bundled Fontsource variable fonts (Cormorant Garamond and DM Sans, SIL Open Font License), local SVG artwork, Node.js 22.18+ and npm. The website is a static export, with client-only React components for interactive functionality.
+
+The redesign follows the [collection design standards](../AGENTS.md), including the six requested design-skill sources.
 
 ## Run locally
 

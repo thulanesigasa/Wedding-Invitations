@@ -24,6 +24,7 @@ Wedding Invitations is a collection of 25 individually designed, responsive invi
 | `template-2/` – `template-25/` | Reserved standalone website directories |
 | `templates.json` | Portfolio inventory and completion status |
 | `ROADMAP.md` | Distinct design directions for the 25 invitations |
+| `AGENTS.md` | [Design and development quality standards](AGENTS.md) |
 | `.github/workflows/` | Repository-wide validation of completed projects |
 
 Every finished template contains its own `src/`, `public/`, `scripts/`, `tests/`, `docs/`, `package.json`, `package-lock.json`, Next.js configuration, TypeScript configuration and README. There is no shared root website or cross-template runtime dependency.
@@ -54,4 +55,4 @@ Inside each completed template, use `npm run typecheck`, `npm test`, `npm run bu
 | 01 | [The Garden Letter](template-1/) | Botanical editorial, warm ivory and olive | Complete |
 | 02–25 | Reserved | Independently designed | Planned |
 
-See [the design roadmap](ROADMAP.md) for all design directions. Invitation details are fictional and can be replaced for a real celebration.
+See [the design roadmap](ROADMAP.md) for all design directions and [the design standards](AGENTS.md) for the six reviewed UI/UX reference sources and quality gates. Invitation details are fictional and can be replaced for a real celebration.
