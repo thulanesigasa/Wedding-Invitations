@@ -1,6 +1,5 @@
-@import url('../shared/site.css');
-:root{background:#f7f5ef;color:#252a24}
-body{min-height:100vh}
+.portfolio {background:#f7f5ef;color:#252a24;min-height:100vh;
+&{min-height:100vh}
 header,main,footer{max-width:1160px;margin:auto;padding:32px 5vw}
 header{display:flex;justify-content:space-between;align-items:center;font-size:15px}
 header strong{font-weight:600}
@@ -18,3 +17,4 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3.1rem,7vw,6.6rem);
 .card small{font-weight:600;font-size:1rem}
 footer{padding-top:60px;font-size:.9rem}
 @media(max-width:650px){header,main,footer{padding:24px 6vw}.intro{grid-template-columns:1fr;padding:36px 0 32px;gap:20px}}
+}

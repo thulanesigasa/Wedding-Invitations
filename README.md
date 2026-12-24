@@ -1,63 +1,68 @@
 # Wedding Invitations
 
-![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22.18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Templates](https://img.shields.io/badge/Templates-1%20of%2025-405843?style=flat-square)
 
-Wedding Invitations is a collection of 25 individually designed, responsive wedding invitation websites. Each invitation tells its own visual story through distinctive typography, colour, layout, illustration and interactions. The collection is intended to help couples explore styles and choose an invitation for their celebration.
+Wedding Invitations is a Next.js collection of 25 individually designed, responsive invitation websites. Each invitation tells its own visual story through distinctive typography, colour, layout, artwork and interactions. Couples can explore the collection and choose a design for their celebration.
 
 ## Features
 
-- A responsive collection of completed invitation designs, with independent pages for each template.
-- Wedding story, ceremony and reception itinerary, guest information, venue guidance, FAQs and interactive RSVP review.
-- Calendar export and copyable RSVP responses without external requests or accounts.
-- Keyboard-friendly controls, semantic layouts, reduced-motion support, local imagery and responsive styles.
-- No backend, third-party scripts, analytics, storage or automatic sending of RSVP details. Guests choose where to share their prepared response.
+- React-powered collection and independently designed App Router pages.
+- Wedding story, ceremony and reception itinerary, guest information, venue guidance, FAQs and RSVP response preparation.
+- Calendar export and copyable RSVP responses without accounts or data transmission.
+- Keyboard-friendly controls, semantic layouts, reduced-motion support, local artwork, responsive styles and route-specific SEO metadata.
+- Strict TypeScript, reproducible dependencies, automated tests and static production export with page-specific Content Security Policy.
+- No backend, analytics, third-party scripts, guest data persistence or automatic RSVP transmission.
 
 ## Project structure
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Collection landing page |
-| `assets/` | Collection visual styles and assets |
-| `shared/` | Accessible shared styles and RSVP logic |
-| `template-1/` | The Garden Letter, including distinct markup, styles, script and artwork |
+| `src/app/` | Next.js App Router, layout, collection, invitation routes and metadata |
+| `src/components/` | Reusable interactive RSVP, calendar and icon components |
+| `src/lib/` | Typed invitation inventory, RSVP and calendar helpers |
+| `template-1/` | Garden Letter design-specific React components, content and scoped CSS |
 | `template-2/` – `template-25/` | Reserved directories for the remaining designs |
+| `public/templates/` | Local template artwork and public assets |
 | `templates.json` | Completed-template inventory and progress |
-| `scripts/` | Local preview server and static production build |
-| `tests/` | Validation of the RSVP formatter and template catalog |
-| `docs/` | Design and delivery roadmap |
+| `scripts/` | Static production CSP generation and secure local preview |
+| `tests/` | Validation of RSVP, calendar and template catalog |
+| `docs/` | Design roadmap and security guidance |
 
 ## Technology stack
 
-- HTML5 semantic markup and CSS3 with template-specific design tokens, media queries and purposeful motion.
-- JavaScript ES modules for isolated enhancement, RSVP formatting and calendar export.
-- Node.js 22+ built-in HTTP server, filesystem build and native test runner. No dependency installation or runtime package service is required.
-- Local SVG artwork and system fonts, with no external resource requests.
+- Next.js 16 App Router and React 19 with pre-rendered routes and interactive client components.
+- TypeScript with strict compiler checks and independently scoped CSS.
+- Node.js 22.18+ native test runner, SPA-free static export, and production security-header generation.
+- Local SVG artwork and system fonts; no third-party network requests at runtime.
 
 ## Run locally
 
-Prerequisite: Node.js 22 or newer.
+Prerequisite: Node.js 22.18 or newer.
 
 ```bash
 git clone https://github.com/thulanesigasa/Wedding-Invitations.git
 cd Wedding-Invitations
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the collection or [Template 01](http://localhost:3000/template-1/) directly. Set `PORT` to use another port.
+Open [http://localhost:3000](http://localhost:3000) for the collection or [Template 01](http://localhost:3000/template-1/) directly.
 
-To validate and prepare static production output:
+### Validate and prepare production output
 
 ```bash
+npm run typecheck
 npm test
 npm run build
 npm run preview
 ```
 
-The production directory is `dist/`; only completed templates are built. A production host should serve the same Content Security Policy and response headers as the local preview server. No hosting configuration or external deployment is required.
+The production directory is `out/`. The build creates the page-specific CSP and host-compatible security headers. See [security and privacy](docs/SECURITY.md) for hosting requirements. No backend or external deployment is required.
 
 ## Collection progress
 
@@ -66,4 +71,4 @@ The production directory is `dist/`; only completed templates are built. A produ
 | 01 | The Garden Letter | Botanical editorial, warm ivory and olive | Complete |
 | 02–25 | Reserved | Independently designed | Planned |
 
-See [the design roadmap](docs/DESIGN_ROADMAP.md) for the 25 distinct design directions. Invitation details are fictional and can be replaced for a real celebration.
+See [the design roadmap](docs/DESIGN_ROADMAP.md) for the 25 design directions. Invitation details are fictional and can be replaced for a real celebration.

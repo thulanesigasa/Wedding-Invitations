@@ -1,6 +1,6 @@
 # Design roadmap
 
-Every template has its own composition, palette, type choices and visual language. Shared code is limited to accessibility, calendar utilities and local RSVP formatting. Maintain separate styles and markup rather than applying superficial theme switches.
+Every template has its own composition, palette, type choices and visual language. Shared code includes typed React accessibility, calendar and local RSVP components; use Next.js App Router for each distinct route. Maintain separate styles and markup rather than applying superficial theme switches.
 
 | Template | Direction | Visual palette and composition |
 | --- | --- | --- |
