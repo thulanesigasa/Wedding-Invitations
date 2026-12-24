@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Wedding Invitations', template: '%s | Wedding Invitations' },
-  description: 'A collection of independently designed wedding invitation websites, crafted for meaningful celebrations.',
-  openGraph: { title: 'Wedding Invitations', description: 'Explore thoughtfully composed invitation websites for celebrations of every kind.', type: 'website' },
+  title: 'Amara & Daniel — The Garden Letter',
+  description: 'Join Amara and Daniel for an intimate garden wedding celebration.',
+  openGraph: { title: 'The Garden Letter', description: 'An intimate garden wedding invitation, warm ivory and olive.', type: 'website' },
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };

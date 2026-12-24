@@ -1,6 +1,6 @@
 # Design roadmap
 
-Every template has its own composition, palette, type choices and visual language. Shared code includes typed React accessibility, calendar and local RSVP components; use Next.js App Router for each distinct route. Maintain separate styles and markup rather than applying superficial theme switches.
+Every template has its own composition, palette, type choices and visual language. Each template is a complete standalone Next.js website. Build independent typed React components, accessible RSVP and calendar utilities, content, styles, assets, dependencies, documentation and tests in the numbered folder. The repository root contains only collection metadata and validation. Maintain separate styles and markup rather than applying superficial theme switches.
 
 | Template | Direction | Visual palette and composition |
 | --- | --- | --- |

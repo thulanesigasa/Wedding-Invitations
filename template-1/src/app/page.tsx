@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GardenLetter from '../../../template-1/GardenLetter';
+import GardenLetter from '@/features/garden-letter/GardenLetter';
 
 export const metadata: Metadata={
  title:'Amara & Daniel — The Garden Letter',
