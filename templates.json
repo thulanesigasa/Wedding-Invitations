@@ -8,6 +8,14 @@
       "description": "An intimate botanical celebration, with olive ink, warm ivory and a quiet editorial rhythm.",
       "status": "complete",
       "image": "template-1/public/templates/garden-letter/garden-illustration.svg"
+    },
+    {
+      "id": 2,
+      "title": "Coastal Vows",
+      "path": "template-2/",
+      "description": "Chalk-blue and sand, a panoramic shoreline and a relaxed coastal wedding itinerary.",
+      "status": "complete",
+      "image": "template-2/public/templates/coastal-vows/horizon.svg"
     }
   ]
 }
