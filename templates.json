@@ -16,6 +16,14 @@
       "description": "Chalk-blue and sand, a panoramic shoreline and a relaxed coastal wedding itinerary.",
       "status": "complete",
       "image": "template-2/public/templates/coastal-vows/horizon.svg"
+    },
+    {
+      "id": 3,
+      "title": "The City Ceremony",
+      "path": "template-3/",
+      "description": "Black, ivory and vermilion urban poster with an interactive invitation ticket and original architectural artwork.",
+      "status": "complete",
+      "image": "template-3/public/templates/city-ceremony/poster.png"
     }
   ]
 }
