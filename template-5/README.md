@@ -3,16 +3,19 @@
 ![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=flat-square&logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-182B3D?style=flat-square&logo=threedotjs)
 ![Template](https://img.shields.io/badge/Template-05-182B3D?style=flat-square)
 
-A standalone formal wedding invitation for Elena and James. Deep navy, pearl stationery, original ink artwork of their fictional country house and tactile wax-sealed invitation set the tone for a timeless celebration.
+A standalone classic wedding invitation for Elena and James. Deep navy, pearl stationery, an original architectural engraving and a cinematic three-dimensional wedding keepsake set the tone for a timeless celebration.
 
 ## Features
 
-- Tap or click the wax seal to lift the envelope flap and slide out a formal invitation. The reversible sequence uses spatially consistent paper folds and a rising letter; the main wedding content never depends on the animation.
-- Date, story, ceremony and reception itinerary, travel guidance and accessible FAQ.
+- A full-width persistent 3D scene with an original velvet ring case, brass fittings, polished gold and platinum rings, a faceted diamond and studio lighting. Open or close the case using its physical surface or the accessible invitation control.
+- Scroll from the personal invitation to the ceremony and the couple's story as the camera and rings move through their continuous scene. The optical perspective, occlusion, ring orientation and light change together; scrolling backwards reverses the journey.
+- WebGL is progressively enhanced. Static original scene artwork presents the same invitation states when WebGL fails, JavaScript is disabled, or reduced motion is requested. The guest information is ordinary HTML, never hidden behind the 3D interaction.
+- Date, story, ceremony and reception itinerary, travel guidance and an accessible FAQ.
 - Calendar download, local RSVP acceptance/decline, review, edit and copy.
-- Responsive composition, local typography, accessible native controls and reduced-motion support.
+- Responsive layout, local typography and reduced-motion support.
 - Static export with strict TypeScript and generated Content Security Policy; no backend, analytics or guest-data persistence/transmission.
 
 ## Project structure
@@ -20,19 +23,19 @@ A standalone formal wedding invitation for Elena and James. Deep navy, pearl sta
 | Path | Purpose |
 | --- | --- |
 | `src/app/` | Root route, local fonts, metadata, global styles |
-| `src/features/classic-affair/` | Bespoke formal stationery composition, content, styles |
-| `src/components/` | Sealed invitation, calendar download and RSVP |
+| `src/features/classic-affair/` | Invitation content, styling, scroll journey, procedural 3D scene and camera pose logic |
+| `src/components/` | Calendar download and RSVP |
 | `src/lib/` | Typed calendar and RSVP validation |
-| `public/templates/classic-affair/` | Original local ink engraving |
+| `public/templates/classic-affair/` | Original fallback scene artwork and ink engraving |
 | `scripts/` | Static security headers, local server, optional artwork generator |
-| `tests/` | Automated calendar, RSVP and interaction-contract tests |
+| `tests/` | Automated motion, calendar, RSVP and privacy-contract tests |
 | `docs/` | Security guidance |
 
 ## Technology stack
 
-Next.js App Router, React 19, strict TypeScript, CSS, Node.js, npm and local Fontsource Libre Caslon Display / Gantari (SIL Open Font License 1.1, included with the pinned packages). The artwork is generated offline with an optional Python/Pillow script; Python is not a website runtime dependency.
+Next.js App Router, React 19, strict TypeScript, Three.js (local WebGL renderer, procedural geometry, textures and lighting), CSS, Node.js, npm and local Fontsource Libre Caslon Display / Gantari (SIL Open Font License 1.1, included with the pinned packages). The engraving is generated offline with an optional Python/Pillow script; Python is not a website runtime dependency.
 
-The project follows the repository AGENTS.md, especially the original composition and motion requirements. The tactile envelope uses CSS transform and clipped paper folds rather than an external animation library. Its native button supports touch, keyboard and reduced motion.
+The original 3D scene takes general inspiration from PeachWeb's scroll-triggered dimensional experiences and MotionSites' cinematic object-led layouts, without reusing their assets, models, code, branding or music. The scene loads lazily, limits pixel ratio, suspends rendering outside the viewport and disposes its GPU resources on teardown.
 
 ## Run locally
 
@@ -57,6 +60,6 @@ See [security](docs/SECURITY.md). All couple, venue and event details are fictio
 
 ## Release verification
 
-- Clean npm install, strict TypeScript, ten automated tests, static production build and dependency audit (zero reported vulnerabilities).
-- Actual production Chromium at 1440×900, 768×1024, 390×844, 320×740 and 844×390, with touch, keyboard, rapid reversible motion, responsive no-overflow layout, FAQ, calendar file, RSVP acceptance/decline/review/edit/copy and focus checks. Reduced-motion viewport confirmed separately.
-- No outside requests or guest storage, and a valid native no-JavaScript RSVP was blocked by the production CSP before transmitting information. Actual silent browser recording shows the stationery opening and closing.
+- Clean npm install, strict TypeScript, 14 automated checks, static production build and production dependency audit.
+- Production Chromium exercised at 1440×900, 768×1024, 390×844, 320×740 and 844×390, with native touch/keyboard case interaction, responsive framing, scrolling between scenes, FAQ, calendar file and RSVP acceptance/decline/review/edit/copy.
+- No outside runtime requests or guest data storage/transmission; the no-script native form submission is blocked by Content Security Policy. WebGL-disabled and reduced-motion clients retain the original still artwork and the wedding information.
