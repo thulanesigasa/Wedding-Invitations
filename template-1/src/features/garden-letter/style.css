@@ -166,31 +166,36 @@
  .garden-continue{align-items:center;gap:13px;min-height:44px;color:#fff5dc;text-decoration:none;border-bottom:1px solid #cdb78f;font-weight:600;padding:5px 0;white-space:nowrap}
 }
 
-/* Authentic detail photography is the scene, with a small three-dimensional
-   stationery object as its foreground. The optical push follows scroll. */
+/* The original immersive garden is the moving backdrop. The photograph is
+   a sharp, physically framed keepsake; it never replaces the garden world. */
 .garden-letter{
- .garden-scene{left:0;right:0;background:#20382a;isolation:isolate}
- .photo-depth,.rings-photograph,.aisle-reveal,.aisle-photograph{position:absolute;inset:0;width:100%;height:100%}
- .photo-depth{overflow:hidden;mask-image:linear-gradient(to right,transparent 0,#000 8%)}
- .rings-photograph,.aisle-photograph{object-fit:cover;object-position:58% 50%;will-change:transform}
- .rings-photograph{transform:scale(1.025)}
- .aisle-reveal{clip-path:inset(0 0 0 100%);overflow:hidden}
- .aisle-photograph{object-position:50% 50%;transform:scale(1.19)}
- .garden-canvas{mask-image:none;filter:drop-shadow(0 9px 10px #141c1890)}
- .garden-fallback{display:block;pointer-events:none}
- .fallback-mail{position:absolute;width:min(34%,250px);left:15%;bottom:18%;transform:rotate(-6deg);box-shadow:0 12px 26px #101f19aa}
- .fallback-letter{font-size:clamp(.8rem,1.6vw,1.5rem)}
- .fallback-flap span{width:21px;height:21px;left:calc(50% - 10px)}
- .hero[data-act="garden"] .garden-fallback{visibility:hidden}
- .ceremony-photo{width:100%;max-width:1600px;margin:0 auto;background:#253d2d;position:relative}
- .ceremony-photo img{display:block;width:100%;height:clamp(280px,43vw,540px);object-fit:cover;object-position:center 50%}
- .ceremony-photo figcaption{font-size:.79rem;color:#f4eee0;padding:8px max(24px,calc((100vw - 1200px)/2));background:#253d2d}
- @media(max-width:800px){
-   .photo-depth{mask-image:none}
-   .garden-experience{height:clamp(355px,99vw,530px)}
-   .rings-photograph{object-position:65% 50%}
-   .fallback-mail{width:35%;left:13%;bottom:20%}
-   .ceremony-photo img{height:clamp(230px,59vw,420px)}
+ .garden-scene{isolation:isolate;overflow:hidden;background:#20382a}
+ .garden-fallback .botanical-fallback{opacity:.64;object-fit:contain;object-position:65% center}
+ .garden-fallback .fallback-keepsake{position:absolute;right:9%;top:33%;width:min(32%,240px);aspect-ratio:1.20;border-radius:50%;padding:8px;background:#eedfc0;border:2px solid #b4986d;box-shadow:0 10px 22px #111c14aa;transform:rotate(6deg);transition:transform 650ms var(--ease-in-out)}
+ .garden-fallback .fallback-keepsake img{position:relative;height:100%;width:100%;object-fit:cover;object-position:55% 50%;border-radius:50%;opacity:1}
+ .garden-experience[data-open="true"] .fallback-keepsake{transform:translateY(-16%) rotate(10deg)}
+ .fallback-mail{position:absolute;width:min(42%,350px);left:25%;bottom:19%;transform:rotate(-4deg)}
+ .fallback-letter{font-size:clamp(1rem,2vw,2.1rem)}
+ .garden-canvas{mask-image:none}
+ .hero[data-act="garden"] .garden-fallback .fallback-mail,.hero[data-act="garden"] .garden-fallback .fallback-keepsake{visibility:hidden}
+ .ceremony-photo{width:min(100%,430px);margin:24px 0 0;position:relative}
+ .ceremony-photo img{display:block;width:100%;height:auto;aspect-ratio:1.62;object-fit:cover;object-position:50% 53%}
+ .ceremony-photo figcaption{font-size:.78rem;color:var(--muted);padding:8px 0 0}
+ @media(min-width:801px){
+  .hero{min-height:calc(100svh - 88px);grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}
+  .hero-copy{grid-column:1;position:relative;z-index:3}
+  .garden-experience{position:absolute;inset:0;min-height:0;display:flex;align-items:flex-end;justify-content:flex-end}
+  .garden-scene{bottom:76px;height:calc(100% - 76px)}
+  .garden-canvas,.garden-fallback{mask-image:linear-gradient(to right,transparent 0,transparent 31%,#000 47%)}
+  .garden-scene-caption{width:62%;margin-left:auto;background:#20382a;z-index:2}
+  .garden-fallback .fallback-mail{left:47%;bottom:20%;width:min(32%,350px)}
+  .garden-fallback .fallback-keepsake{right:8%;top:33%;width:min(20%,240px)}
  }
- @media(prefers-reduced-motion:reduce){.rings-photograph,.aisle-photograph{will-change:auto}}
+ @media(max-width:800px){
+  .garden-experience{height:clamp(355px,99vw,530px)}
+  .garden-fallback .fallback-mail{width:47%;left:16%;bottom:22%}
+  .garden-fallback .fallback-keepsake{width:33%;right:8%;top:35%;padding:5px}
+  .ceremony-photo{width:min(100%,500px)}
+ }
+ @media(prefers-reduced-motion:reduce){.garden-fallback .fallback-keepsake{transition:none}}
 }

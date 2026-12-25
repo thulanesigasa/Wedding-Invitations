@@ -10,6 +10,6 @@ Use `npm ci`, `npm audit`, `npm run typecheck`, `npm test` and `npm run build` b
 
 ## Local 3D experience
 
-The foreground stationery uses local Three.js geometry and an original in-memory canvas texture, over locally optimized licensed WebP photography. No additional content origins, camera, microphone, or form permissions are required. The renderer pauses outside the viewport, honors reduced motion, caps pixel density and disposes resources on unmount. If WebGL is unavailable or lost, the browser retains the photographic layers and CSS stationery; all invitation and RSVP content remains ordinary HTML.
+The immersive garden and foreground stationery use local Three.js geometry and an original in-memory canvas texture; one genuine licensed ring photo is bundled as a local WebP texture on a physical keepsake. No additional content origins, camera, microphone, or form permissions are required. The renderer pauses outside the viewport, honors reduced motion, caps pixel density and disposes resources on unmount. If WebGL is unavailable or lost, the browser retains the original botanical artwork, real ring photograph and CSS stationery; all invitation and RSVP content remains ordinary HTML.
 
-Photography sources and license permissions are documented in [PHOTO-CREDITS.md](PHOTO-CREDITS.md). Both camera-like photo layers are rendered locally and update element transforms with browser CSSOM, without any externally loaded resources.
+Photography sources and license permissions are documented in [PHOTO-CREDITS.md](PHOTO-CREDITS.md). The garden camera and ring keepsake are rendered locally; the ceremony photograph is a secondary editorial detail. There are no externally loaded resources.
