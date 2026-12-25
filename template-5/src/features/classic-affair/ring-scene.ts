@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {journeyPose,type JourneyPose} from './journey-motion';
+import {clearRingLift,journeyPose,type JourneyPose} from './journey-motion';
 
 type Input = {progress:number;opened:boolean;x:number;y:number;mobile:boolean};
 const smooth=(current:number,target:number,factor:number)=>current+(target-current)*factor;
@@ -170,7 +170,7 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
     box.position.y=current.boxY;
     pedestal.position.y=current.boxY+.2;
     hinge.rotation.x=current.lid;
-    const lift=current.ringLift;
+    const lift=clearRingLift(current.ringLift,current.lid);
     const q=Math.min(1,Math.max(0,lift/.62));
     const rise=Math.max(0,lift-.62);
     first.visible=q>.10;second.visible=q>.10;

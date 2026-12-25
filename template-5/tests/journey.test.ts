@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {clamp,ease,journeyPose} from '../src/features/classic-affair/journey-motion.ts';
+import {clamp,ease,journeyPose,clearRingLift} from '../src/features/classic-affair/journey-motion.ts';
 test('scroll pose covers closed, open, and final ring ceremony',()=>{
  const start=journeyPose(0,false);
  assert.equal(start.lid, -0);
@@ -33,4 +33,13 @@ test('mobile camera frames centered and further back',()=>{
   assert.equal(mobile.offset,0);assert.ok(mobile.cameraZ>desktop.cameraZ);
   assert.equal(mobile.ringLift,desktop.ringLift);
  }
+});
+
+test('ring rise waits for the hinged lid to clear and is reversible',()=>{
+ assert.equal(clearRingLift(.62,0),0);
+ assert.equal(clearRingLift(.31,-.68),0);
+ assert.ok(clearRingLift(.62,-1.02)<.2);
+ assert.equal(clearRingLift(.62,-1.85),.62);
+ assert.equal(clearRingLift(1.4,-1.85),1.4);
+ assert.equal(clearRingLift(.4,-.6),0);
 });

@@ -11,6 +11,11 @@ export type JourneyPose = {
 };
 export const clamp = (n:number,min=0,max=1)=>Math.max(min,Math.min(max,n));
 export const ease = (x:number)=>{const t=clamp(x);return t*t*(3-2*t)};
+/** The rings rise only after the hinge is safely beyond the case opening. */
+export function clearRingLift(lift:number,lid:number){
+  const clearance=ease((Math.abs(lid)-.72)/.9);
+  return Math.min(lift,.62)*clearance+Math.max(0,lift-.62);
+}
 const blend=(a:number,b:number,t:number)=>a+(b-a)*t;
 export function journeyPose(progress:number, opened:boolean, mobile=false):JourneyPose {
   const p=clamp(progress);

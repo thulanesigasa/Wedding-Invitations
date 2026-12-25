@@ -60,6 +60,6 @@ See [security](docs/SECURITY.md). All couple, venue and event details are fictio
 
 ## Release verification
 
-- Clean npm install, strict TypeScript, 13 automated checks, static production build and production dependency audit.
+- Clean npm install, strict TypeScript, 14 automated checks, static production build and production dependency audit.
 - Production Chromium exercised at 1440×900, 768×1024, 390×844, 320×740 and 844×390, with native touch/keyboard case interaction, responsive framing, scrolling between scenes, FAQ, calendar file and RSVP acceptance/decline/review/edit/copy.
 - No outside runtime requests or guest data storage/transmission; the no-script native form submission is blocked by Content Security Policy. WebGL-disabled and reduced-motion clients retain the original still artwork and the wedding information.
