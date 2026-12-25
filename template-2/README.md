@@ -3,16 +3,20 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16.5-App_Router?style=flat-square&logo=nextdotjs&logoColor=white&color=000000)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-172B32?style=flat-square&logo=threedotjs)
 ![Template](https://img.shields.io/badge/Template-02-214d67?style=flat-square)
 
-Coastal Vows is a standalone, modern wedding invitation inspired by the South African coastline. Nia and Luca's invitation combines a chalk-blue horizon, sand and ocean colors, custom sailboat and shoreline artwork, and locally bundled Manrope and Newsreader typography.
+Coastal Vows is a standalone, modern wedding invitation inspired by the South African coastline. Nia and Luca's invitation unfolds as a continuous original 3D architectural model of the Hermanus coast. Scroll from the ocean horizon across the sculpted shoreline and arrive at The Tide House terrace, then explore the wedding's practical details in a separate readable flow.
 
 ## Features
 
-- Horizon-led invitation, story, four-part wedding itinerary, travel and guest guidance, FAQ and RSVP.
+- Remastered real-time WebGL coastal journey: a locally modelled limestone coastline, water, sailboat, pavilion, floral ceremony arch and seating.
+- Three choreographed camera positions blend continuously with page scroll; chapter links, pointer drag and keyboard-operable orbit controls offer direct exploration.
+- Shadow map and instanced vegetation/petals, capped device pixel ratio, visibility-aware rendering, reduced-motion camera snaps and local static scene stills when WebGL is unavailable.
+- Preserved invitation, story, four-part wedding itinerary, travel and guest guidance, FAQ and RSVP.
 - Local calendar file export with matching event dates.
 - Accessible, responsive RSVP review and copy workflow; no backend, guest-data storage or automatic transmission.
-- Responsive desktop and phone layouts, keyboard navigation, reduced-motion support, local vector art and fonts.
+- Responsive desktop and phone layouts, keyboard navigation, reduced-motion support, locally rendered static fallback artwork and fonts.
 - Strict TypeScript, dependency lockfile, static export and route-specific Content Security Policy.
 
 ## Project structure
@@ -20,17 +24,17 @@ Coastal Vows is a standalone, modern wedding invitation inspired by the South Af
 | Path | Purpose |
 | --- | --- |
 | `src/app/` | Root route, metadata, application layout, icon and global styles |
-| `src/features/coastal-vows/` | Template-specific React composition, content and scoped styles |
-| `src/components/` | RSVP form, calendar download and vector icon |
+| `src/features/coastal-vows/` | Template-specific React composition, content, camera mathematics, Three.js scene and scoped styles |
+| `src/components/` | RSVP form, calendar download and CSS arrow |
 | `src/lib/` | Typed RSVP formatting and iCalendar serialization |
-| `public/templates/coastal-vows/` | Original shoreline artwork |
+| `public/templates/coastal-vows/` | Original shoreline art and rendered WebP fallback views |
 | `scripts/` | Production security-header generator and local preview |
-| `tests/` | Project, RSVP and calendar tests |
+| `tests/` | Project, camera path, terrain, RSVP and calendar tests |
 | `docs/` | Security and privacy guidance |
 
 ## Technology stack
 
-Next.js App Router, React, strict TypeScript, CSS, Fontsource variable Manrope and Newsreader (SIL Open Font License), local SVG, Node.js 22.18+ and npm. Fully independent static production export, no backend.
+Next.js App Router, React, Three.js (MIT), strict TypeScript, WebGL/GLSL, CSS, Fontsource variable Manrope and Newsreader (SIL Open Font License), original local WebP stills, Node.js 22.18+ and npm. Fully independent static production export, no backend.
 
 ## Run locally
 
