@@ -224,3 +224,78 @@ footer{max-width:none;padding:52px 5.4vw}
  .light-console{width:min(164px,50vw)}
 }
 @media(max-width:680px) and (prefers-reduced-motion:reduce){.opening.journey-chapter{padding-top:0}}
+
+/* Real photographs are the default, full-frame cinematic experience.
+   Camera-like pans and overlapping photographs share the same sunlight/scroll path.
+   The optional original 3D garden is rendered only on request. */
+.photo-stage{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#30291e;pointer-events:none}
+.photo-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;max-width:none;transform:scale(1.035);will-change:transform,opacity;transform-origin:center}
+.photo-layer[data-shot=vineyard]{opacity:1;object-position:center 53%}
+.photo-layer[data-shot=ceremony]{object-position:center 61%}
+.photo-layer[data-shot=rings]{object-position:center center}
+.photo-layer[data-shot=reception]{object-position:center 64%}
+.photo-scrim{position:absolute;inset:0;pointer-events:none;background:#20120d1b}
+.vineyard-stage[data-ready=true] .photo-stage{visibility:hidden}
+.vineyard-journey[data-mode=photo] .light-console{background:#f0e0c6;color:#46331f}
+.view-switch{display:block;background:none;border:0;border-top:1px solid #bca17e;color:#513824;text-decoration:underline;text-underline-offset:3px;font-size:12px;text-align:left;padding:9px 0;min-height:44px;width:100%;cursor:pointer}
+.view-switch:active{transform:scale(.97)}
+.view-status{font-size:11px;line-height:1.35;margin:3px 0 8px}
+.still-photo-pair,.still-reception{display:none}
+.travel-photo{background-image:url('/templates/golden-hour/photo-vineyard.webp');background-position:center 57%}
+.photo-credits{font-size:12px;max-width:380px;color:var(--muted)}
+.photo-credits summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.photo-credits ul{list-style:none;padding:5px 0;margin:0}
+.photo-credits li{padding:3px 0}
+footer>div>p:first-child{font-family:'Bodoni Moda Variable',Georgia,serif;font-size:25px;color:var(--ink)}
+@media(min-width:681px){
+ .vineyard-journey[data-renderer=photo] .opening,.vineyard-journey[data-renderer=still] .opening,.vineyard-journey[data-renderer=loading] .opening{align-items:flex-end;padding-bottom:clamp(135px,18vh,190px)}
+ .vineyard-journey:is([data-renderer=photo],[data-renderer=still],[data-renderer=loading]) .hero-editorial{color:#fff1d7;background:none;padding:0;text-shadow:0 2px 12px #21120b}
+ .vineyard-journey:is([data-renderer=photo],[data-renderer=still],[data-renderer=loading]) .hero-editorial .invite-line,.vineyard-journey:is([data-renderer=photo],[data-renderer=still],[data-renderer=loading]) .hero-details>p{color:#fce9cc;text-shadow:0 1px 9px #21120b}
+ .vineyard-journey:is([data-renderer=photo],[data-renderer=still],[data-renderer=loading]) .opening h1 span{color:#efc893}
+ .vineyard-journey:is([data-renderer=photo],[data-renderer=still],[data-renderer=loading]) .hero-editorial .hero-link{background:#f2d8b4;color:#42271c;text-shadow:none}
+ .vineyard-journey:is([data-renderer=photo],[data-renderer=still],[data-renderer=loading]) .journey-scroll{background:#3b2a20;bottom:clamp(75px,11vh,115px)}
+ .light-console{top:20px}
+}
+@media(max-width:680px){
+ .photo-layer[data-shot=vineyard]{object-position:59% center}
+ .photo-layer[data-shot=ceremony]{object-position:center 62%}
+ .photo-layer[data-shot=rings]{object-position:center center}
+ .photo-layer[data-shot=reception]{object-position:center 60%}
+ .view-switch{min-height:44px;font-size:10px;padding:7px 0}
+ .light-console .light-note{min-height:28px}
+ .light-console .light-resume{min-height:40px}
+ .photo-credits{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .photo-layer{transform:none!important;will-change:auto}
+ .vineyard-journey .photo-layer:not([data-shot=vineyard]){display:none}
+ .vineyard-journey .vineyard-stage{position:relative;height:56svh}
+ .vineyard-journey .journey-overlays{margin-top:0}
+ .vineyard-journey .journey-chapter.opening{padding:0;display:block}
+ .vineyard-journey .hero-editorial{background:#392a23!important;color:#fff1d7!important;padding:30px clamp(18px,5vw,85px)!important;text-shadow:none!important}
+ .vineyard-journey .hero-editorial .invite-line,.vineyard-journey .hero-details>p{color:#fce9cc!important;text-shadow:none!important}
+ .still-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ .still-photo-pair img{width:100%;height:clamp(240px,41vw,540px);object-fit:cover}
+ .still-reception{display:block;width:100%;height:clamp(260px,52vw,560px);object-fit:cover;object-position:center 66%}
+}
+@media(min-width:681px){
+ .vineyard-journey[data-story-view=true] .light-console{right:auto;left:clamp(20px,3.5vw,60px)}
+ .vineyard-journey[data-renderer=photo] .story-copy{max-width:min(36vw,470px)}
+}
+@media(max-width:680px){.photo-layer[data-shot=rings]{object-position:39% center}}
+/* On a tall phone the image must span every moment. Allow the bands their own
+   open visual beat between the story and dinner, without a translated text panel. */
+.mobile-ring-beat{display:none}
+@media(max-width:680px) and (prefers-reduced-motion:no-preference){
+ .vineyard-journey[data-mode=photo] .vineyard-stage{height:100svh}
+ .vineyard-journey[data-mode=photo] .journey-overlays{margin-top:-100svh}
+ .vineyard-journey[data-mode=photo] .opening.journey-chapter{min-height:calc(100svh - 90px);padding-top:57svh}
+ .vineyard-journey[data-mode=photo] .mobile-ring-beat{display:block;min-height:76svh}
+ .photo-layer[data-shot=rings]{object-fit:contain;object-position:center 53%;background:#b2b9bd}
+}
+.photo-layer{display:block}
+.photo-layer>img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:inherit}
+@media(max-width:680px) and (prefers-reduced-motion:no-preference){
+ .photo-layer[data-shot=rings]{background:none;object-position:center center}
+ .photo-layer[data-shot=rings]>img{object-fit:cover}
+}

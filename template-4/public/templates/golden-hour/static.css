@@ -1,0 +1,17 @@
+/* Progressive static view when JavaScript is unavailable */
+.vineyard-journey .vineyard-stage{position:relative;height:56svh}
+.vineyard-journey .journey-overlays{margin-top:0}
+.vineyard-journey .journey-chapter{min-height:0;display:block;padding:0}
+.vineyard-journey .hero-editorial{background:#392a23;color:#fff1d7;padding:30px clamp(18px,5vw,85px);width:100%;max-width:none;text-shadow:none}
+.vineyard-journey .hero-editorial .invite-line,.vineyard-journey .hero-details>p{color:#fff1d7}
+.vineyard-journey .scene-copy{max-width:none;width:100%;padding:30px clamp(18px,5vw,85px)}
+.vineyard-journey .view-switch,.vineyard-journey .journey-scroll{display:none}
+.vineyard-journey .still-photo-pair{display:grid;grid-template-columns:1fr 1fr}
+.vineyard-journey .still-photo-pair img{width:100%;height:clamp(240px,41vw,500px);object-fit:cover}
+.vineyard-journey .still-reception{display:block;width:100%;height:clamp(260px,52vw,550px);object-fit:cover;object-position:center 66%}
+.vineyard-journey .mobile-ring-beat{display:none!important}
+@media(max-width:680px){
+ .vineyard-journey[data-mode=photo] .vineyard-stage{height:56svh}
+ .vineyard-journey[data-mode=photo] .journey-overlays{margin-top:0}
+ .vineyard-journey[data-mode=photo] .opening.journey-chapter{min-height:0;padding:0}
+}

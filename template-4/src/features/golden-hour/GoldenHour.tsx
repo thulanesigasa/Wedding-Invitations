@@ -1,6 +1,7 @@
 import SunsetDial from '@/components/SunsetDial';
 import CalendarExport from '@/components/CalendarExport';
 import GoldenRsvp from '@/components/GoldenRsvp';
+import {photographs,photoLicense} from './scene/photographs';
 import {answers,timeline,wedding} from './content';
 
 export default function GoldenHour(){
@@ -22,6 +23,6 @@ export default function GoldenHour(){
    <section className="faq chapter" aria-labelledby="faq-title"><h2 id="faq-title">A few details</h2><div>{answers.map(item=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
    <section className="rsvp chapter" id="rsvp" aria-labelledby="rsvp-title"><div className="rsvp-copy"><h2 id="rsvp-title">Save us<br/>a dance</h2><p>We'd love to celebrate with you. Please let us know by {wedding.deadline}.</p><p>Prepare your RSVP here, then copy and share it directly with us.</p></div><GoldenRsvp/></section>
   </main>
-  <footer><p>With love, Mila &amp; Daniel</p><p>18 September 2027 · Stellenbosch</p><a href="#main">Back to top</a></footer>
+  <footer><div><p>With love, Mila &amp; Daniel</p><p>18 September 2027 · Stellenbosch</p></div><details className="photo-credits"><summary>Photographic credits</summary><p>These illustrative photographs depict other real locations and wedding details, not the fictional couple or estate.</p><ul>{photographs.map(shot=><li key={shot.id}><a href={shot.source} rel="noreferrer">{shot.author} · {shot.id}</a></li>)}</ul><p>Used under the <a href={photoLicense} rel="noreferrer">Unsplash License</a>; cropped, optimized and visually graded.</p></details><a href="#main">Back to top</a></footer>
  </>;
 }
