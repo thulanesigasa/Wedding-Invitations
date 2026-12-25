@@ -2,6 +2,7 @@ import CityJourney from '@/components/CityJourney';
 import CityTicket from '@/components/CityTicket';
 import CalendarExport from '@/components/CalendarExport';
 import CityRsvp from '@/components/CityRsvp';
+import PhotographyCredits from '@/components/PhotographyCredits';
 import {wedding,timeline,faqs} from './content';
 
 export default function CityCeremony(){
@@ -35,5 +36,6 @@ export default function CityCeremony(){
    </section>
   </main>
   <footer className="shell site-footer"><span>Leila &amp; Sizwe</span><span>16 October 2027 · Johannesburg</span><a href="#main">Back to top ↑</a></footer>
+  <PhotographyCredits/>
  </>;
 }
