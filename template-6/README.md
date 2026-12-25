@@ -5,15 +5,16 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs&logoColor=white)
 
-An independent wedding invitation for Amara and Elias, set among the dunes of Namibia. One original three-dimensional landscape carries the guest from the desert ridge to a lantern-lined acacia ceremony beneath a sculpted linen canopy. The camera follows native scroll (including touch and keyboard), through the same physical space rather than swapping static scenes.
+An independent wedding invitation for Amara and Elias, set among the dunes of Namibia. An original animated 3D Namib landscape carries visitors from the dunes to a modelled lantern-lit ceremony. A real macro gold-ring photograph enters as one dimensional foreground moment, and authentic destination, ceremony and camp photographs accompany the practical information. Native scroll controls one continuous reversible 3D camera, rather than an automatically playing slideshow.
 
 ## Features
 
-- Original procedurally modelled dunes, terrain, acacias, rocks, path, lanterns, seats and tensile-cloth ceremony setting with warm directional lighting, fog and real spatial parallax.
-- A continuous, reversible camera journey coupled to native scrolling. Rendering is on-demand and pauses when the cinematic route is outside the viewport.
-- Responsive editorial captions preserve the complete invitation story. Reduced motion, unavailable WebGL and context loss show equivalent locally captured 3D stills without the scrolling animation.
-- Ceremony and reception schedule, calendar download, guest information, FAQ, and review, edit and copy RSVP for direct sharing; no guest data is stored or sent.
-- Strict TypeScript, local art/fonts, reproducible build and static security headers.
+- Real, licensed photographs of Sossusvlei dunes, gold wedding rings, a floral wedding arch and a lantern-lined desert camp.
+- Original Three.js modelled dune terrain, acacias, meandering trail, ceremony canopy and seating, with physical light and scroll-linked camera depth. A single actual-ring macro print arcs into the foreground, with a clean print edge, grounded shadow, spatial perspective and an interruptible scroll-controlled reveal. The background never switches to a photo slideshow.
+- Responsive editorial captions, native touch and keyboard scroll, reversible movement and on-demand rendering paused off screen.
+- Reduced-motion, no-WebGL and context-loss alternatives show equivalent stills from the original world, the ring photograph and practical-information photographs without animation.
+- Full ceremony/reception itinerary, guest information, calendar download, FAQ, and local RSVP review, edit and copy. The website never sends or stores guest responses.
+- Strict TypeScript, local fonts and photo assets, reproducible dependency lockfile, static production export and security headers.
 
 ## Project structure
 
@@ -21,17 +22,17 @@ An independent wedding invitation for Amara and Elias, set among the dunes of Na
 | --- | --- |
 | `src/app/` | App Router entry point and global styles |
 | `src/features/desert-promise/` | Invitation content, composition and styles |
-| `src/features/desert-promise/scene/` | Original terrain/venue geometry, camera route and renderer |
+| `src/features/desert-promise/scene/` | Original terrain and venue geometry, continuous camera and foreground photo pose |
 | `src/components/` | Cinematic route lifecycle, RSVP and calendar |
 | `src/lib/` | RSVP and calendar formatting |
-| `public/templates/desert-promise/` | Local original artwork and equivalent static scene stills |
-| `scripts/` | Artwork generator, static server and CSP generator |
+| `public/templates/desert-promise/` | Optimized real local photographs and equivalent original scene stills |
+| `scripts/` | Static server and CSP generator |
 | `tests/` | Unit and project checks |
-| `docs/` | Security and privacy documentation |
+| `docs/` | Security/privacy and [exact photography sources/licenses](docs/PHOTO-SOURCES.md) |
 
 ## Technology stack
 
-Next.js, React, strict TypeScript, CSS, Three.js/WebGL 2, local WebP artwork, Node.js and npm. Italiana and Urbanist fonts are bundled locally under the SIL Open Font License from Fontsource. The entire 3D scene is procedural; there are no externally hosted models, textures or fonts, no backend and no third-party runtime requests.
+Next.js, React, strict TypeScript, CSS, Three.js/WebGL 2, locally bundled WebP photographs and scene stills, Node.js and npm. Italiana and Urbanist fonts are bundled locally under the SIL Open Font License from Fontsource. All photograph credits, sources, modifications and licenses are documented in [PHOTO-SOURCES.md](docs/PHOTO-SOURCES.md). No backend or external runtime requests.
 
 ## Run locally
 
@@ -53,6 +54,5 @@ npm audit --omit=dev --audit-level=high
 npm run preview
 ```
 
-For production, serve `out/` with the generated per-page CSP/security headers. See [SECURITY.md](docs/SECURITY.md).
+For production, serve `out/` with the generated per-page CSP/security headers. See [SECURITY.md](docs/SECURITY.md). Celebration details are fictional and photographs illustrate the atmosphere, not the actual venue or couple.
 
-All celebration details are fictional and may be adapted for a real invitation. The artwork and 3D geometry are original. The existing illustrated guest artwork is reproducible with `python scripts/create-artwork.py` (Pillow); fallback images are actual captures of the scene.
