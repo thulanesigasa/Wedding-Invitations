@@ -1,9 +1,8 @@
 'use client';
 import {useCallback,useEffect,useRef,useState,type PointerEvent,type KeyboardEvent} from 'react';
-import CityArtwork from './CityArtwork';
 import CityWorld from './CityWorld';
 import CalendarExport from './CalendarExport';
-import {chapterFor,clamp,scenes} from '@/lib/city-motion';
+import {chapterFor,clamp,scenes,photoRoot} from '@/lib/city-motion';
 import {wedding} from '@/features/city-ceremony/content';
 
 export default function CityJourney(){
@@ -73,15 +72,15 @@ export default function CityJourney(){
      <div className="hero-actions"><a href="#rsvp" className="primary-button">Join the celebration <span aria-hidden="true">→</span></a><CalendarExport/></div>
     </div>
     <div className="journey-scene">
-     <div className={'world-frame '+(dragging?'is-dragging':'')} data-world={status} data-view={active} tabIndex={status==='ready'?0:undefined} role="region" aria-label="Interactive architectural city scene. Arrow keys move between four locations; Shift and arrow keys orbit the scene." onKeyDown={keys} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={()=>{drag.current=null;setDragging(false)}}>
-      <div className="world-fallback"><CityArtwork/></div>
+     <div className={'world-frame '+(dragging?'is-dragging':'')} data-world={status} data-view={active} tabIndex={status==='ready'?0:undefined} role="region" aria-label="Interactive photographic city journey. Arrow keys move between five photographs; Shift and arrow keys shift the camera perspective." onKeyDown={keys} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={()=>{drag.current=null;setDragging(false)}}>
+      <div className="world-fallback"><img src={photoRoot+scenes[active].photo} width={1400} height={900} alt={scenes[active].description}/></div>
       <CityWorld controls={settings} onStatus={onStatus}/>
      </div>
      <div className="scene-caption">
-      <div aria-live="polite" aria-atomic="true"><h2>{scenes[active].name}</h2><p>{scenes[active].line}</p></div>
+      <div aria-live="polite" aria-atomic="true"><h2>{scenes[active].name}</h2><p>{scenes[active].line}</p><span className="visually-hidden">{scenes[active].description}</span></div>
       <div className="scene-arrows" aria-label="Explore the city"><button type="button" onClick={()=>select(active-1)} disabled={active===0} aria-label="Previous city view">←</button><button type="button" onClick={()=>select(active+1)} disabled={active===scenes.length-1} aria-label="Next city view">→</button></div>
      </div>
-     {status==='ready'&&!reduced&&<p className="journey-hint">Drag to look around · Scroll or use arrows to travel</p>}
+     {status==='ready'&&!reduced&&<p className="journey-hint">Drag to explore the frame · Scroll or use arrows to travel</p>}
     </div>
    </div>
    <a className="city-exit" href="#our-story">Discover our story <span aria-hidden="true">↓</span></a>

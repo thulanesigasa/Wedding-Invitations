@@ -159,7 +159,6 @@ h2{font-size:clamp(56px,6.1vw,92px)}
 .world-frame.is-dragging{cursor:grabbing}
 .world-frame:focus-visible{outline:2px solid #ef6d58}
 .world-fallback,.world-canvas{position:absolute;inset:0;width:100%;height:100%}
-.world-fallback .city-art{height:100%;width:100%;background:#252421}
 .world-canvas{display:block;opacity:0;transition:opacity 500ms ease-out}
 .world-frame[data-world="ready"] .world-canvas{opacity:1}
 .scene-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;z-index:2;position:relative;padding:6px 0 0 25px}
@@ -207,8 +206,23 @@ h2{font-size:clamp(56px,6.1vw,92px)}
  .journey-hint{font-size:11px;margin-top:8px}
 }
 @media(max-height:580px) and (min-width:761px){.city-stage{min-height:0}.world-frame{height:390px}}
-.world-fallback::after{content:"";position:absolute;inset:0;background:#191918 url('/templates/city-ceremony/view-0.webp') center/cover no-repeat}
-.world-frame[data-view="1"] .world-fallback::after{background-image:url('/templates/city-ceremony/view-1.webp')}
-.world-frame[data-view="2"] .world-fallback::after{background-image:url('/templates/city-ceremony/view-2.webp')}
-.world-frame[data-view="3"] .world-fallback::after{background-image:url('/templates/city-ceremony/view-3.webp')}
 .world-frame[data-world="loading"]+.scene-caption .scene-arrows{visibility:hidden}
+/* Photographic remaster: actual image planes replace all synthetic building renders. */
+.world-fallback::after{content:none}
+.world-fallback img{width:100%;height:100%;display:block;object-fit:cover}
+.world-frame{background:#191918}
+.city-journey{min-height:189svh}
+.journey-scene{margin-left:-8px}
+.journey-copy h1{z-index:2}
+.world-frame[data-world="ready"] .world-fallback{visibility:hidden}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.photo-credits{font-size:13px;color:var(--muted);padding:0 0 25px}
+.photo-credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px}
+.photo-credits summary:before{content:'+';color:var(--red);font-size:17px}
+.photo-credits[open] summary:before{content:'−'}
+.photo-credits p{max-width:780px;margin:0 0 10px}
+.photo-credits ul{padding-left:18px;line-height:1.7}
+@media(max-width:760px){.journey-scene{margin-left:-6px}.city-journey{min-height:0}}
+@media(max-width:760px) and (min-height:700px){.city-journey:not([data-motion="reduced"]){min-height:168svh}}
+@media(max-height:580px) and (min-width:761px){.city-journey{min-height:0}}
+@media(prefers-reduced-motion:reduce){.city-journey{min-height:0}}
