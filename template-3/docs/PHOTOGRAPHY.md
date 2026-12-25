@@ -1,6 +1,6 @@
 # Photography sources
 
-The website uses real photographs, not machine-generated wedding images. The first two depict Johannesburg itself. The industrial exterior, ceremony room and rings are illustrative visual references for the fictional event, not representations of the actual Foundry Hall, ceremony or couple’s possessions. The sources do not imply endorsement by photographers or owners. No identifying people are featured.
+Real photographs appear as separate foreground prints and an editorial skyline image; the decorative 3D background is original procedural architecture, not a photograph or claimed depiction of the real venue. The first two depict Johannesburg itself. The industrial exterior, ceremony room and rings are illustrative visual references for the fictional event, not representations of the actual Foundry Hall, ceremony or couple’s possessions. The sources do not imply endorsement by photographers or owners. No identifying people are featured.
 
 | Local asset | Source and photographer | Rights |
 | --- | --- | --- |
