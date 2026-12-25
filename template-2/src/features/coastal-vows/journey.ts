@@ -1,26 +1,31 @@
-export type PhotoStop={name:string;photo:string;depth:string;aspect:number;focus:readonly [number,number];credit:string;caption:string;};
-const assets='/templates/coastal-vows/';
-/** Real photographs, with authored focal points in texture UV coordinates. */
-export const stops:readonly PhotoStop[]=[
- {name:'The horizon',photo:assets+'horizon.webp',depth:assets+'horizon-depth.webp',aspect:4/3,focus:[.50,.50],credit:'Ros NL',caption:'Hermanus coastline'},
- {name:'The shoreline',photo:assets+'shore.webp',depth:assets+'shore-depth.webp',aspect:1.5,focus:[.49,.43],credit:'Marcio Norris',caption:'Wedding bands, detail'},
- {name:'The Tide House',photo:assets+'terrace.webp',depth:assets+'terrace-depth.webp',aspect:2/3,focus:[.50,.55],credit:'Luiz Lorencetti',caption:'Ceremony inspiration'},
+export type CameraStop = { name:string; eye:readonly [number,number,number]; target:readonly [number,number,number]; };
+export const stops:readonly CameraStop[] = [
+ {name:'The horizon',eye:[-22,12,31],target:[4,2,-6]},
+ {name:'The shoreline',eye:[-9,5.5,16],target:[6,2.2,-7]},
+ {name:'The Tide House',eye:[14.9,6.5,-3.2],target:[6.4,4.0,-5.4]},
 ];
 export function clamp(n:number,min:number,max:number){return Math.min(max,Math.max(min,n));}
 export function smoothStep(n:number){n=clamp(n,0,1);return n*n*(3-2*n);}
+export function coastX(z:number){return 1.7+1.25*Math.sin(z*.105)+.7*Math.cos(z*.25);}
+export function groundY(x:number,z:number){
+ const u=x-coastX(z);
+ return -.52+3.6*smoothStep((u-.3)/4.8)+.2*Math.sin(z*.26)*smoothStep((u-10)/4);
+}
+export function blendPosition(progress:number, key:'eye'|'target'){
+ const p=clamp(progress,0,stops.length-1),a=Math.floor(p),b=Math.min(a+1,stops.length-1),t=smoothStep(p-a);
+ return stops[a][key].map((n,i)=>n+(stops[b][key][i]-n)*t) as [number,number,number];
+}
 export function journeyProgress(anchors:readonly number[],viewportMid:number){
  if(anchors.length<2||viewportMid<=anchors[0])return 0;
  for(let i=1;i<anchors.length;i++)if(viewportMid<anchors[i])return i-1+clamp((viewportMid-anchors[i-1])/Math.max(1,anchors[i]-anchors[i-1]),0,1);
  return anchors.length-1;
 }
-/** Cover the screen without stretching an original photograph. Keep its intended detail centred. */
-export function photoCrop(imageAspect:number,viewportAspect:number,focus:readonly [number,number]){
- const x=Math.min(1,viewportAspect/imageAspect),y=Math.min(1,imageAspect/viewportAspect);
- return {scale:[x,y] as const,center:[clamp(focus[0],x/2,1-x/2),clamp(focus[1],y/2,1-y/2)] as const};
-}
-/** A spatial lens pulls from the current print and settles into the next, in both directions. */
-export function lensFrame(progress:number,angle:number){
- const p=clamp(progress,0,stops.length-1),from=Math.floor(p),to=Math.min(from+1,stops.length-1),fraction=p-from;
- const lift=Math.sin(Math.PI*fraction),orbit=clamp(angle,-.36,.36);
- return {from,to,reveal:from===to?0:smoothStep((fraction-.1)/.8),eye:[orbit*.68+.10*Math.sin(p*Math.PI),.055*lift,3.1-.26*lift] as const,target:[orbit*.12,0,0] as const};
+
+/** A single photographic keepsake rises through the shoreline chapter and
+ * travels back out in either scroll direction; it never replaces the world. */
+export function keepsakePose(progress:number,angle:number,aspect:number){
+ const entry=smoothStep((progress-.48)/.37),exit=smoothStep((progress-1.15)/.40),shown=entry*(1-exit);
+ const h=Math.tan(22.5*Math.PI/180)*4.3,w=h*Math.max(.1,aspect);
+ const radius=Math.min(w*.33,h*.50);
+ return {shown,scale:radius*(.65+.35*shown),position:[-w*.49-w*.38*(1-entry)+w*.17*exit,-h*.27-h*1.5*(1-shown),0] as const,rotation:[.10*(1-shown),-.16+angle*.40+.48*(1-entry)-.3*exit,-.10*(1-entry)+.09*exit] as const};
 }
