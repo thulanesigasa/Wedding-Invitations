@@ -74,6 +74,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 [data-rendered=true] .ring-canvas{opacity:1}
 .stage-caption{position:absolute;right:clamp(28px,6vw,96px);bottom:25px;font-size:13px;color:#c8cfd7;letter-spacing:.025em}
 .stage-caption>span{padding-inline:.2em;color:var(--gold)}
+.static-keepsake{position:absolute;inset:7% 0 8% 38%;transition:inset .72s ease-in-out,opacity .25s ease-out}
+.static-keepsake .poster{position:absolute;width:100%;height:100%;object-fit:contain;transition:opacity .33s ease-out;opacity:0}
+.static-keepsake .poster-closed{opacity:1}
+[data-open=true] .poster-closed,[data-chapter='1'] .poster-closed,[data-chapter='2'] .poster-closed{opacity:0}
+[data-open=true] .poster-open,[data-chapter='1'] .poster-open{opacity:1}
+[data-chapter='1'] .static-keepsake{inset:7% 39% 8% 0}
+[data-chapter='2'] .poster-open{opacity:0}
+[data-chapter='2'] .poster-rings{opacity:1}
+[data-rendered=true] .static-keepsake{opacity:0}
 .journey-chapter{min-height:100svh;padding:clamp(58px,10vh,116px) clamp(32px,8vw,120px);position:relative;display:flex;align-items:center;pointer-events:none;scroll-margin-top:0}
 .hero-chapter{min-height:max(680px,calc(100svh - 84px))}
 .journey-chapter .chapter-copy{width:min(39%,490px);position:relative;z-index:2;pointer-events:auto}
@@ -107,6 +116,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .journey-stage{height:45svh;top:0;margin-bottom:-45svh;z-index:0}
  .stage-caption{right:18px;bottom:8px;font-size:12px}
  .stage-type{font-size:clamp(165px,49vw,350px);top:48%}
+ .static-keepsake,[data-chapter='1'] .static-keepsake{inset:0 3% 4%}
  .journey-chapter{min-height:max(760px,100svh);padding:calc(45svh + 25px) 24px 48px;align-items:flex-start;justify-content:center;z-index:1}
  .journey-chapter .chapter-copy{width:100%;max-width:500px;pointer-events:auto}
  .chapter-copy h1{font-size:clamp(68px,15vw,102px);margin:18px 0;line-height:.87}
@@ -133,68 +143,44 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
  .ring-canvas{display:none!important}
+ .static-keepsake{opacity:1!important}
 }
 @media(max-width:759px){
  .journey-chapter .chapter-copy{background:var(--stage)}
 }
 
-/* Photographs are the cinematic subject; the little hinged keepsake is the
-   tactile trigger, not a substitute for real wedding-ring photography. */
-.ring-journey{--photo-zoom:1.06;--photo-drift:0%}
-.journey-stage .stage-type{left:39%;top:50%;font-size:clamp(200px,40vw,580px)}
-.photo-window{
- position:absolute;inset:0 0 0 44%;overflow:hidden;isolation:isolate;background:#d6d8d9;
- transition:left .76s cubic-bezier(.25,.7,.27,1),right .76s cubic-bezier(.25,.7,.27,1);
+/* A single tangible photographic print moves in the foreground. The original
+   continuous 3D ring studio stays dominant behind it at every chapter. */
+.photographic-print{
+ position:absolute;z-index:3;right:3.5%;bottom:18%;width:min(33vw,405px);
+ margin:0;background:#f0e8d8;padding:10px 10px 7px;
+ color:#27394c;box-shadow:0 18px 34px #09111d70,0 3px 5px #070d1670;
+ transform:perspective(850px) rotateX(13deg) rotateY(-9deg) rotateZ(-5deg);
+ transform-origin:75% 85%;transition:transform .72s cubic-bezier(.22,.7,.25,1),right .76s cubic-bezier(.22,.7,.25,1),bottom .68s ease-in-out;
 }
-.journey-photo{
- position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;
- transform:translateY(var(--photo-drift)) scale(var(--photo-zoom));transform-origin:center;
- opacity:0;clip-path:inset(0 0 0 100%);transition:opacity .38s ease-out,clip-path .68s cubic-bezier(.23,.73,.28,1);
-}
-.photo-macro{opacity:1;clip-path:inset(0);object-position:50% 57%;}
-.photo-keepsake{object-position:50% 54%;clip-path:inset(100% 0 0 0);}
-[data-open=true] .photo-keepsake{opacity:1;clip-path:inset(0);transition-delay:.23s;}
-[data-chapter='1'] .photo-window{left:0;right:44%;}
-.photo-ceremony{object-position:50% 53%;clip-path:inset(0 100% 0 0);}
-[data-chapter='1'] .photo-ceremony{opacity:1;clip-path:inset(0);}
-/* The outgoing image stays behind the moving mask; no blank frame during scene travel. */
-.photo-story{object-position:50% 52%;}
-[data-chapter='2'] .photo-story{opacity:1;clip-path:inset(0);}
-.photo-credit{position:absolute;top:18px;right:18px;color:white;background:#192435;padding:5px 9px;font-size:12px;line-height:1.5;}
-.case-stage{position:absolute;right:0;bottom:10.5%;width:24%;height:35%;z-index:2;transition:opacity .3s ease-out,transform .4s ease-out;}
-[data-chapter='1'] .case-stage,[data-chapter='2'] .case-stage{opacity:0;transform:translateY(7%);}
-.case-stage .ring-canvas{width:100%;height:100%;}
-.static-case{position:absolute;inset:16% 14% 14%;perspective:640px;transform:rotate(-8deg);transition:opacity .2s ease-out;}
-.case-base{position:absolute;bottom:4%;left:0;right:0;height:65%;border:10px solid #293c57;background:#d9cdb6;box-shadow:0 9px 24px #19243570;transform:rotateX(21deg);}
-.case-base img{width:100%;height:100%;object-fit:cover;}
-.case-lid{position:absolute;bottom:12%;left:0;right:0;height:64%;display:grid;place-items:center;background:#2b405e;color:#e8cea3;box-shadow:inset 0 0 0 2px #394f6a;transform-origin:top center;transition:transform .6s ease-in-out;transform:rotateX(21deg);}
-.case-lid span{font:400 26px/1 var(--serif)}
-[data-open=true] .case-lid{transform:rotateX(145deg)}
-[data-rendered=true] .static-case{opacity:0}
-.journey-stage .stage-caption{left:clamp(28px,6vw,96px);right:auto;bottom:26px}
-[data-chapter='1'] .stage-caption{left:auto;right:clamp(28px,6vw,96px)}
-.hero-chapter .case-object{right:0;bottom:7%;top:auto;width:24%;height:38%}
+.print-image{position:relative;overflow:hidden;aspect-ratio:2.15;background:#d6cbd0}
+.print-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .52s ease-out,clip-path .62s cubic-bezier(.22,.7,.25,1)}
+.print-image .print-macro{opacity:1;object-position:50% 51%}
+.print-image .print-ceremony,.print-image .print-gold{opacity:0;clip-path:inset(0 100% 0 0);object-position:50% 56%;}
+.photographic-print figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 19px/1.4 var(--serif);padding:5px 0 0;letter-spacing:0}
+.photographic-print figcaption span{font:400 10px/1.4 var(--sans);color:#536477}
+[data-open=true][data-chapter='0'] .photographic-print{transform:perspective(850px) rotateX(2deg) rotateY(-4deg) rotateZ(-2deg) translateY(-2%);bottom:17%;right:4.8%}
+[data-chapter='1'] .photographic-print{right:66%;bottom:9%;transform:perspective(850px) rotateY(8deg) rotateZ(5deg)}
+[data-chapter='2'] .photographic-print{right:10%;bottom:12%;transform:perspective(850px) rotateX(4deg) rotateY(-5deg) rotateZ(-3deg)}
+[data-chapter='1'] .print-ceremony,[data-chapter='2'] .print-gold{opacity:1;clip-path:inset(0)}
+.journey-stage .stage-caption{bottom:22px}
 .reception-photo{margin:0 0 24px}
-.reception-photo img{width:100%;height:auto;max-width:480px;object-fit:cover;margin:0}
-.reception-photo figcaption{font-size:12px;margin-top:7px;color:var(--muted)}
+.reception-photo img{display:block;width:100%;max-width:480px;height:auto;margin:0;object-fit:cover}
+.reception-photo figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 @media(max-width:759px){
- .journey-stage{height:48svh;margin-bottom:-48svh}
- .journey-stage .stage-type{font-size:clamp(130px,42vw,240px);left:50%}
- .photo-window,[data-chapter='1'] .photo-window{inset:0;}
- .photo-macro{object-position:50% 56%}
- .photo-keepsake{object-position:50% 57%}
- .photo-ceremony{object-position:50% 55%}
- .photo-story{object-position:50% 57%}
- .photo-credit{right:auto;top:auto;left:8px;bottom:8px;font-size:10px;padding:3px 6px}
- .case-stage{width:52%;height:51%;right:0;bottom:1%}
- .hero-chapter .case-object{top:23svh;right:0;left:auto;bottom:auto;width:52%;height:25svh}
- .journey-chapter{padding-top:calc(48svh + 20px)}
+ .photographic-print{width:46%;padding:5px 5px 3px;right:4%;bottom:4.5%;transform:perspective(500px) rotateX(8deg) rotateY(-8deg) rotateZ(-4deg)}
+ .photographic-print figcaption{font-size:13px;padding-top:2px;gap:2px}
+ .photographic-print figcaption span{font-size:8px}
+ [data-open=true][data-chapter='0'] .photographic-print{right:4%;bottom:3.5%;transform:perspective(500px) rotateZ(-2deg)}
+ [data-chapter='1'] .photographic-print{right:50%;bottom:4%;transform:perspective(500px) rotateZ(4deg)}
+ [data-chapter='2'] .photographic-print{right:4%;bottom:4%;transform:perspective(500px) rotateZ(-3deg)}
  .stage-caption{display:none}
- .static-case{inset:14% 15% 18%}
 }
 @media(prefers-reduced-motion:reduce){
- .journey-photo{transform:none!important;transition:none!important}
- .static-case{opacity:1!important}
- .case-lid{transition:none!important}
- .photo-window{transition:none!important}
+ .photographic-print,.print-image img{transition:none!important}
 }

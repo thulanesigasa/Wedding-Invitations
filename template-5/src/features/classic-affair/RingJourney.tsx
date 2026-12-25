@@ -2,14 +2,13 @@
 
 import {useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
-import {clamp,photographPose} from './journey-motion';
+import {clamp} from './journey-motion';
 import {wedding} from './content';
 
 export default function RingJourney({calendar}:{calendar:ReactNode}){
   const journey=useRef<HTMLElement>(null);
   const canvas=useRef<HTMLCanvasElement>(null);
   const openedRef=useRef(false);
-  const chapterRef=useRef(0);
   const pointer=useRef({x:0,y:0});
   const [opened,setOpened]=useState(false);
   const [rendered,setRendered]=useState(false);
@@ -23,12 +22,7 @@ export default function RingJourney({calendar}:{calendar:ReactNode}){
       if(!root)return;
       const bounds=root.getBoundingClientRect();
       progress=clamp(-bounds.top/Math.max(1,bounds.height-window.innerHeight));
-      const pose=photographPose(progress);chapterRef.current=pose.chapter;
-      setChapter(pose.chapter);
-      // Keep every photograph in the same persistent spatial stage. The
-      // camera drifts continuously with actual scroll even within chapters.
-      root.style.setProperty('--photo-zoom',prefers.matches?'1':String(pose.zoom));
-      root.style.setProperty('--photo-drift',prefers.matches?'0%':pose.drift+'%');
+      setChapter(progress<.29?0:progress<.74?1:2);
     }
     const shutdown=()=>{destroy?.();destroy=undefined;setRendered(false);};
     async function setup(){
@@ -41,8 +35,8 @@ export default function RingJourney({calendar}:{calendar:ReactNode}){
           disabled=true;shutdown();
         };
         destroy=mountRingScene(surface,()=>({
-          opened:openedRef.current,active:chapterRef.current===0,
-          x:pointer.current.x,y:pointer.current.y
+          progress,opened:openedRef.current,
+          x:pointer.current.x,y:pointer.current.y,mobile:window.innerWidth<760
         }),stopped);
         setRendered(true);
       } catch {disabled=true;shutdown();}
@@ -59,30 +53,30 @@ export default function RingJourney({calendar}:{calendar:ReactNode}){
     onPointerLeave={()=>{pointer.current={x:0,y:0};}}>
     <div className="journey-stage" aria-hidden="true">
       <div className="stage-type">E <span>&amp;</span> J</div>
-      <div className="photo-window">
-        <img className="journey-photo photo-macro" src="/templates/classic-affair/rings-macro.webp" width="1236" height="1600" alt="" fetchPriority="high"/>
-        <img className="journey-photo photo-keepsake" src="/templates/classic-affair/rings-keepsake.webp" width="1560" height="1034" alt=""/>
-        <img className="journey-photo photo-ceremony" src="/templates/classic-affair/ceremony-inspiration.webp" width="1320" height="880" alt=""/>
-        <img className="journey-photo photo-story" src="/templates/classic-affair/rings-story.webp" width="907" height="1200" alt=""/>
-        <span className="photo-credit">Photographic inspiration</span>
+      <div className="static-keepsake">
+        <img className="poster poster-closed" src="/templates/classic-affair/keepsake-closed.webp" width="960" height="800" alt=""/>
+        <img className="poster poster-open" src="/templates/classic-affair/keepsake-open.webp" width="960" height="800" alt=""/>
+        <img className="poster poster-rings" src="/templates/classic-affair/keepsake-rings.webp" width="960" height="800" alt=""/>
       </div>
-      <div className="case-stage">
-        <div className="static-case">
-          <div className="case-base"><img src="/templates/classic-affair/rings-keepsake.webp" width="1560" height="1034" alt=""/></div>
-          <div className="case-lid"><span>E &amp; J</span></div>
+      <canvas ref={canvas} className="ring-canvas"/>
+      <figure className="photographic-print">
+        <div className="print-image">
+          <img className="print-macro" src="/templates/classic-affair/rings-macro-print.webp" width="1012" height="440" alt=""/>
+          <img className="print-ceremony" src="/templates/classic-affair/ceremony-inspiration.webp" width="1320" height="880" alt=""/>
+          <img className="print-gold" src="/templates/classic-affair/rings-gold-print.webp" width="520" height="370" alt=""/>
         </div>
-        <canvas ref={canvas} className="ring-canvas"/>
-      </div>
+        <figcaption>{chapter===1?'Ceremony detail':chapter===2?'Gold bands':'Ring detail'} <span>Photographic inspiration</span></figcaption>
+      </figure>
       <span className="stage-caption">A Classic Affair<span> — </span> 23.10.27</span>
     </div>
     <section className="journey-chapter hero-chapter" aria-labelledby="hero-title">
       <div className="chapter-copy">
         <p className="invite-line">Together with our families, we invite you to the wedding of</p>
         <h1 id="hero-title">Elena <span>&amp;</span><br/>James</h1>
-        <p className="sr-only">Photographic inspiration: a close-up of real wedding rings. The illustrative photos do not depict this fictional couple or their actual venue.</p>
+        <p className="sr-only">Authentic ring photography is presented as an illustrative keepsake print in the foreground. The photographs do not depict the fictional couple or their actual venue.</p>
         <p className="hero-date">23 October 2027 <span aria-hidden="true"> / </span> Franschhoek</p>
         <button className="case-button" type="button" aria-expanded={opened} aria-controls="case-note" onClick={toggle}>{opened?'Close the ring case':'Open the ring case'} <span aria-hidden="true">{opened?'−':'+'}</span></button>
-        <div id="case-note" className="case-note" role="status">{opened?'Two rings, one promise. The honour of your presence is requested.':'Open the keepsake to discover a photograph of the rings.'}</div>
+        <div id="case-note" className="case-note" role="status">{opened?'Two rings, one promise. The honour of your presence is requested.':'A keepsake of the promises we will make. Open the case to discover the rings.'}</div>
         <a className="hero-link" href="#celebration">Discover the celebration <span aria-hidden="true">↓</span></a>
       </div>
       <button className="case-object" type="button" tabIndex={-1} aria-label={opened?'Close the ring case':'Open the ring case'} onClick={toggle}/>
