@@ -121,7 +121,7 @@
  .journey-chapter.story-chapter{background:#ede2ce;}
  .journey-chapter.terrace-chapter{background:#d7e1d9;}
  .shore-canvas,.stage-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;}
- .stage-fallback{background:#b5c9cb url('/templates/coastal-vows/horizon.svg') 52% center/cover no-repeat;}
+ .stage-fallback{background:#b5c9cb url('/templates/coastal-vows/horizon.webp') 52% center/cover no-repeat;}
  .shore-canvas{opacity:0;touch-action:pan-y;cursor:grab;transition:opacity 350ms var(--ease);}
  .shore-canvas.live{opacity:1;}
  .shore-canvas:active{cursor:grabbing;}
@@ -198,4 +198,43 @@
  .stage-fallback{background-image:url('/templates/coastal-vows/horizon.webp');}
  .stage-fallback[data-scene="1"]{background-image:url('/templates/coastal-vows/shore.webp');}
  .stage-fallback[data-scene="2"]{background-image:url('/templates/coastal-vows/terrace.webp');}
+}
+/* Real photographic relief is the main stage; the control rail sits beneath
+   its focal area instead of competing with the photographs. */
+.coastal{
+ .journey-stage{background:#b8c4c0}
+ .stage-fallback{background-size:cover;background-position:center}
+ .stage-fallback[data-scene="1"]{background-position:49% 57%}
+ .stage-fallback[data-scene="2"]{background-position:50% 45%}
+ .journey[data-hydrated="false"]:has(#story:target) .stage-fallback{background-image:url('/templates/coastal-vows/shore.webp');background-position:49% 57%}
+ .journey[data-hydrated="false"]:has(#terrace:target) .stage-fallback{background-image:url('/templates/coastal-vows/terrace.webp');background-position:50% 45%}
+ .stage-top{top:22px;left:24px;right:24px;display:flex;justify-content:flex-start;text-shadow:none;align-items:flex-start}
+ .stage-top .photo-caption{display:inline-block;background:var(--sand);padding:9px 13px;font-weight:750;color:var(--ink);font-size:.75rem;line-height:1.35}
+ .stage-top .photo-credit{font-weight:500;color:var(--muted)}
+ .scene-controls{left:0;right:0;bottom:0;padding:16px 24px 8px;box-shadow:none}
+ .scene-heading span:first-child{font-size:1.55rem}
+ .scene-buttons{padding-top:5px}
+ .orbit-actions{gap:5px;justify-content:flex-end}
+ @media(max-width:760px){
+  .stage-top{top:9px;left:10px;right:10px}
+  .stage-top .photo-caption{font-size:.65rem;padding:6px 8px}
+  .stage-top .photo-credit{display:inline}
+  .scene-controls{left:0;right:0;bottom:0;padding:9px 12px 2px}
+  .scene-heading span:first-child{font-size:1.24rem}
+  .scene-buttons{padding-top:2px}
+ }
+}
+.coastal{
+ .stage-top .photo-caption:not(.current){display:none;}
+ .journey[data-hydrated="false"]:has(#story:target) .photo-caption,.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption{display:none}
+ .journey[data-hydrated="false"]:has(#story:target) .photo-caption[data-photo="1"],.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption[data-photo="2"]{display:inline-block}
+}
+.coastal{
+ .journey-stage{display:flex;flex-direction:column;}
+ .journey-image{position:relative;flex:1;min-height:0;overflow:hidden;isolation:isolate}
+ .scene-controls{position:relative;left:auto;right:auto;bottom:auto;flex:none}
+ .stage-top span.photo-caption.current{display:inline-block}
+ .stage-top span.photo-credit{display:inline}
+ .journey[data-hydrated="false"]:has(#story:target) .photo-caption.current,.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption.current{display:none}
+ .journey[data-hydrated="false"]:has(#story:target) .photo-caption[data-photo="1"],.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption[data-photo="2"]{display:inline-block}
 }
