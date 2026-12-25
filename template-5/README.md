@@ -6,13 +6,13 @@
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-182B3D?style=flat-square&logo=threedotjs)
 ![Template](https://img.shields.io/badge/Template-05-182B3D?style=flat-square)
 
-A standalone classic wedding invitation for Elena and James. Deep navy stationery, professionally photographed wedding rings and a cinematic tactile keepsake set the tone for a timeless celebration.
+A standalone classic wedding invitation for Elena and James. Deep navy illuminated studio, genuine photographed ring details and a full-width dimensional keepsake set the tone for a timeless celebration.
 
 ## Features
 
-- A full-width photographic scene with authentic macro wedding rings and a tactile original 3D velvet case. Open or close the physical case to reveal a photograph of real rings, with a large masked photographic transition and a locally mapped print inside the case.
-- Scroll from ring photography to a real ceremony photograph and gold-ring detail through a continuous spatial frame. Photo masks, drift and zoom respond to scrolling; scrolling backwards reverses the journey.
-- WebGL is progressively enhanced. Real photographs and a CSS hinged-case fallback present the same invitation states when WebGL fails, JavaScript is disabled, or reduced motion is requested. The guest information is ordinary HTML, never hidden behind the 3D interaction.
+- A full-width dramatic WebGL backdrop with the original velvet case, symbolic gold and platinum ring sculptures, brass fittings and studio lighting. A separate tangible foreground photo print uses authentic macro wedding-ring photography. Open the physical case to reveal the genuine photograph mounted inside its lid.
+- Scroll from the invitation to celebration and story through a continuous spatial camera journey. The 3D rings rise and rotate in the backdrop while the physical foreground print travels across the scene and reveals the ceremony photograph and photographed gold rings. Scrolling backwards reverses the journey.
+- WebGL is progressively enhanced. Original locally rendered studio posters and the genuine foreground print present the invitation states when WebGL fails, JavaScript is disabled, or reduced motion is requested. The guest information is ordinary HTML, never hidden behind the 3D interaction.
 - Date, story, ceremony and reception itinerary, travel guidance and an accessible FAQ.
 - Calendar download, local RSVP acceptance/decline, review, edit and copy.
 - Responsive layout, local typography and reduced-motion support.
@@ -23,10 +23,10 @@ A standalone classic wedding invitation for Elena and James. Deep navy stationer
 | Path | Purpose |
 | --- | --- |
 | `src/app/` | Root route, local fonts, metadata, global styles |
-| `src/features/classic-affair/` | Invitation content, styling, scroll journey, 3D case, photographic journey and scroll-pose logic |
+| `src/features/classic-affair/` | Invitation content, styling, scroll journey, 3D studio backdrop, foreground photography and scroll-pose logic |
 | `src/components/` | Calendar download and RSVP |
 | `src/lib/` | Typed calendar and RSVP validation |
-| `public/templates/classic-affair/` | Optimized licensed photographs and archived original ink engraving |
+| `public/templates/classic-affair/` | Optimized licensed photographs, local fallback studio art and archived ink engraving |
 | `scripts/` | Static security headers, local server, optional artwork generator |
 | `tests/` | Automated motion, calendar, RSVP and privacy-contract tests |
 | `docs/` | Security guidance |
@@ -35,7 +35,7 @@ A standalone classic wedding invitation for Elena and James. Deep navy stationer
 
 Next.js App Router, React 19, strict TypeScript, Three.js (local WebGL renderer, procedural geometry, textures and lighting), CSS, Node.js, npm and local Fontsource Libre Caslon Display / Gantari (SIL Open Font License 1.1, included with the pinned packages). The engraving is generated offline with an optional Python/Pillow script; Python is not a website runtime dependency.
 
-The original 3D case and photographic scene take general inspiration from PeachWeb's scroll-triggered dimensional experiences and MotionSites' cinematic object-led layouts, without reusing their assets, models, code, branding or music. The case loads lazily, limits pixel ratio, suppresses GPU drawing outside its chapter and disposes its GPU resources on teardown. See [photography credits and license](docs/PHOTOGRAPHY.md) for exact source pages, authors and use terms.
+The original 3D case and photographic scene take general inspiration from PeachWeb's scroll-triggered dimensional experiences and MotionSites' cinematic object-led layouts, without reusing their assets, models, code, branding or music. The studio loads lazily, limits pixel ratio, suppresses GPU drawing outside the viewport and disposes its GPU resources on teardown. See [photography credits and license](docs/PHOTOGRAPHY.md) for exact source pages, authors and use terms.
 
 ## Run locally
 
@@ -60,6 +60,6 @@ See [security](docs/SECURITY.md). All couple, venue and event details are fictio
 
 ## Release verification
 
-- Clean npm install, strict TypeScript, 13 automated checks, static production build and production dependency audit.
+- Clean npm install, strict TypeScript, 14 automated checks, static production build and production dependency audit.
 - Production Chromium exercised at 1440×900, 768×1024, 390×844, 320×740 and 844×390, with native touch/keyboard case interaction, responsive framing, scrolling between scenes, FAQ, calendar file and RSVP acceptance/decline/review/edit/copy.
-- No outside runtime requests or guest data storage/transmission; the no-script native form submission is blocked by Content Security Policy. WebGL-disabled and reduced-motion clients retain the real photographic stage, case fallback and wedding information.
+- No outside runtime requests or guest data storage/transmission; the no-script native form submission is blocked by Content Security Policy. WebGL-disabled and reduced-motion clients retain the original rendered backdrop, authentic foreground print and wedding information.
