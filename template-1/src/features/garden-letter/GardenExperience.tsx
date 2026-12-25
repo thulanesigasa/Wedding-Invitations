@@ -1,33 +1,20 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {photographicJourney,scrollFraction} from './motion';
+import {scrollFraction} from './motion';
 
 export default function GardenExperience() {
   const canvas=useRef<HTMLCanvasElement>(null);
   const stage=useRef<HTMLDivElement>(null);
-  const rings=useRef<HTMLImageElement>(null);
-  const aisle=useRef<HTMLDivElement>(null);
-  const aisleImage=useRef<HTMLImageElement>(null);
   const input=useRef({scroll:0,opened:false,pointerX:0,pointerY:0,reduced:false});
   const invalidate=useRef<()=>void>(()=>{});
   const [rendered,setRendered]=useState(false);
   const [opened,setOpened]=useState(false);
   useEffect(()=>{
-    const node=canvas.current,scene=stage.current,macro=rings.current,portal=aisle.current,interior=aisleImage.current;
-    if(!node||!scene||!macro||!portal||!interior)return;
+    const node=canvas.current,scene=stage.current;
+    if(!node||!scene)return;
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     let cancelled=false, controller:{invalidate():void;dispose():void}|undefined, frame=0;
-    // Separate real photographic depths. This is scroll-scrubbed and reversible,
-    // not an autoplay slideshow; direct opening also nudges the macro frame.
-    const draw=()=>{
-      frame=0;
-      const state=input.current, p=photographicJourney(state.scroll,state.opened,state.reduced);
-      const x=state.reduced?0:state.pointerX, y=state.reduced?0:state.pointerY;
-      macro.style.transform=`translate3d(${p.ringShift+x*.65}%,${y*.6}%,0) scale(${p.ringScale+.025})`;
-      portal.style.clipPath=`inset(0 0 0 ${100-p.reveal*100}%)`;
-      interior.style.transform=`translate3d(${(1-p.reveal)*7+x*.45}%,${y*.45}%,0) scale(${p.aisleScale})`;
-      controller?.invalidate();
-    };
+    const draw=()=>{frame=0;controller?.invalidate()};
     invalidate.current=()=>{if(!frame)frame=requestAnimationFrame(draw)};
     const refresh=()=>{
       input.current.reduced=preference.matches;
@@ -60,12 +47,10 @@ export default function GardenExperience() {
     }}
     onPointerLeave={()=>{input.current.pointerX=0;input.current.pointerY=0;invalidate.current()}}>
     <div className="garden-scene">
-      <div className="photo-depth" aria-hidden="true">
-        <img ref={rings} className="rings-photograph" src="/templates/garden-letter/wedding-rings.webp" alt="" width="1600" height="1067" fetchPriority="high"/>
-        <div ref={aisle} className="aisle-reveal"><img ref={aisleImage} className="aisle-photograph" src="/templates/garden-letter/garden-ceremony.webp" alt="" width="1600" height="1066"/></div>
-      </div>
       <div className="garden-fallback" aria-hidden="true">
+        <img className="botanical-fallback" src="/templates/garden-letter/garden-illustration.svg" alt="" width="850" height="780"/>
         <div className="fallback-mail"><div className="fallback-letter">Amara &amp; Daniel<small>16 October 2027</small></div><div className="fallback-pocket"/><div className="fallback-flap"><span/></div></div>
+        <div className="fallback-keepsake"><img className="rings-photograph" src="/templates/garden-letter/wedding-rings.webp" alt="" width="1600" height="1067" fetchPriority="high"/></div>
       </div>
       <canvas aria-hidden="true" ref={canvas} className="garden-canvas"/>
     </div>

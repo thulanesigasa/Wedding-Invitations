@@ -13,12 +13,9 @@ export function scrollFraction(top: number, height: number, stageHeight: number)
   return clamp(-top / Math.max(1, height - stageHeight));
 }
 
-/** Progress for an optical push through a photographic macro into the aisle.
- * The aisle photograph travels across the frame while the macro recedes,
- * and both maintain subtly different depths under the virtual camera.
- */
-export function photographicJourney(scroll: number, opened: boolean, reduced: boolean) {
- const state=gardenProgress(scroll,opened);
- const reveal=reduced?0:state.journey;
- return { reveal, ringScale:1+state.unfold*.035+reveal*.12, aisleScale:1.19-reveal*.09, ringShift:-reveal*10 };
+/** The oval photographic memento has its own depth and follows the physical
+ * letter choreography, then exits beside the envelope as the garden opens. */
+export function keepsakePose(fold:number,travel:number,desktop:boolean) {
+ const f=clamp(fold),t=clamp(travel);
+ return { x:mix(desktop?1.76:1.38,desktop?8:5.5,t),y:mix(.38,.68,f)+t*.7,z:mix(1.32,1.60,f),size:mix(desktop?.84:.66,desktop?.92:.72,f)*(1-.3*t) };
 }

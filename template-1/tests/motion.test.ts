@@ -18,9 +18,10 @@ test('scroll fraction is bounded at every viewport and no-scroll state',()=>{
  assert.equal(scrollFraction(0,600,600),0);
 });
 
-test('photographic movement remains bounded and respects reduced motion',async()=>{
- const {photographicJourney}=await import('../src/features/garden-letter/motion.ts');
- const closed=photographicJourney(0,false,false),opened=photographicJourney(0,true,false),arrived=photographicJourney(1,true,false);
- assert.equal(closed.reveal,0);assert.ok(opened.ringScale>closed.ringScale);
- assert.equal(arrived.reveal,1);assert.ok(arrived.aisleScale<closed.aisleScale);assert.equal(photographicJourney(1,true,true).reveal,0);
+test('photographic keepsake gives the ring detail a separate depth and exits with the letter',async()=>{
+ const {keepsakePose}=await import('../src/features/garden-letter/motion.ts');
+ const closed=keepsakePose(0,0,true),open=keepsakePose(1,0,true),arrival=keepsakePose(1,1,true);
+ assert.ok(open.y>closed.y && open.z>closed.z);assert.ok(open.size>closed.size);
+ assert.ok(arrival.x>open.x && arrival.size<open.size);
+ assert.ok(keepsakePose(0,0,false).size<closed.size);
 });
