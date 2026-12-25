@@ -63,3 +63,4 @@ See [security](docs/SECURITY.md) before hosting. Couple, venue and details are f
 
 - Pinned npm install, strict typecheck, 13 automated tests, static production build and dependency audit.
 - The local artwork and HTML guest information remain accessible independently of the renderer. See the security document for deployment requirements.
+- Production Chromium verified live WebGL on desktop 1280 × 800 and phone 390 × 844, scroll camera travel, both dial directions, keyboard and touchscreen input, local calendar download, FAQ, RSVP accept/decline/review/edit/copy, and empty guest-data storage. Reduced-motion layouts at 320 × 740, 768 × 1024, and 844 × 390, plus unavailable WebGL, rendered the still fallback. With JavaScript disabled, native RSVP submission was blocked by CSP before making a network POST. The browser was tested with a software WebGL renderer; physical GPUs and handsets were not accessed.

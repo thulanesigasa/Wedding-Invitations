@@ -215,3 +215,12 @@ footer{max-width:none;padding:52px 5.4vw}
  .scene-copy .signature{font-size:20px;margin-top:15px}
 }
 .hero-link:focus-visible,.journey-scroll:focus-visible{outline:3px solid #fff1d7;outline-offset:4px}
+/* A rendered frame is ready before the canvas is exposed; avoid ghosting the still. */
+.vineyard-canvas{transition:none}
+.vineyard-stage[data-ready=true] .vineyard-poster{visibility:hidden}
+.light-console input:focus-visible{outline:2px solid #8d4b2b;outline-offset:-4px}
+@media(max-width:680px){
+ .opening.journey-chapter{min-height:0;padding-top:57svh}
+ .light-console{width:min(164px,50vw)}
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){.opening.journey-chapter{padding-top:0}}
