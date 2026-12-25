@@ -32,6 +32,14 @@
       "description": "Warm apricot and bronze cinematic landscape invitation with an interactive sunset dial and original vineyard illustrations.",
       "status": "complete",
       "image": "template-4/public/templates/golden-hour/valley-light.webp"
+    },
+    {
+      "id": 5,
+      "title": "A Classic Affair",
+      "path": "template-5/",
+      "description": "Deep navy and pearl formal stationery with a reversible wax-sealed envelope reveal and original country house ink engraving.",
+      "status": "complete",
+      "image": "template-5/public/templates/classic-affair/merewood-house.webp"
     }
   ]
 }
