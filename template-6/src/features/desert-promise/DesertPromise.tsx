@@ -1,0 +1,21 @@
+import {answers,timeline,wedding} from './content';
+import {Trail} from '@/components/DesertTrail';
+import DesertRsvp from '@/components/DesertRsvp';
+import CalendarExport from '@/components/CalendarExport';
+export default function DesertPromise(){
+ return <>
+  <a className="skip-link" href="#main">Skip to invitation</a>
+  <header className="mast"><a className="wordmark" href="#home">A <span>&</span> E</a><nav aria-label="Invitation"><a href="#our-story">Our story</a><a href="#celebration">The day</a><a href="#rsvp">RSVP</a></nav></header>
+  <main id="main">
+   <section className="hero" id="home" aria-labelledby="invitation-title">
+    <div className="hero-copy"><p className="intro">Together with our families,</p><h1 id="invitation-title">Amara<br/><span>&</span> Elias</h1><p className="invitation-line">Under the open sky,<br/>we choose each other.</p><div className="hero-date"><p>11 September 2027</p><p>Namib Desert, Namibia</p></div><a className="text-link" href="#celebration">Discover the day <span aria-hidden="true">↘</span></a></div>
+    <figure className="hero-art"><img src="/templates/desert-promise/dunes.webp" width="1500" height="1100" alt="A warm, layered illustration of Namib dunes with an acacia tree silhouetted in the valley"/><figcaption>The Namib, where the earth meets the sky</figcaption></figure>
+   </section>
+   <section id="our-story" className="story section"><div className="story-title"><h2>Our way<br/> to here</h2><p>From two paths to one.</p></div><div className="story-content"><Trail/><p>We found each other on a journey that neither of us had planned. Years later, beneath the desert sky, we knew we wanted to return with the people we love most. Join us for a day of stillness, laughter, and a promise that lasts a lifetime.</p></div></section>
+   <section className="day section" id="celebration"><div className="day-intro"><h2>A day beneath<br/>the acacias</h2><p>{wedding.date}<br/>{wedding.location}</p><CalendarExport/></div><ol className="timeline">{timeline.map(item=><li key={item.time}><time>{item.time}</time><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>)}</ol></section>
+   <section className="guest section"><figure><img src="/templates/desert-promise/acacia.webp" width="740" height="780" alt="Original illustration of an acacia beside a canvas shelter in the desert"/></figure><div><h2>Make yourself<br/>at home</h2><h3>Where to find us</h3><p>The Acacia House, near Sesriem in Namibia. Please arrange your stay and travel before the wedding weekend. We will share individual directions with guests.</p><h3>What to bring</h3><p>Light, comfortable clothing for the warmth of the afternoon, shoes for sandy paths, and a layer for the cool desert night.</p><div className="faq">{answers.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+   <section className="reply section" id="rsvp"><div><h2>Come share<br/>our horizon</h2><p>Kindly reply by {wedding.deadline}.</p><p>We would love to celebrate with you.</p></div><DesertRsvp/></section>
+  </main>
+  <footer><span>Amara & Elias</span><span>{wedding.date}</span><a href="#home">Back to the top ↑</a></footer>
+ </>
+}
