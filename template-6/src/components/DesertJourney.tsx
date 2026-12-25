@@ -10,14 +10,16 @@ export function DesertJourney({children}:{children:ReactNode}){
   const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
   const host=section.current,element=canvas.current,frame=stage.current;
   if(!host||!element||!frame)return;
-  let killed=false,cleanup:()=>void=()=>{};
+  let killed=false,generation=0,cleanup:()=>void=()=>{};
   async function activate(){
+   const activation=++generation;
    if(preference.matches||killed||!element||!host||!frame)return;
-   let world:ReturnType<typeof import('@/features/desert-promise/scene/createWorld').createWorld>|undefined;
+   let world:Awaited<ReturnType<typeof import('@/features/desert-promise/scene/createWorld').createWorld>>|undefined;
    try{
     const {createWorld}=await import('@/features/desert-promise/scene/createWorld');
-    if(killed||preference.matches)return;
-    world=createWorld(element);
+    if(killed||activation!==generation||preference.matches)return;
+    world=await createWorld(element);
+    if(killed||activation!==generation||preference.matches){world.dispose();return;}
    }catch{setLive(false);return;}
    let raf=0,last=0,progress=0,target=0,visible=true;
    function read(){
@@ -45,10 +47,10 @@ export function DesertJourney({children}:{children:ReactNode}){
    world.render(0);element.dataset.progress='0.0000';setLive(true);
    requestAnimationFrame(()=>{if(!killed){resize();onScroll();}});
   }
-  function change(){cleanup();setLive(false);if(!preference.matches)void activate();}
+  function change(){generation++;cleanup();setLive(false);if(!preference.matches)void activate();}
   preference.addEventListener('change',change);
   void activate();
-  return()=>{killed=true;cleanup();preference.removeEventListener('change',change);};
+  return()=>{killed=true;generation++;cleanup();preference.removeEventListener('change',change);};
  },[]);
  return <div className="cinematic-route" ref={section} data-live={live?'true':'false'}>
   <div className="cinematic-stage" ref={stage} aria-hidden="true"><canvas ref={canvas}/></div>

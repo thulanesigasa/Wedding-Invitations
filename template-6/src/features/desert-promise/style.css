@@ -1,4 +1,4 @@
-/* An unbroken camera through a real geometric landscape, with moving editorial captions. */
+/* A reversible camera over sourced photographic reliefs, with moving editorial captions. */
 .mast{height:76px;padding:0 clamp(24px,5.5vw,90px);display:flex;align-items:center;justify-content:space-between;background:var(--cream)}
 .wordmark{font-family:var(--serif);font-size:32px;line-height:1;text-decoration:none}.wordmark span{color:var(--clay)}
 nav{display:flex;gap:clamp(18px,4vw,55px)}nav a{display:flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none}nav a:hover{text-decoration:underline}
@@ -66,3 +66,5 @@ nav{display:flex;gap:clamp(18px,4vw,55px)}nav a{display:flex;align-items:center;
  .chapter h1{font-size:58px}.chapter h2{font-size:52px}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-stage{display:none!important}.cinematic-route[data-live="true"] .chapter-still{display:block}.cinematic-route[data-live="true"] .chapter{padding-top:0}}
+
+.photo-note{font-size:15px;line-height:1.5;margin-top:12px;color:#6a4936}.chapter-story .chapter-still img{object-position:53% 49%}.chapter-day .chapter-still img{object-position:50% 46%}

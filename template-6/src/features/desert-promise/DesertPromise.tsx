@@ -11,7 +11,7 @@ export default function DesertPromise(){
   <main id="main">
    <DesertJourney>
     <section className="chapter chapter-hero" id="home" aria-labelledby="invitation-title">
-     <figure className="chapter-still"><img src={art+'journey-dunes.webp'} width="1280" height="720" alt="An original three-dimensional desert landscape at golden hour, crossed by a path through the dunes"/></figure>
+     <figure className="chapter-still"><img src={art+'dunes.webp'} width="1600" height="900" alt="Real photograph of terracotta dunes and scattered acacias in Sossusvlei, Namibia"/></figure>
      <div className="chapter-copy hero-copy">
       <div><p className="intro">Together with our families,</p><h1 id="invitation-title">Amara <span>&</span> Elias</h1></div>
       <p className="invitation-line">Under the open sky,<br/>we choose each other.</p>
@@ -19,16 +19,16 @@ export default function DesertPromise(){
      </div>
     </section>
     <section className="chapter chapter-story" id="our-story">
-     <figure className="chapter-still"><img src={art+'journey-trail.webp'} width="1280" height="720" loading="lazy" decoding="async" alt="The trail approaches a lantern-lined clearing surrounded by desert dunes"/></figure>
+     <figure className="chapter-still"><img src={art+'photo-rings.webp'} width="1120" height="700" loading="lazy" decoding="async" alt="Real close-up photograph of two gold wedding bands resting on textured sandstone"/></figure>
      <div className="chapter-copy"><h2>Our way to here</h2><div><p className="story-lead">From two paths to one.</p><p>We found each other on a journey that neither of us had planned. Years later, beneath the desert sky, we knew we wanted to return with the people we love most. Join us for a day of stillness, laughter, and a promise that lasts a lifetime.</p></div></div>
     </section>
     <section className="chapter chapter-day" id="celebration">
-     <figure className="chapter-still"><img src={art+'journey-ceremony.webp'} width="1280" height="720" loading="lazy" decoding="async" alt="A sculpted linen canopy, timber wedding arch, wooden chairs and lanterns framed by acacias"/></figure>
+     <figure className="chapter-still"><img src={art+'photo-ceremony.webp'} width="1600" height="1000" loading="lazy" decoding="async" alt="Real outdoor ceremony inspiration showing a floral timber arch and empty wooden chairs against a dry hillside"/></figure>
      <div className="chapter-copy"><h2>A day beneath<br/>the acacias</h2><div><p>{wedding.date}<br/>{wedding.location}</p><a className="text-link" href="#day-details">Discover the day <span aria-hidden="true">↓</span></a></div><CalendarExport/></div>
     </section>
    </DesertJourney>
    <section className="day section" id="day-details"><div className="day-intro"><h2>From daylight<br/>to starlight</h2><p>A ceremony beneath the acacias, a shared supper and dancing under the open sky.</p></div><ol className="timeline">{timeline.map(item=><li key={item.time}><time>{item.time}</time><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>)}</ol></section>
-   <section className="guest section"><figure><img src={art+'acacia.webp'} width="740" height="780" alt="Original illustration of an acacia beside a canvas shelter in the desert"/></figure><div><h2>Make yourself<br/>at home</h2><h3>Where to find us</h3><p>The Acacia House, near Sesriem in Namibia. Please arrange your stay and travel before the wedding weekend. We will share individual directions with guests.</p><h3>What to bring</h3><p>Light, comfortable clothing for the warmth of the afternoon, shoes for sandy paths, and a layer for the cool desert night.</p><div className="faq">{answers.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+   <section className="guest section"><figure><img src={art+'photo-camp.webp'} width="1320" height="880" alt="Illustrative real photograph of a desert camp with canvas tents, woven cushions and lanterns"/></figure><div><h2>Make yourself<br/>at home</h2><h3>Where to find us</h3><p>The Acacia House, near Sesriem in Namibia. Please arrange your stay and travel before the wedding weekend. We will share individual directions with guests.</p><p className="photo-note">Photography reflects the atmosphere of the celebration; specific venue details will be shared with invited guests.</p><h3>What to bring</h3><p>Light, comfortable clothing for the warmth of the afternoon, shoes for sandy paths, and a layer for the cool desert night.</p><div className="faq">{answers.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
    <section className="reply section" id="rsvp"><div><h2>Come share<br/>our horizon</h2><p>Kindly reply by {wedding.deadline}.</p><p>We would love to celebrate with you.</p></div><DesertRsvp/></section>
   </main>
   <footer><span>Amara & Elias</span><span>{wedding.date}</span><a href="#home">Back to the top ↑</a></footer>
