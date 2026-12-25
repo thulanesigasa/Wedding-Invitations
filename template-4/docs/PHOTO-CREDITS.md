@@ -1,6 +1,6 @@
 # Photograph credits and usage
 
-The primary cinematic journey uses genuine photographs downloaded from the photographers' public Unsplash pages. All four pages explicitly list the [Unsplash License](https://unsplash.com/license), which permits no-cost, non-exclusive commercial and non-commercial use, modification and distribution. The invitations are original design/engineering work, not a stock-photo service. The source images are not offered for sale or re-licensed separately.
+The continuous 3D background is original procedural scene geometry. Its foreground keepsake, native invitation detail sections, and still fallback use genuine photographs downloaded from the photographers' public Unsplash pages. All four pages explicitly list the [Unsplash License](https://unsplash.com/license), which permits no-cost, non-exclusive commercial and non-commercial use, modification and distribution. The invitations are original design/engineering work, not a stock-photo service. The source images are not offered for sale or re-licensed separately.
 
 | Local asset | Photographer | Source and original camera metadata | Adaptation |
 | --- | --- | --- | --- |
@@ -11,4 +11,4 @@ The primary cinematic journey uses genuine photographs downloaded from the photo
 
 The credits link to the original source pages; the files themselves are bundled locally. They illustrate wedding atmosphere, not the actual fictional couple or Aster Ridge Estate. The photographed vineyard is explicitly located in Tulbagh, not the invitation's fictional Stellenbosch venue. The wedding details and locations remain fictional. No identifiable individuals are depicted, and no photographer or venue endorsement is implied.
 
-The dial simulates visual atmosphere using brightness, saturation and warm grading; it does not claim that different moments were photographed at the fictional venue. The optional procedural 3D garden is maintained separately from the photography.
+The sunlight dial changes the actual original 3D environment when WebGL is available. In the still-photography fallback, it simulates visual atmosphere using brightness, saturation and warm grading; it does not claim that different moments were photographed at the fictional venue. The real rings stay an independent circular sun-glass photographic keepsake over the 3D background.

@@ -5,17 +5,17 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript)
 ![Template](https://img.shields.io/badge/Template-04-86502F?style=flat-square)
 
-A standalone immersive wedding invitation celebrating Mila and Daniel in Stellenbosch. The primary experience is now a cinematic photographic journey through real South African Winelands, a floral ceremony arch, two gold wedding rings and a candlelit reception. The original interactive 3D garden remains available as a secondary view. Apricot, copper and warm plum pair with Bodoni Moda display typography and local photography.
+A standalone immersive wedding invitation celebrating Mila and Daniel in Stellenbosch. The original interactive vineyard, floral ceremony arch and candlelit garden form the continuous cinematic 3D background. Real gold wedding rings travel above the landscape in one circular sun-glass photographic keepsake, and authentic wedding photographs accompany the native invitation details.
 
 ## Features
 
-- Genuine photographer-sourced, optimized local wedding photographs occupy the entire screen. Scroll travels through a continuous four-shot photographic sequence with reversible depth, light grading and subtle pointer motion.
-- The physical sunlight dial adjusts photographic atmosphere from ceremony to evening, or the natural scroll journey if released. This is a visual simulation, not a claim that the images depict a real event or the fictional estate.
-- An optional original locally rendered WebGL vineyard journey with three spatial camera poses, physically animated sunlight, shadows, stars and candlelight. The 3D engine is loaded only if a guest chooses the garden.
-- Wedding story, date, ceremony and reception itinerary, travel and accessible FAQ. Independent calendar file download, local RSVP accept/decline/review/edit/copy.
-- Responsive, native keyboard and touch controls, photography for no-WebGL, and an independent still-photo reading flow for reduced motion or JavaScript-disabled browsers.
-- Static export, strict TypeScript and generated Content Security Policy. No guest-data transmission, persistence, analytics, backend or remote runtime assets.
-- [Photographic credits and license](docs/PHOTO-CREDITS.md): four genuine pictures, not AI-generated images. Photo subjects are illustrative rather than the fictional named people or venue.
+- Original local WebGL vineyard as the default immersive backdrop. Scroll physically moves the camera from the hillside through the vines to the ceremony arch and reception tables. A semantic sunlight dial changes the actual scene's sky, shadows, directional light, candlelight and stars; it also supports manual keyboard and touch operation.
+- One continuous foreground photographic keepsake. Its real gold-band photograph remains crisp inside a simple circular sun-glass aperture. The rim and subtle luminosity follow the sunlight dial, while the object moves along a reversible path into the story stage with bounded pointer tilt. It recedes before the reception rather than obscuring the landscape.
+- Genuine licensed photographic details: real gold wedding bands, floral ceremony arch, South African vineyard and candlelit dinner photographs are retained locally and credited. A dedicated mobile image beat preserves the rings without covering the 3D environment.
+- Wedding story, date, ceremony and reception itinerary, travel and accessible FAQ. Independent calendar download, local RSVP accept/decline/review/edit/copy.
+- Responsive, native keyboard and touch controls. Real still photography remains independently available without WebGL, without JavaScript or with reduced motion; native content is never gated behind the renderer.
+- Static export, strict TypeScript and generated Content Security Policy. No guest-data transmission, persistence, analytics, backend, music or remote runtime assets.
+- [Photographic credits and license](docs/PHOTO-CREDITS.md): four genuine pictures, not AI-added imagery. Photo subjects are illustrative rather than the fictional named people or venue.
 
 ## Project structure
 
@@ -24,9 +24,9 @@ A standalone immersive wedding invitation celebrating Mila and Daniel in Stellen
 | `src/app/` | Root route, local fonts, metadata and global styles |
 | `src/features/golden-hour/` | Original composition, content and styles |
 | `src/components/` | Interactive journey, calendar download and RSVP |
-| `src/features/golden-hour/scene/` | Original 3D vineyard, instanced geometry, camera/sun path and photographic sequencing |
+| `src/features/golden-hour/scene/` | Original 3D vineyard, instanced geometry, camera/sun path, moving photo keepsake and still-photo sequencing |
 | `src/lib/` | Typed calendar and RSVP validation utilities |
-| `public/templates/golden-hour/` | Optimized licensed WebP photographs, legacy illustrative assets and static stylesheet |
+| `public/templates/golden-hour/` | Optimized licensed WebP photographs, local illustrations and static stylesheet |
 | `scripts/` | Security policy, local static server, original artwork generator |
 | `tests/` | Calendar, RSVP and interaction-contract coverage |
 | `docs/` | Security and photographic license guidance |
@@ -60,6 +60,5 @@ See [security](docs/SECURITY.md) before hosting. Couple, venue and details are f
 
 ## Release verification
 
-- Pinned npm install, strict typecheck, 16 automated tests, static production build and dependency audit.
-- Original photographs and native HTML guest information remain independently accessible without the optional WebGL renderer. See [security](docs/SECURITY.md) and [photographic credits](docs/PHOTO-CREDITS.md).
-- Actual production Chromium: 1280 × 800 full photographic journey forwards and backwards, local photo grading in both directions, original optional WebGL garden and return, native keyboard dial, local RSVP paths, FAQ, calendar and credits. At 390 × 844 the real ring portrait has a dedicated unobstructed stage and daylight dial supports touchscreen operation. Reduced-motion static photo layouts checked at 320 × 740, 768 × 1024 and 844 × 390; unavailable WebGL returns to photographs and a JavaScript-disabled browser retains visible photographs and CSP-blocked native RSVP. No external runtime requests, guest storage or uncaught browser errors in the checked interactive flow. Physical devices were not accessed; Chromium used software WebGL.
+- Pinned npm install, strict typecheck, 19 automated tests, static production build and dependency audit.
+- Authentic photographs and native HTML guest information remain independently accessible without the WebGL renderer. See [security](docs/SECURITY.md) and [photographic credits](docs/PHOTO-CREDITS.md).
