@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {clearRingLift,journeyPose,type JourneyPose} from './journey-motion';
+import {caseAngle} from './journey-motion';
 
-type Input = {progress:number;opened:boolean;x:number;y:number;mobile:boolean};
+type Input = {opened:boolean;active:boolean;x:number;y:number};
 const smooth=(current:number,target:number,factor:number)=>current+(target-current)*factor;
 
 export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, failed:()=>void) {
@@ -27,9 +27,6 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
   const fill=new THREE.HemisphereLight(0xeff5ff,0x51412b,1.05);scene.add(fill);
   const accent=new THREE.PointLight(0xffb67d,14,16);accent.position.set(-3,2,3);scene.add(accent);
   const gold=new THREE.MeshStandardMaterial({color:0xd1a254,metalness:1,roughness:.2,envMapIntensity:1.28});
-  const champagne=new THREE.MeshStandardMaterial({color:0xf4d999,metalness:1,roughness:.16,envMapIntensity:1.28});
-  const silver=new THREE.MeshStandardMaterial({color:0xe1e8e9,metalness:1,roughness:.14,envMapIntensity:1.285});
-  const jewel=new THREE.MeshPhysicalMaterial({color:0xf7fafe,metalness:.25,roughness:.035,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.8,flatShading:true});
   const velvet=new THREE.MeshStandardMaterial({color:0x14263f,roughness:.97,metalness:0});
   // Fine woven material: a deterministic local procedural texture, no downloaded assets.
   const textileCanvas=document.createElement('canvas');textileCanvas.width=128;textileCanvas.height=128;
@@ -63,11 +60,15 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
   mesh(rounded(3.7,.65,2.74,.13),velvet,box,0,-.36,0);
   mesh(rounded(3.51,.1,2.55,.04),trim,box,0,-.01,0);
   mesh(rounded(3.35,.13,2.39,.065),lining,box,0,.04,0);
-  // Velvet ring rests and the hand-finished front clasp.
-  for (const x of [-.8,.8]) {
-    mesh(rounded(1.37,.18,1.25,.09),velvet,box,x,.14,0);
-    mesh(rounded(1.28,.045,.09,.02),trim,box,x,.235,0);
-  }
+  // A real photograph is mounted inside the physical case. The actual rings
+  // appear in the photo, not as synthetic metal geometry.
+  mesh(rounded(3.10,.055,2.12,.025),lining,box,0,.14,0);
+  const photoTexture=new THREE.TextureLoader().load('/templates/classic-affair/rings-keepsake.webp');
+  photoTexture.colorSpace=THREE.SRGBColorSpace;
+  photoTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  const photoMaterial=new THREE.MeshBasicMaterial({map:photoTexture});
+  const photo=mesh(new THREE.PlaneGeometry(2.94,1.96),photoMaterial,box,0,.174,0);
+  photo.rotation.x=-Math.PI/2;
   mesh(rounded(.48,.19,.08,.025),gold,box,0,-.24,1.392);
   mesh(rounded(.27,.07,.09,.016),trim,box,0,-.24,1.438);
 
@@ -94,44 +95,6 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
     pin.rotation.z=Math.PI/2;
   }
 
-  const rings=new THREE.Group();product.add(rings);
-  const band=(mat:THREE.Material,engagement:boolean)=>{
-    const group=new THREE.Group();rings.add(group);
-    const radius=engagement?.61:.67;
-    mesh(new THREE.TorusGeometry(radius,engagement?.084:.11,24,96),mat,group);
-    // Tiny contrasting milgrain edges add realistic specular detail.
-    if(!engagement)for(const z of [-.082,.082])mesh(new THREE.TorusGeometry(radius,.027,12,96),champagne,group,0,0,z);
-    if(engagement){
-      // A hand-built brilliant cut: table, faceted crown, girdle and pointed pavilion.
-      const vertices:number[]=[];const radius=.255;const ringsData=[[.12,.65],[.045,1],[-.045,1],[-.22,.04]];
-      for(const [height,scale] of ringsData)for(let i=0;i<12;i++){
-        const a=i*Math.PI/6;vertices.push(Math.cos(a)*radius*scale,height,Math.sin(a)*radius*scale);
-      }
-      const indices:number[]=[];
-      for(let layer=0;layer<3;layer++)for(let i=0;i<12;i++){
-        const a=layer*12+i,b=layer*12+(i+1)%12,c=(layer+1)*12+i,d=(layer+1)*12+(i+1)%12;
-        indices.push(a,b,c,b,d,c);
-      }
-      for(let i=1;i<11;i++)indices.push(0,i+1,i);
-      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setIndex(indices);geometry.computeVertexNormals();
-      const diamond=mesh(geometry,jewel,group,0,.81,0);
-      diamond.rotation.x=.06;
-      const setting=mesh(new THREE.CylinderGeometry(.18,.115,.12,16),silver,group,0,.69,0);
-      setting.rotation.y=Math.PI/8;
-      for(let i=0;i<6;i++){
-        const angle=i*Math.PI/3;
-        const claw=mesh(new THREE.CylinderGeometry(.026,.039,.22,8),silver,group,Math.cos(angle)*.205,.80,Math.sin(angle)*.205);
-        claw.rotation.z=Math.sin(angle)*.13;
-      }
-      for(const side of [-1,1])for(let i=1;i<6;i++){
-        const angle=Math.PI/2+side*i*.17;
-        const stone=mesh(new THREE.OctahedronGeometry(.061,0),jewel,group,Math.cos(angle)*.655,Math.sin(angle)*.655,.065);stone.rotation.z=angle;
-      }
-    }
-    return group;
-  };
-  const first=band(gold,false);const second=band(silver,true);
-
   // Soft shadow textures stay in the renderer; they do not style the site's background.
   const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=128;
   const shadowCtx=shadowCanvas.getContext('2d');
@@ -145,7 +108,7 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
   }
 
   let disposed=false,frame=0,visible=true,last=performance.now();
-  const current:JourneyPose={...journeyPose(getInput().progress,getInput().opened,getInput().mobile)};
+  let lid=caseAngle(getInput().opened);
   let pointerX=0,pointerY=0, width=1,height=1;
   const resize=()=>{
     const r=canvas.getBoundingClientRect();width=Math.max(1,Math.round(r.width));height=Math.max(1,Math.round(r.height));
@@ -154,34 +117,23 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
   const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
   const intersection=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;if(visible&&!frame)frame=requestAnimationFrame(draw)},{threshold:0});
   intersection.observe(canvas);
-  const lightA=new THREE.Color(0xffe4bf),lightB=new THREE.Color(0xf5dcc0),lightC=new THREE.Color(0xffae6f);
-  const tickColor=new THREE.Color();
   function draw(now:number){
     frame=0;if(disposed||!visible)return;
     const dt=Math.min(.05,(now-last)/1000);last=now;
-    const input=getInput();const target=journeyPose(input.progress,input.opened,input.mobile);
-    const amount=1-Math.exp(-dt*7.7);
-    (Object.keys(current) as (keyof JourneyPose)[]).forEach(key=>{current[key]=smooth(current[key],target[key],amount);});
-    pointerX=smooth(pointerX,input.x,amount);pointerY=smooth(pointerY,input.y,amount);
-    camera.setViewOffset(width,height,-width*current.offset,0,width,height);
-    camera.position.set(current.cameraX+pointerX*.25,current.cameraY+pointerY*.15,current.cameraZ);
-    camera.lookAt(0,-.16+current.ringLift*.73,0);
-    product.rotation.y=pointerX*.06;
-    box.position.y=current.boxY;
-    pedestal.position.y=current.boxY+.2;
-    hinge.rotation.x=current.lid;
-    const lift=clearRingLift(current.ringLift,current.lid);
-    const q=Math.min(1,Math.max(0,lift/.62));
-    const rise=Math.max(0,lift-.62);
-    first.visible=q>.10;second.visible=q>.10;
-    first.position.set(-.81+rise*.39,.08+lift+.22*q,Math.sin(current.ringTurn)*.23);
-    first.rotation.set(-Math.PI/2+q*1.47+Math.sin(current.ringTurn)*.24,current.ringTurn*.75,-.13-q*.12);
-    second.position.set(.81-rise*.29,.08+lift+.25*q,-Math.sin(current.ringTurn)*.28);
-    second.rotation.set(-Math.PI/2+q*1.42-Math.sin(current.ringTurn)*.15,-current.ringTurn*.52,.1+q*.19);
-    const enlarged=1+rise*.2;first.scale.setScalar(enlarged);second.scale.setScalar(enlarged);
-    tickColor.copy(lightA).lerp(lightB,Math.min(1,current.light*1.4)).lerp(lightC,Math.max(0,(current.light-.65)/.35));
-    key.color.copy(tickColor);accent.intensity=11+current.light*9;
-    renderer.render(scene,camera);
+    const input=getInput();
+    if(input.active){
+      const amount=1-Math.exp(-dt*7.7);
+      lid=smooth(lid,caseAngle(input.opened),amount);
+      pointerX=smooth(pointerX,input.x,amount);pointerY=smooth(pointerY,input.y,amount);
+      const z=camera.aspect<1.15?12.9:10.5;
+      camera.position.set(3.2+pointerX*.28,3.15+pointerY*.14,z);
+      camera.lookAt(0,.18,0);
+      product.rotation.y=pointerX*.075;
+      box.position.y=-.2;
+      pedestal.position.y=0;
+      hinge.rotation.x=lid;
+      renderer.render(scene,camera);
+    }
     frame=requestAnimationFrame(draw);
   }
   const contextLost=(event:Event)=>{event.preventDefault();failed();};
@@ -195,7 +147,7 @@ export function mountRingScene(canvas:HTMLCanvasElement, getInput:()=>Input, fai
         object.geometry.dispose();
       }
     });
-    [gold,champagne,silver,jewel,velvet,lining,trim,stone,stoneLip].forEach(material=>material.dispose());
-    velvet.bumpMap?.dispose();shadowTexture?.dispose();monogramTexture?.dispose();monogramMaterial?.dispose();envTexture.dispose();renderer.dispose();
+    [gold,velvet,lining,trim,stone,stoneLip,photoMaterial].forEach(material=>material.dispose());
+    photoTexture.dispose();velvet.bumpMap?.dispose();shadowTexture?.dispose();monogramTexture?.dispose();monogramMaterial?.dispose();envTexture.dispose();renderer.dispose();
   };
 }

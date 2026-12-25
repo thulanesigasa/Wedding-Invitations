@@ -6,4 +6,6 @@ The build creates a static export and per-page hash-based CSP, X-Content-Type-Op
 
 There are no analytics, third-party runtime scripts, external font/image requests, cookies or storage APIs. The couple, venue and wedding arrangements are fictional and should be replaced before real client use.
 
-The WebGL scene uses locally bundled Three.js and procedurally created geometry, textures and reflections, with no external assets, remote shaders, requests or device permissions. It stops drawing when the scene is out of view, disposes its resources on unmount and gracefully substitutes locally rendered static artwork for unavailable/lost WebGL or reduced-motion preferences. Visible wedding details are independent of the renderer.
+The WebGL scene uses locally bundled Three.js and procedurally created geometry, textures and reflections, with a same-origin photographic texture and no remote shaders, outside requests or device permissions. It stops drawing when the scene is out of view, disposes its resources on unmount and gracefully substitutes locally bundled real photographs and a static CSS case fallback for unavailable/lost WebGL or reduced-motion preferences. Visible wedding details are independent of the renderer.
+
+The photographs are optimized local WebP files. Their exact source credits and permitted commercial website uses are documented in [PHOTOGRAPHY.md](PHOTOGRAPHY.md). No live stock-image service is contacted by the application.
