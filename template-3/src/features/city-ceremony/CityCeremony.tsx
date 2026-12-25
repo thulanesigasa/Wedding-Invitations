@@ -1,4 +1,4 @@
-import CityArtwork from '@/components/CityArtwork';
+import CityJourney from '@/components/CityJourney';
 import CityTicket from '@/components/CityTicket';
 import CalendarExport from '@/components/CalendarExport';
 import CityRsvp from '@/components/CityRsvp';
@@ -12,21 +12,10 @@ export default function CityCeremony(){
    <nav aria-label="Invitation"><a href="#our-story">Our story</a><a href="#the-day">The day</a><a href="#details">Details</a><a href="#rsvp" className="nav-rsvp">RSVP <span aria-hidden="true">→</span></a></nav>
   </header>
   <main id="main">
-   <section className="hero shell" aria-labelledby="wedding-title">
-    <div className="hero-copy">
-     <p className="hero-intro">Together with our families, we invite you to celebrate</p>
-     <h1 id="wedding-title">Leila<br/><span>&amp; Sizwe</span></h1>
-     <p className="hero-date"><time dateTime="2027-10-16">{wedding.day}</time><br/><span>{wedding.venue} · {wedding.district}</span></p>
-     <div className="hero-actions"><a href="#rsvp" className="primary-button">Join the celebration <span aria-hidden="true">→</span></a><CalendarExport/></div>
-    </div>
-    <div className="hero-visual">
-     <CityArtwork/>
-     <CityTicket/>
-    </div>
-   </section>
+   <CityJourney/>
    <section className="story shell section" id="our-story" aria-labelledby="story-title">
     <h2 id="story-title">A city built<br/>our story</h2>
-    <div className="story-text"><p>What began with coffee on a rainy Saturday turned into eight years of getting wonderfully lost together. Johannesburg became our meeting place, our home and the backdrop to the life we’ve made.</p><p>Now we want our favourite people in the same room, in the city that brought us together. Come hungry, wear your dancing shoes and make another memory with us.</p><p className="signed">With love, Leila &amp; Sizwe</p></div>
+    <div className="story-text"><CityTicket/><p>What began with coffee on a rainy Saturday turned into eight years of getting wonderfully lost together. Johannesburg became our meeting place, our home and the backdrop to the life we’ve made.</p><p>Now we want our favourite people in the same room, in the city that brought us together. Come hungry, wear your dancing shoes and make another memory with us.</p><p className="signed">With love, Leila &amp; Sizwe</p></div>
    </section>
    <section className="day-section" id="the-day" aria-labelledby="day-title">
     <div className="shell day-inner">
