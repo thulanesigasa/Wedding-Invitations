@@ -5,14 +5,14 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs&logoColor=white)
 
-An independent wedding invitation for Amara and Elias, set among the dunes of Namibia. Real Namib photographs, macro gold wedding bands and a photographed outdoor ceremony form a tactile cinematic journey through the invitation. Native scroll controls the direction of a continuous 2.5D photographic camera, rather than an automatically playing slideshow.
+An independent wedding invitation for Amara and Elias, set among the dunes of Namibia. An original animated 3D Namib landscape carries visitors from the dunes to a modelled lantern-lit ceremony. A real macro gold-ring photograph enters as one dimensional foreground moment, and authentic destination, ceremony and camp photographs accompany the practical information. Native scroll controls one continuous reversible 3D camera, rather than an automatically playing slideshow.
 
 ## Features
 
-- Real, licensed photographs of Sossusvlei dunes, aerial sand relief, gold wedding rings, a floral wedding arch and a lantern-lined desert camp.
-- Original Three.js relief meshes constructed from the source photographs, a physical camera push-in with foreground/background parallax, a sand-crest match cut and lens-shaped transition from rings to ceremony. No generated photographic imagery.
+- Real, licensed photographs of Sossusvlei dunes, gold wedding rings, a floral wedding arch and a lantern-lined desert camp.
+- Original Three.js modelled dune terrain, acacias, meandering trail, ceremony canopy and seating, with physical light and scroll-linked camera depth. A single actual-ring macro print arcs into the foreground, with feathered edges, perspective and an interruptible scroll-controlled reveal. The background never switches to a photo slideshow.
 - Responsive editorial captions, native touch and keyboard scroll, reversible movement and on-demand rendering paused off screen.
-- Reduced-motion, no-WebGL and context-loss alternatives show the real local photographs without animation.
+- Reduced-motion, no-WebGL and context-loss alternatives show equivalent stills from the original world, the ring photograph and practical-information photographs without animation.
 - Full ceremony/reception itinerary, guest information, calendar download, FAQ, and local RSVP review, edit and copy. The website never sends or stores guest responses.
 - Strict TypeScript, local fonts and photo assets, reproducible dependency lockfile, static production export and security headers.
 
@@ -22,17 +22,17 @@ An independent wedding invitation for Amara and Elias, set among the dunes of Na
 | --- | --- |
 | `src/app/` | App Router entry point and global styles |
 | `src/features/desert-promise/` | Invitation content, composition and styles |
-| `src/features/desert-promise/scene/` | Photographic relief geometry, physical camera and transition renderer |
+| `src/features/desert-promise/scene/` | Original terrain and venue geometry, continuous camera and foreground photo pose |
 | `src/components/` | Cinematic route lifecycle, RSVP and calendar |
 | `src/lib/` | RSVP and calendar formatting |
-| `public/templates/desert-promise/` | Optimized real local photographs |
+| `public/templates/desert-promise/` | Optimized real local photographs and equivalent original scene stills |
 | `scripts/` | Static server and CSP generator |
 | `tests/` | Unit and project checks |
 | `docs/` | Security/privacy and [exact photography sources/licenses](docs/PHOTO-SOURCES.md) |
 
 ## Technology stack
 
-Next.js, React, strict TypeScript, CSS, Three.js/WebGL 2, real locally bundled WebP photographs, Node.js and npm. Italiana and Urbanist fonts are bundled locally under the SIL Open Font License from Fontsource. All photograph credits, sources, modifications and licenses are documented in [PHOTO-SOURCES.md](docs/PHOTO-SOURCES.md). No backend or external runtime requests.
+Next.js, React, strict TypeScript, CSS, Three.js/WebGL 2, locally bundled WebP photographs and scene stills, Node.js and npm. Italiana and Urbanist fonts are bundled locally under the SIL Open Font License from Fontsource. All photograph credits, sources, modifications and licenses are documented in [PHOTO-SOURCES.md](docs/PHOTO-SOURCES.md). No backend or external runtime requests.
 
 ## Run locally
 
