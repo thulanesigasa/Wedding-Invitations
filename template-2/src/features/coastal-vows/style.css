@@ -97,3 +97,105 @@
 @keyframes shore-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes shore-reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes shore-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+/* Coastal journey: a persistent, interactive 3D scene with in-flow chapters. */
+.coastal{
+ --sand:#f7f1e7;--ink:#1c383e;--sea:#234e58;--accent:#a25338;--muted:#4b6264;--shore:#e9ddca;
+ .topbar{min-height:78px}
+ .journey{position:relative;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:start;background:var(--sand)}
+ .journey-chapters{grid-column:1;grid-row:1;min-width:0;}
+ .journey-stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;min-height:480px;isolation:isolate;overflow:hidden;background:#b5c9cb;}
+ .journey-chapter{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(36px,5.6vw,100px);scroll-margin-top:0;}
+ .journey-chapter h1{font:480 clamp(6rem,12vw,11rem)/.77 'Newsreader Variable',Georgia,serif;letter-spacing:normal;white-space:nowrap;padding:.075em 0 .11em;}
+ .journey-chapter h1 span{font-size:.56em;vertical-align:top;color:var(--accent);line-height:1.2;}
+ .journey-chapter h2{font-size:clamp(3.25rem,5.9vw,5.5rem);max-width:13ch;}
+ .first-chapter{min-height:calc(100svh - 78px);}
+ .journey-chapter .hero-date{justify-content:flex-start;margin-top:1.55rem;font-size:1rem;gap:9px;}
+ .journey-chapter .hero-message{margin-top:1.6rem;font-size:1.12rem;max-width:29ch;}
+ .journey-chapter .button{margin-top:1.9rem;}
+ .journey-scroll{display:inline-flex;align-items:center;gap:.7rem;margin-top:2.35rem;min-height:44px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.9rem}
+ .journey-scroll span{font-size:1.3rem;color:var(--accent);transition:transform 180ms var(--ease)}
+ .journey-scroll:hover span{transform:translateY(4px);}
+ .journey-chapter .story-lead{margin-top:1.65rem;max-width:31ch;font-size:clamp(1.5rem,2.25vw,2.05rem);}
+ .journey-chapter p:not(.story-lead):not(.hero-date):not(.hero-message){font-size:1rem;max-width:43ch;margin-top:1.35rem;}
+ .journey-chapter.story-chapter{background:#ede2ce;}
+ .journey-chapter.terrace-chapter{background:#d7e1d9;}
+ .shore-canvas,.stage-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;}
+ .stage-fallback{background:#b5c9cb url('/templates/coastal-vows/horizon.svg') 52% center/cover no-repeat;}
+ .shore-canvas{opacity:0;touch-action:pan-y;cursor:grab;transition:opacity 350ms var(--ease);}
+ .shore-canvas.live{opacity:1;}
+ .shore-canvas:active{cursor:grabbing;}
+ .stage-top{position:absolute;top:28px;left:28px;right:28px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#203c41;font-size:.79rem;font-weight:800;text-shadow:0 1px 4px #edf1e6;}
+ .scene-controls{position:absolute;left:24px;right:24px;bottom:24px;background:#f7f1e7;color:var(--ink);padding:17px 21px 11px;box-shadow:0 8px 28px #203e4029;}
+ .scene-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;}
+ .scene-heading span:first-child{font:550 1.5rem/1.1 'Newsreader Variable',Georgia,serif;}
+ .scene-heading span:last-child{font-size:.78rem;font-weight:650;color:var(--muted);}
+ .scene-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:9px;gap:12px;}
+ .scene-buttons a{position:relative;text-align:left;border:0;min-height:48px;background:none;padding:6px 0;color:var(--muted);font-size:.78rem;font-weight:750;line-height:1.35;text-decoration:none;}
+ .scene-buttons a::before{content:'';display:block;height:2px;margin-bottom:8px;background:#cad1c6;transform-origin:left;transition:background-color 200ms var(--ease),height 150ms ease;}
+ .scene-buttons a[aria-current="step"]{color:var(--ink);}
+ .scene-buttons a[aria-current="step"]::before{background:var(--accent);}
+ .scene-buttons a:hover::before{background:var(--accent);}
+ .orbit-actions{display:flex;gap:12px;justify-content:flex-end;align-items:center}
+ .orbit-actions button{border:0;background:transparent;min-height:44px;padding:0 5px;color:var(--ink);font-size:.78rem;font-weight:750;}
+ .orbit-actions button:first-child,.orbit-actions button:last-child{font-size:1.25rem;min-width:44px;}
+ .orbit-actions button:hover{text-decoration:underline}
+ .faq-plus{font-size:1.5rem;line-height:1;transition:transform 170ms var(--motion);}
+ details[open] .faq-plus{transform:rotate(45deg);}
+ @media(min-width:761px) and (max-width:1120px){.journey-chapter{padding:5vw;}.journey-chapter h1{font-size:clamp(5rem,12vw,8rem);}}
+ @media(max-width:760px){
+  .journey{display:flex;flex-direction:column;background:var(--sand)}
+  .journey-stage{order:-1;position:sticky;top:0;height:47svh;min-height:290px;max-height:430px;width:100%;z-index:3;}
+  .journey-chapters{width:100%}
+  .journey-chapter{min-height:53svh;padding:34px 24px 38px;scroll-margin-top:47svh;}
+  .first-chapter{min-height:47svh;}
+  .journey-chapter h1{font-size:clamp(4.3rem,16vw,6.2rem);line-height:.78;}
+  .journey-chapter h1 br{display:none}
+  .journey-chapter h1 span{vertical-align:baseline;}
+  .journey-chapter h2{font-size:clamp(3.1rem,9vw,4.25rem);}
+  .journey-chapter .hero-date{margin-top:.86rem;font-size:.86rem;}
+  .journey-chapter .hero-message{margin-top:1rem;font-size:1rem;}
+  .journey-chapter .button{margin-top:1.1rem;}
+  .journey-scroll{margin-top:1rem;}
+  .journey-chapter .story-lead{margin-top:1.3rem;}
+  .journey-chapter p:not(.story-lead):not(.hero-date):not(.hero-message){margin-top:1rem;}
+  .stage-top{top:12px;left:14px;right:14px;font-size:.63rem;}
+  .stage-top span:last-child{display:none;}
+  .scene-controls{left:12px;right:12px;bottom:10px;padding:9px 12px 2px;}
+  .scene-heading span:first-child{font-size:1.3rem}
+  .scene-heading span:last-child{font-size:.68rem}
+  .scene-buttons{padding-top:3px;gap:8px}
+  .scene-buttons a{min-height:44px;font-size:.72rem}
+  .scene-buttons a::before{margin-bottom:4px}
+  .orbit-actions{gap:5px;}
+  .orbit-actions button{min-height:44px;}
+  .journey-chapter.story-chapter{scroll-margin-top:47svh;}
+ }
+ @media(max-width:350px){.journey-chapter{padding-inline:18px}.journey-chapter h1{font-size:3.85rem}}
+ @media(max-height:560px) and (orientation:landscape){.journey-stage{position:relative;top:auto;min-height:420px;height:80svh;max-height:none;align-self:stretch}.journey-chapter{min-height:0;padding-block:54px;scroll-margin-top:12px!important;}.first-chapter{min-height:0;}}
+ @media(prefers-reduced-motion:reduce){.shore-canvas{transition:none;cursor:default;}.journey-scroll:hover span{transform:none;}}
+}
+.coastal{
+ .arrow-ne{display:inline-block;width:13px;height:13px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;position:relative;flex-shrink:0;}
+ .arrow-ne::after{content:'';height:1.5px;width:16px;position:absolute;top:4px;right:-3px;background:currentColor;transform:rotate(-45deg)}
+ @media(min-width:761px) and (min-height:561px){
+  .journey-stage{height:calc(100svh - 78px);top:78px}
+  .topbar{position:sticky;top:0;z-index:5;background:var(--sand);width:100%;padding-inline:var(--gutter);}
+  .journey-chapter{min-height:calc(100svh - 78px);scroll-margin-top:78px}
+  section[id]{scroll-margin-top:90px}
+ }
+}
+.coastal{
+ .css-arrow{display:inline-block;width:12px;height:12px;flex-shrink:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;position:relative;transform:rotate(0);transition:transform 180ms var(--ease);}
+ .css-arrow::after{content:'';height:1.5px;width:15px;position:absolute;top:4px;right:-3px;background:currentColor;transform:rotate(-45deg);}
+ .css-arrow.down{transform:rotate(135deg);}
+ .button:hover .css-arrow{transform:translate(2px,-2px);}
+ .button:hover .css-arrow.down{transform:translateY(2px) rotate(135deg);}
+ .nav-rsvp .css-arrow{width:9px;height:9px;}
+ .nav-rsvp .css-arrow::after{width:11px;top:3px;right:-2px;}
+}
+.coastal{
+ .stage-fallback{background-image:url('/templates/coastal-vows/horizon.webp');}
+ .stage-fallback[data-scene="1"]{background-image:url('/templates/coastal-vows/shore.webp');}
+ .stage-fallback[data-scene="2"]{background-image:url('/templates/coastal-vows/terrace.webp');}
+}

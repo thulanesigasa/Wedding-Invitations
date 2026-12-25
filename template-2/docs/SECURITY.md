@@ -1,6 +1,6 @@
 # Security and privacy
 
-Coastal Vows is a static export. There are no server APIs, accounts, analytics, payment services, remote fonts or external scripts. RSVP details exist only in the active React component and are copied solely on the guest's request. No data is stored or transmitted automatically. The site does not claim that an RSVP was sent.
+Coastal Vows is a static export. There are no server APIs, accounts, analytics, payment services, remote fonts or external scripts. RSVP details exist only in the active React component and are copied solely on the guest's request. No data is stored or transmitted automatically. The site does not claim that an RSVP was sent. The coastal scene is generated entirely on-device with locally bundled Three.js and authored geometry/shaders; no image processing, camera, microphone, geolocation, motion sensors or remote asset requests are used. A WebGL-disabled or context-lost browser receives the authored static stills. Reduced-motion preferences stop autonomous wave animation and snap between requested chapter views. Rendering work is skipped outside the visible scene and resources are disposed when its component unmounts.
 
 ## Production publishing
 
