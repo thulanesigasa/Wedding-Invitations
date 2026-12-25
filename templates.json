@@ -24,6 +24,14 @@
       "description": "Black, ivory and vermilion urban poster with an interactive invitation ticket and original architectural artwork.",
       "status": "complete",
       "image": "template-3/public/templates/city-ceremony/poster.png"
+    },
+    {
+      "id": 4,
+      "title": "Golden Hour",
+      "path": "template-4/",
+      "description": "Warm apricot and bronze cinematic landscape invitation with an interactive sunset dial and original vineyard illustrations.",
+      "status": "complete",
+      "image": "template-4/public/templates/golden-hour/valley-light.webp"
     }
   ]
 }

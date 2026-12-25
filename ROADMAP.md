@@ -7,7 +7,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 01 | The Garden Letter | Ivory and olive; split botanical editorial |
 | 02 | Coastal Vows | Chalk blue and sand; horizon-led seaside composition |
 | 03 | The City Ceremony | Black, ivory and vermilion; urban typographic poster with tactile ticket reveal (complete) |
-| 04 | Golden Hour | Apricot and bronze; warm cinematic image-led sequence |
+| 04 | Golden Hour | Apricot and bronze; warm cinematic image-led sequence with interactive sunset dial (complete) |
 | 05 | A Classic Affair | Deep navy and pearl; formal centered stationery |
 | 06 | Desert Promise | Terracotta and cream; expansive desert-inspired layout |
 | 07 | Modern Museum | White, black and cobalt; gallery-like asymmetrical grid |
