@@ -69,13 +69,13 @@ nav{display:flex;gap:clamp(18px,4vw,55px)}nav a{display:flex;align-items:center;
 
 .photo-note{font-size:15px;line-height:1.5;margin-top:12px;color:#6a4936}
 
-/* The landscape remains the principal canvas. The ring image has a single
-   sculpture-like macro moment rather than a repeated photo-card treatment. */
+/* The modelled desert remains the canvas. One real ring photograph is a
+   tangible, unframed keepsake print rather than a UI card or fuzzy montage. */
 .cinematic-stage{perspective:1250px;perspective-origin:70% 38%}
-.ring-detail{position:absolute;top:8%;right:3%;width:49%;max-width:670px;aspect-ratio:1.6;transform-origin:62% 48%;transform-style:preserve-3d;opacity:0;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 20px 25px #36261945)}
+.ring-detail{position:absolute;top:13%;right:5%;width:35%;max-width:490px;aspect-ratio:1.16;transform-origin:62% 70%;transform-style:preserve-3d;opacity:0;pointer-events:none;will-change:transform,opacity;background:#a47b51;box-shadow:-15px 22px 29px #3626194f,-2px 3px 5px #36261938}
 .ring-detail[data-visible="false"]{visibility:hidden}
-.ring-detail img,.chapter-still .still-ring{display:block;width:100%;height:100%;object-fit:cover;mask-image:radial-gradient(ellipse 49% 49% at 53% 48%,#000 0 57%,#000 65%,transparent 98%);mask-repeat:no-repeat}
-.chapter-still .still-ring{position:absolute;top:9%;right:3%;width:48%;height:auto;aspect-ratio:1.6}
+.ring-detail img,.chapter-still .still-ring{display:block;width:100%;height:100%;object-fit:cover;object-position:53% 48%}
+.chapter-still .still-ring{position:absolute;top:13%;right:5%;width:35%;height:auto;aspect-ratio:1.16;object-fit:cover;transform:perspective(1250px) rotateY(-4deg) rotateX(5deg) rotateZ(-4deg);box-shadow:-15px 22px 29px #3626194f,-2px 3px 5px #36261938}
 .live-ring-description{display:none}
 .cinematic-route[data-live="true"] .live-ring-description{display:block}
 .ceremony-photo{margin:32px 0 0;max-width:600px}
@@ -83,8 +83,8 @@ nav{display:flex;gap:clamp(18px,4vw,55px)}nav a{display:flex;align-items:center;
 .guest-photographs{display:grid;gap:18px;align-self:start}
 .guest-photographs img{width:100%;height:auto;max-height:unset;object-fit:cover}
 @media(max-width:620px){
- .ring-detail{top:9%;right:0;width:75%;max-width:unset;filter:drop-shadow(0 8px 15px #36261945)}
- .chapter-still .still-ring{top:10%;right:0;width:75%}
+ .ring-detail{top:11%;right:4%;width:54%;max-width:unset;box-shadow:-7px 10px 16px #36261943,-1px 2px 3px #36261938}
+ .chapter-still .still-ring{top:11%;right:4%;width:54%;box-shadow:-7px 10px 16px #36261943}
  .ceremony-photo{margin-top:26px;margin-bottom:38px}
  .guest-photographs{gap:12px}
 }

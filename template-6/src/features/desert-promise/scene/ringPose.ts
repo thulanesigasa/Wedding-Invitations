@@ -12,6 +12,6 @@ export function ringPose(rawProgress:number){
   y:(1-enter)*12+leave*15,
   scale:.83+enter*.17-leave*.10,
   yaw:-16+enter*12+leave*12,
-  roll:-3+enter*1.5+leave*3,
+  roll:-7+enter*3+leave*5,
  };
 }

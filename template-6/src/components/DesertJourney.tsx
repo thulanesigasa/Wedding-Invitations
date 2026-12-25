@@ -17,7 +17,7 @@ export function DesertJourney({children}:{children:ReactNode}){
    // All values derive from the bounded authored route; no user-input or
    // externally supplied CSS is evaluated. Real photo pixels stay intact.
    foreground!.style.opacity=String(detail.opacity);
-   foreground!.style.transform=`translate3d(${detail.x}%,${detail.y}%,0) rotateY(${detail.yaw}deg) rotateZ(${detail.roll}deg) scale(${detail.scale})`;
+   foreground!.style.transform=`translate3d(${detail.x}%,${detail.y}%,0) rotateY(${detail.yaw}deg) rotateX(5deg) rotateZ(${detail.roll}deg) scale(${detail.scale})`;
    foreground!.dataset.visible=String(detail.visible);
   }
   async function activate(){

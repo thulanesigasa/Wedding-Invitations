@@ -10,7 +10,7 @@ An independent wedding invitation for Amara and Elias, set among the dunes of Na
 ## Features
 
 - Real, licensed photographs of Sossusvlei dunes, gold wedding rings, a floral wedding arch and a lantern-lined desert camp.
-- Original Three.js modelled dune terrain, acacias, meandering trail, ceremony canopy and seating, with physical light and scroll-linked camera depth. A single actual-ring macro print arcs into the foreground, with feathered edges, perspective and an interruptible scroll-controlled reveal. The background never switches to a photo slideshow.
+- Original Three.js modelled dune terrain, acacias, meandering trail, ceremony canopy and seating, with physical light and scroll-linked camera depth. A single actual-ring macro print arcs into the foreground, with a clean print edge, grounded shadow, spatial perspective and an interruptible scroll-controlled reveal. The background never switches to a photo slideshow.
 - Responsive editorial captions, native touch and keyboard scroll, reversible movement and on-demand rendering paused off screen.
 - Reduced-motion, no-WebGL and context-loss alternatives show equivalent stills from the original world, the ring photograph and practical-information photographs without animation.
 - Full ceremony/reception itinerary, guest information, calendar download, FAQ, and local RSVP review, edit and copy. The website never sends or stores guest responses.
