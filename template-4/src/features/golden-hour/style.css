@@ -1,50 +1,18 @@
-.topbar{max-width:1420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:21px 48px;gap:18px}
+/* Native invitation layout and forms */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .wordmark{font-family:'Bodoni Moda Variable',Georgia,serif;font-size:24px;line-height:1;text-decoration:none}
 .topbar nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .topbar nav a{font-size:13px;font-weight:600;text-decoration:none;padding:10px 0}
 .topbar nav a:last-child{color:var(--bronze-dark);border-bottom:1px solid currentColor}
-main{max-width:1420px;margin:auto;padding:0 48px}
-.opening{display:flex;align-items:flex-end;justify-content:space-between;padding:36px 0 30px;gap:32px}
-.invite-line{font-size:13px;color:var(--muted);margin-bottom:10px}
-.opening h1{font-size:clamp(62px,8vw,116px);font-weight:500;line-height:.99}
-.opening h1 span{font-weight:400;font-size:.77em;color:var(--bronze)}
-.opening-aside{min-width:240px;text-align:right;padding-bottom:4px}
-.opening-aside p{font-size:14px;color:var(--muted);margin-bottom:15px}
+.invite-line{margin-bottom:10px}
 .primary-button,.subtle-button{border:0;border-radius:0;display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 23px;font-size:14px;font-weight:650;text-decoration:none;transition:background 180ms ease-out,transform 150ms ease-out}
 .primary-button{color:#fff9ef;background:var(--bronze-dark)}
-.primary-button:hover{background:#4d2a19}.primary-button:active,.subtle-button:active,.sun-dial:active{transform:scale(.97)}
+.primary-button:hover{background:#4d2a19}
+.primary-button:active,.subtle-button:active{transform:scale(.97)}
 .subtle-button{background:none;color:inherit;border-bottom:1px solid currentColor;padding-left:0;padding-right:0}
-.sunset{position:relative;isolation:isolate}
-.landscape{height:clamp(450px,39vw,560px);position:relative;overflow:hidden;background:#cf9670;isolation:isolate}
-.scene{position:absolute;inset:0;background-position:center;background-size:cover;pointer-events:none}
-.scene-day{background-image:url('/templates/golden-hour/valley-light.webp')}
-.scene-night{background-image:url('/templates/golden-hour/valley-evening.webp');clip-path:inset(0 0 100% 0);transition:clip-path 720ms cubic-bezier(.55,.05,.3,1);will-change:clip-path}
-.sunset[data-evening=true] .scene-night{clip-path:inset(0)}
-.moment-caption{position:absolute;bottom:25px;left:27px;max-width:min(350px,55%);background:#fff5e7;color:var(--ink);padding:20px 25px}
-.moment-caption{animation:caption-in 220ms ease-out both}@keyframes caption-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.moment-caption time{font-size:13px;color:#6b4935;font-weight:650;font-variant-numeric:tabular-nums}
-.moment-caption h2{font-size:31px;margin:4px 0 8px}
-.moment-caption p{font-size:13px;line-height:1.55}
-.sun-dial{position:absolute;right:29px;bottom:25px;min-width:164px;min-height:124px;padding:12px 15px;background:#fff5e7;color:#59301c;border:0;display:grid;align-items:center;justify-items:center;gap:5px;transition:transform 150ms ease-out,background 350ms ease-out,color 350ms ease-out}
-.sun-dial:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.dial-arc{position:relative;width:114px;height:59px;display:block;border-radius:65px 65px 0 0;border:1px solid currentColor;border-bottom:0}
-.dial-arm{position:absolute;bottom:0;left:calc(50% - 1px);height:58px;width:2px;transform-origin:50% 100%;transform:rotate(-57deg);transition:transform 720ms cubic-bezier(.4,0,.2,1)}
-.dial-orb{width:24px;height:24px;position:absolute;left:-11px;top:-12px;background:#c46c2d;border-radius:50%;transition:background 280ms ease-out,box-shadow 350ms ease-out;box-shadow:0 0 0 4px #f9d6aa}
-.dial-horizon{position:absolute;bottom:0;left:-6px;right:-6px;height:1px;background:currentColor}
-.dial-label{font-size:13px;font-weight:650;white-space:nowrap}
-.sunset[data-evening=true] .sun-dial{background:#382820;color:#fff1d5}
-.sunset[data-evening=true] .dial-arm{transform:rotate(57deg)}
-.sunset[data-evening=true] .dial-orb{background:#ffbc60;box-shadow:0 0 0 4px #624928}
-.scene-caption{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:12px;color:var(--muted)}
-.chapter{margin-top:105px}
-.story{display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:clamp(36px,9vw,155px)}
-.story-portrait{max-width:460px;margin-left:36px}
-.story-portrait img{width:100%;object-fit:cover;aspect-ratio:4/5}
-.story-copy{max-width:550px}
 .chapter h2{font-size:clamp(44px,5.4vw,80px)}
-.story-copy p,.day-intro p,.travel-copy p,.rsvp-copy p{max-width:500px;margin-top:18px;color:var(--muted)}
-.story-copy .signature{font-family:'Bodoni Moda Variable',Georgia,serif;font-size:25px;color:var(--bronze);margin-top:36px}
-.day{display:grid;grid-template-columns: .9fr 1.2fr;gap:70px;padding:62px 50px;background:var(--apricot)}
+.day-intro p,.travel-copy p,.rsvp-copy p{max-width:500px;margin-top:18px;color:var(--muted)}
+.day{display:grid;grid-template-columns:.9fr 1.2fr;gap:70px;padding:62px 50px;background:var(--apricot)}
 .day-intro .subtle-button{margin-top:20px}
 .timeline{list-style:none;padding:0}
 .timeline li{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:19px 0}
@@ -52,10 +20,10 @@ main{max-width:1420px;margin:auto;padding:0 48px}
 .timeline time{color:var(--bronze-dark);font-weight:650;font-variant-numeric:tabular-nums}
 .timeline h3{font-size:17px;font-weight:650;margin-bottom:5px}
 .timeline p{font-size:14px;line-height:1.55;color:var(--muted)}
-.travel{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,.85fr);gap:50px;align-items:center}
-.travel-photo{height:380px;background:#ad8060 url('/templates/golden-hour/valley-evening.webp') center/cover}
+.travel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:50px;align-items:center}
+.travel-photo{background:#ad8060 center/cover}
 .travel-copy h3{font-size:18px;margin-top:24px}
-.faq{display:grid;grid-template-columns: .8fr 1.2fr;gap:60px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
 .faq details{padding:16px 0;border-bottom:1px solid #d9c8ba}
 .faq summary{cursor:pointer;font-size:16px;font-weight:650;min-height:44px;padding:8px 26px 8px 0;list-style:none;position:relative}
 .faq summary::-webkit-details-marker{display:none}
@@ -77,13 +45,173 @@ main{max-width:1420px;margin:auto;padding:0 48px}
 .review-actions{display:flex;gap:18px;flex-wrap:wrap}.review-actions .primary-button{width:auto;flex:1}
 .status{min-height:24px;font-size:13px;color:var(--bronze-dark);margin-top:12px}
 .copied{animation:success 320ms ease-out}@keyframes success{50%{transform:scale(1.025)}}
-footer{max-width:1420px;margin:auto;padding:52px 48px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px}
+footer{margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px}
 footer p:first-child{font-family:'Bodoni Moda Variable',Georgia,serif;font-size:25px;color:var(--ink)}
-@media(max-width:940px){main{padding:0 28px}.topbar,footer{padding-left:28px;padding-right:28px}.opening{padding-top:30px}.opening h1{font-size:clamp(58px,8.7vw,95px)}.opening-aside{min-width:205px}.chapter{margin-top:78px}.story{gap:45px}.story-portrait{margin-left:0}.day,.rsvp{padding:42px 34px;gap:32px}.travel,.faq{gap:32px}}
-@media(max-width:680px){
- .topbar{align-items:flex-start;gap:8px;padding:17px 18px;flex-direction:column}.wordmark{font-size:22px}.topbar nav{width:100%;justify-content:space-between;gap:8px}.topbar nav a{min-height:44px;font-size:12px;padding:11px 0}
- main{padding:0 18px}.opening{display:block;padding:30px 0 24px}.invite-line{font-size:12px}.opening h1{font-size:clamp(52px,12vw,78px)}.opening-aside{text-align:left;padding-top:16px}.opening-aside p{font-size:13px}
- .landscape{height:auto;display:flex;flex-direction:column;padding-top:260px}.scene{height:260px;bottom:auto;background-position:57% center}.moment-caption{position:static;max-width:none;padding:16px;background:#f8e7d8;min-height:144px}.moment-caption h2{font-size:26px}.moment-caption p{font-size:12px}.sun-dial{right:10px;top:163px;bottom:auto;min-width:144px;min-height:87px;padding:8px 12px;gap:3px}.dial-arc{width:78px;height:40px}.dial-arm{height:40px}.dial-orb{width:18px;height:18px;left:-8px;top:-8px}.dial-label{font-size:12px}
- .scene-caption{display:block;font-size:11px}.scene-caption span{display:block}.chapter{margin-top:65px}.story,.day,.travel,.faq,.rsvp{display:block}.story-portrait img{aspect-ratio:4/4.5}.story-copy{padding-top:28px}.chapter h2{font-size:48px}.story-copy p,.day-intro p,.travel-copy p,.rsvp-copy p{font-size:15px}.day,.rsvp{padding:28px 20px}.timeline{margin-top:28px}.timeline li{grid-template-columns:55px 1fr;gap:12px}.timeline p{font-size:13px}.travel-photo{height:260px}.travel-copy{padding-top:26px}.faq>div{margin-top:15px}.rsvp-panel{margin-top:28px}.rsvp-choices{gap:0;display:block}.review-actions{display:block}.review-actions .primary-button{width:100%}.review-actions .subtle-button{margin-top:8px}footer{padding:33px 18px;display:block}footer>p,footer>a{display:block;margin-bottom:8px}
+@media(max-width:940px){
+ .day,.rsvp{padding:42px 34px;gap:32px}.travel,.faq{gap:32px}
 }
-@media(max-width:360px){.opening h1{font-size:51px}.chapter h2{font-size:43px}.landscape{height:auto;padding-top:225px}.scene{height:225px}.sun-dial{top:128px}.moment-caption{min-height:140px}.moment-caption{padding:13px}.moment-caption h2{font-size:23px}.primary-button{padding:12px 16px}.rsvp,.day{padding:24px 15px}}
+@media(max-width:680px){
+ .topbar{align-items:flex-start;gap:8px;flex-direction:column}.wordmark{font-size:22px}
+ .topbar nav{width:100%;justify-content:space-between;gap:8px}.topbar nav a{min-height:44px;font-size:12px;padding:11px 0}
+ .day,.travel,.faq,.rsvp{display:block}.chapter h2{font-size:48px}
+ .day-intro p,.travel-copy p,.rsvp-copy p{font-size:15px}
+ .day,.rsvp{padding:28px 20px}.timeline{margin-top:28px}.timeline li{grid-template-columns:55px 1fr;gap:12px}.timeline p{font-size:13px}
+ .travel-copy{padding-top:26px}.faq>div{margin-top:15px}.rsvp-panel{margin-top:28px}.rsvp-choices{gap:0;display:block}
+ .review-actions{display:block}.review-actions .primary-button{width:100%}.review-actions .subtle-button{margin-top:8px}
+ footer{display:block}footer>p,footer>a{display:block;margin-bottom:8px}
+}
+@media(max-width:360px){.chapter h2{font-size:43px}.primary-button{padding:12px 16px}.rsvp,.day{padding:24px 15px}}
+/* The vineyard is the invitation's stage: a single camera follows the entire walk.
+   Text remains native HTML, while the renderer is purely visual and optional. */
+.topbar{max-width:none;padding:21px 5.4vw;background:var(--paper);position:relative;z-index:5}
+main{max-width:none;padding:0}
+.vineyard-journey{position:relative;isolation:isolate;background:#c59d72}
+.vineyard-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#c59d72}
+.vineyard-poster,.vineyard-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vineyard-poster{background-position:center center;background-size:cover;pointer-events:none}
+.day-poster{background-image:url('/templates/golden-hour/valley-light.webp')}
+.evening-poster{background-image:url('/templates/golden-hour/valley-evening.webp');opacity:0;transition:opacity 560ms ease-in-out}
+.vineyard-stage[data-evening=true] .evening-poster{opacity:1}
+.vineyard-canvas{opacity:0;transition:opacity 420ms ease-out}
+.vineyard-stage[data-ready=true] .vineyard-canvas{opacity:1}
+.journey-overlays{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.journey-chapter{min-height:100vh;min-height:100svh;padding:clamp(36px,5.4vw,86px);display:flex;align-items:flex-end;position:relative;pointer-events:none}
+.journey-chapter a,.scene-copy,.hero-editorial{pointer-events:auto}
+.opening{align-items:flex-end;justify-content:space-between;padding-bottom:85px;gap:26px}
+.hero-editorial{background:#392a23;color:#fff1d7;padding:clamp(28px,4vw,54px);max-width:min(71vw,830px);width:max-content}
+.hero-editorial .invite-line{color:#d9bc9e;font-size:13px;max-width:400px}
+.opening h1{font-size:clamp(64px,8.2vw,124px);line-height:.94;font-weight:500;white-space:nowrap;margin:6px 0 21px}
+.opening h1 span{color:#dcaa72;font-size:.77em}
+.hero-details{display:flex;align-items:flex-end;justify-content:space-between;gap:36px}
+.hero-details>p{font-size:13px;color:#f1d6b6;line-height:1.65}
+.hero-link{display:inline-flex;gap:17px;align-items:center;justify-content:space-between;font-size:13px;min-height:44px;min-width:175px;text-decoration:none;border-bottom:1px solid currentColor;color:#fff1d7;transition:transform 150ms ease-out}
+.hero-link span{font-size:20px;line-height:1}
+.hero-link:active{transform:scale(.97)}
+.journey-scroll{position:absolute;left:clamp(36px,5.4vw,86px);bottom:20px;color:#fff5dd;background:#392a23;padding:9px 15px;min-height:44px;font-size:13px;display:flex;gap:21px;align-items:center;text-decoration:none}
+.journey-scroll span{font-size:21px}
+.story-moment{justify-content:flex-end;align-items:center}
+.scene-copy{background:#f8e8ce;color:#513525;padding:clamp(25px,3.6vw,55px);max-width:min(39vw,510px);box-shadow:0 12px 40px #25130c25}
+.scene-copy h2{font-size:clamp(42px,4.6vw,75px);line-height:1}
+.scene-copy p{font-size:14px;line-height:1.65;margin-top:16px;color:#6b4b36}
+.scene-copy .signature{font-family:'Bodoni Moda Variable',Georgia,serif;color:#8b512e;font-size:23px;margin-top:25px}
+.reception-moment{justify-content:flex-start;align-items:center}
+.reception-copy{background:#392a31;color:#fff1d7}
+.reception-copy p{color:#e1c4a6}
+.reception-copy .reception-cue{font-size:13px;margin:0 0 11px;color:#dfb98a}
+.reception-copy .hero-link{margin-top:15px}
+.light-console{position:absolute;z-index:4;top:30px;right:clamp(30px,3.5vw,60px);width:252px;background:#eee0c5;color:#583c28;padding:19px 21px 15px}
+.light-reading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:#705037;margin-bottom:9px}
+.light-reading .light-time{font-family:'Bodoni Moda Variable',Georgia,serif;font-size:36px;line-height:1;color:#50301c;font-variant-numeric:tabular-nums}
+.light-console label{display:block;font-size:14px;font-weight:650}
+.light-console input{display:block;width:100%;height:44px;min-height:44px;margin:0;accent-color:#a55c35;cursor:ew-resize;touch-action:pan-y}
+.light-console input::-webkit-slider-runnable-track{height:2px;background:#ad835a}
+.light-console input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#b77742;border:2px solid #f8e8ca;margin-top:-10px;box-shadow:0 0 0 1px #936138}
+.light-console input{-webkit-appearance:none;appearance:none;background:none}
+.light-console input::-moz-range-track{height:2px;background:#ad835a}
+.light-console input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#b77742;border:2px solid #f8e8ca}
+.dial-endpoints{display:flex;justify-content:space-between;gap:4px;color:#6b4b35;font-size:10px}
+.light-note{min-height:44px;display:flex;align-items:center;color:#72523b;font-size:10px;margin-top:4px}
+.light-resume{border:0;background:none;color:#654026;min-height:44px;font-size:11px;text-decoration:underline;text-underline-offset:3px;margin-top:4px;padding:0;text-align:left}
+.chapter{max-width:1324px;margin:100px auto 0;width:calc(100% - 10.8vw)}
+.day{background:var(--apricot);margin-top:76px}
+.travel-photo{background-image:url('/templates/golden-hour/olive-light.webp');background-position:center 39%;height:465px}
+footer{max-width:none;padding:52px 5.4vw}
+@media(max-width:900px){
+ .journey-chapter{padding:35px}
+ .opening{padding-bottom:80px}
+ .hero-editorial{max-width:calc(100% - 40px)}
+ .hero-details{gap:22px}
+ .scene-copy{max-width:48vw}
+ .light-console{width:226px;right:25px;top:22px;padding:15px 17px 10px}
+ .journey-scroll{left:35px}
+ .chapter{width:calc(100% - 56px);margin-top:78px}
+}
+@media(max-width:680px){
+ .topbar{padding:15px 18px}
+ .vineyard-stage{height:57vh;height:57svh;top:0}
+ .journey-overlays{margin-top:-57vh;margin-top:-57svh}
+ .journey-chapter{min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:flex-end;justify-content:center}
+ .opening{padding-bottom:0}
+ .hero-editorial{max-width:none;width:100%;padding:24px 20px 23px}
+ .hero-editorial .invite-line{font-size:11px;margin-bottom:8px}
+ .opening h1{font-size:clamp(51px,11.7vw,78px);margin:6px 0 15px;white-space:normal}
+ .hero-details{display:block;gap:0}
+ .hero-details>p{font-size:12px}
+ .hero-link{min-width:186px;font-size:12px;margin-top:10px}
+ .journey-scroll{display:none}
+ .scene-copy{width:100%;max-width:none;padding:27px 22px;box-shadow:none}
+ .scene-copy h2{font-size:clamp(40px,9vw,61px)}
+ .scene-copy p{margin-top:10px;font-size:13px;line-height:1.58}
+ .scene-copy .signature{font-size:22px;margin-top:16px}
+ .light-console{top:12px;right:12px;width:min(178px,53vw);padding:11px 12px 7px}
+ .light-reading{display:block;margin-bottom:5px;font-size:10px}
+ .light-reading .light-time{font-size:28px;line-height:1.1}
+ .light-console label{font-size:12px}
+ .dial-endpoints{font-size:9px}
+ .light-note,.light-resume{font-size:9px;margin:0;min-height:44px}
+ .chapter{width:calc(100% - 36px);margin-top:62px}
+ .travel-photo{height:300px}
+ footer{padding:32px 18px}
+}
+@media(max-width:360px){
+ .hero-editorial{padding:22px 16px}
+ .opening h1{font-size:49px}
+ .scene-copy{padding:23px 16px}
+ .scene-copy h2{font-size:40px}
+ .scene-copy p{font-size:12px}
+ .chapter{width:calc(100% - 28px)}
+}
+@media(max-height:540px) and (min-width:681px){
+ .journey-chapter{min-height:620px;align-items:flex-end;padding:20px}
+ .journey-overlays{margin-top:-100svh}
+ .hero-editorial{padding:20px}
+ .opening h1{font-size:62px;margin:10px 0}
+ .story-moment,.reception-moment{align-items:flex-end}
+ .scene-copy{max-width:54vw;padding:20px}
+ .scene-copy h2{font-size:42px}
+ .scene-copy p{font-size:13px}
+ .journey-scroll{display:none}
+ .light-console{top:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .vineyard-stage{position:relative;height:56vh}
+ .journey-overlays{margin-top:0}
+ .journey-chapter{min-height:0;display:block;padding:0}
+ .hero-editorial,.scene-copy{max-width:none;width:100%;padding:32px clamp(18px,5vw,85px);box-shadow:none}
+ .opening h1{white-space:normal}
+ .journey-scroll{display:none}
+ .light-console{right:15px;top:15px}
+ .vineyard-canvas{display:none}
+}
+/* The first title occupies the actual sky, leaving the full valley in view. */
+@media(min-width:681px) and (min-height:541px){
+ .opening{align-items:flex-start;padding-top:clamp(48px,6.3vw,100px)}
+ .hero-editorial{background:none;color:#43291d;padding:0}
+ .hero-editorial .invite-line{color:#51331e}
+ .opening h1{font-size:clamp(64px,8.2vw,124px);margin:10px 0 24px}
+ .opening h1 span{color:#875034}
+ .hero-details{align-items:flex-start;justify-content:flex-start;gap:36px}
+ .hero-details>p{color:#50321f}
+ .hero-editorial .hero-link{color:#fff1d7;background:#43291d;border-bottom:0;padding:0 14px}
+ .vineyard-journey[data-evening=true] .hero-editorial,.vineyard-journey[data-evening=true] .hero-editorial .invite-line,.vineyard-journey[data-evening=true] .hero-details>p{color:#fff1d7}
+ .vineyard-journey[data-evening=true] .opening h1 span{color:#e4b58e}
+ .vineyard-journey[data-evening=true] .hero-editorial .hero-link{color:#3b2523;background:#f2dcc0}
+ .light-console{width:220px;padding:14px 18px 9px}
+ .light-reading .light-time{font-size:31px}
+ .light-note,.light-resume{min-height:35px}
+}
+.hero-link .arrow-up,.hero-link .arrow-down,.journey-scroll .arrow-down{width:10px;height:10px;display:block;flex-shrink:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.hero-link .arrow-up{transform:rotate(12deg)}
+.hero-link .arrow-down,.journey-scroll .arrow-down{transform:rotate(135deg);margin-top:-5px}
+@media(min-width:681px) and (min-height:541px){.journey-scroll{bottom:110px}.light-resume{min-height:44px}}
+@media(max-width:680px){.opening.journey-chapter{min-height:calc(100svh - 90px)}}
+@media(min-width:681px) and (min-height:541px){
+ .story-moment{align-items:flex-end;padding-bottom:clamp(22px,5vh,55px)}
+}
+@media(min-width:681px) and (min-height:541px) and (max-height:735px){
+ .story-copy{padding:23px;max-width:42vw}
+ .scene-copy h2{font-size:clamp(38px,4.1vw,60px)}
+ .scene-copy p{font-size:13px;margin-top:10px;line-height:1.48}
+ .scene-copy .signature{font-size:20px;margin-top:15px}
+}
+.hero-link:focus-visible,.journey-scroll:focus-visible{outline:3px solid #fff1d7;outline-offset:4px}

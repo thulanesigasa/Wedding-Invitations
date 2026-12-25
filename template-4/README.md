@@ -5,11 +5,14 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript)
 ![Template](https://img.shields.io/badge/Template-04-86502F?style=flat-square)
 
-A standalone warm cinematic wedding invitation celebrating Mila and Daniel in Stellenbosch. Apricot and bronze, elegant Bodoni Moda display typography, Plus Jakarta Sans, and original illustrated local landscape imagery give this invitation a distinct editorial rhythm.
+A standalone immersive wedding invitation celebrating Mila and Daniel in Stellenbosch. Guests glide from the vineyard hillside down the vines to a floral ceremony arch, then around the candlelit dinner terrace. Apricot, copper, olive and plum, an editorial Bodoni Moda display, and original procedural 3D art give the invitation its own cinematic identity.
 
 ## Features
 
-- A cinematic landscape shifts from late afternoon to candlelit evening when guests move the sun dial. The semantic toggle follows an arc, and the scene uses a reversible 720 ms masked reveal. The full wedding itinerary remains available independently.
+- A continuous locally rendered WebGL vineyard journey. Scroll travels through three actual camera poses with eased, reversible movement, the full landscape remains spatially consistent, and desktop pointer motion subtly shifts the viewpoint.
+- The semantic sunlight dial moves the physical sun from ceremony to evening. Lighting, sky, shadows, stars and candlelight respond in the same live 3D scene; guests can keep their chosen time or resume the scroll-driven sunlight.
+- Instanced original leaf, trellis, flower, grass, candle and chair geometry keeps the scene lean; an original procedural soil texture adds tactile detail. Rendering runs only during changes and pauses offscreen.
+- Responsive static WebP stills remain available without WebGL, with JavaScript disabled or with reduced motion; the invitation text and navigation never depend on the canvas.
 - Wedding story, date, ceremony and reception timeline, travel information and accessible FAQ.
 - Independent calendar file download, local RSVP acceptance/decline, review, editing and copying.
 - Responsive composition, readable labels, native keyboard operation and reduced-motion support.
@@ -21,7 +24,8 @@ A standalone warm cinematic wedding invitation celebrating Mila and Daniel in St
 | --- | --- |
 | `src/app/` | Root route, local fonts, metadata and global styles |
 | `src/features/golden-hour/` | Original composition, content and styles |
-| `src/components/` | Sunset dial, calendar download and RSVP |
+| `src/components/` | Interactive journey, calendar download and RSVP |
+| `src/features/golden-hour/scene/` | Original 3D vineyard, instanced geometry, camera/sun path mathematics |
 | `src/lib/` | Typed calendar and RSVP validation utilities |
 | `public/templates/golden-hour/` | Original locally generated WebP illustrations |
 | `scripts/` | Security policy, local static server, original artwork generator |
@@ -30,9 +34,9 @@ A standalone warm cinematic wedding invitation celebrating Mila and Daniel in St
 
 ## Technology stack
 
-Next.js App Router, React 19, strict TypeScript, CSS, Node.js, npm, and Fontsource Bodoni Moda / Plus Jakarta Sans (SIL Open Font License 1.1, included with the pinned font packages). Original WebP imagery is generated offline from the optional Python artwork script (Pillow and NumPy); no Python runtime dependency is required for the website.
+Next.js App Router, React 19, strict TypeScript, Three.js, WebGL, CSS, Node.js, npm, and Fontsource Bodoni Moda / Plus Jakarta Sans (SIL Open Font License 1.1, included with the pinned font packages). Original WebP imagery is generated offline from the optional Python artwork script (Pillow and NumPy); no Python runtime dependency is required for the website.
 
-The design follows the repository's AGENTS.md and draws on interaction references from [60fps](https://60fps.design/), [Motion accessibility guidance](https://motion.dev/docs/react-accessibility), and [shadcn accordion semantics](https://ui.shadcn.com/docs/components/accordion). No component library, external imagery or copied implementation is necessary.
+The design follows the repository's AGENTS.md. Its original continuous 3D scene and scroll choreography draw visual inspiration from [PeachWeb](https://peachweb.io/), [MotionSites](https://motionsites.ai/), and the owner's five cinematic architecture and product-motion references. No third-party model, paid template, video or sound is embedded. Additional interaction references from [60fps](https://60fps.design/), [Motion accessibility guidance](https://motion.dev/docs/react-accessibility), and [shadcn accordion semantics](https://ui.shadcn.com/docs/components/accordion). No component library, external imagery, remote service or copied implementation is necessary.
 
 ## Run locally
 
@@ -57,6 +61,5 @@ See [security](docs/SECURITY.md) before hosting. Couple, venue and details are f
 
 ## Release verification
 
-- Pinned npm install, strict type checking, ten automated tests, static build and dependency audit (zero reported vulnerabilities).
-- Actual production Chromium at 1440×900, 768×1024, 390×844, 320×740 and 844×390, plus reduced-motion at 390×844. Tested both scene directions, direct touch, Space/Enter, rapid reversals, focus, calendar download, FAQ keyboard operation, RSVP acceptance/decline/review/edit/copy, no guest storage or outside requests.
-- With JavaScript disabled, a valid native RSVP submission was blocked by CSP before making a request. Actual silent browser capture shows the sunset dial and reversible masked scene changes.
+- Pinned npm install, strict typecheck, 13 automated tests, static production build and dependency audit.
+- The local artwork and HTML guest information remain accessible independently of the renderer. See the security document for deployment requirements.
