@@ -15,7 +15,7 @@ export default function ClassicAffair(){
     <section className="celebration" aria-labelledby="schedule-title">
       <div className="order">
         <div className="order-intro">
-          <img src="/templates/classic-affair/merewood-house.webp" width="920" height="560" alt="Original ink illustration of an elegant stone country house surrounded by oak trees"/>
+          <figure className="reception-photo"><img src="/templates/classic-affair/reception-inspiration.webp" width="1560" height="1038" alt="Photograph of a candlelit wedding table with flower arrangements" loading="lazy"/><figcaption>Reception inspiration</figcaption></figure>
           <h2 id="schedule-title" tabIndex={-1}>The order of the day</h2>
           <p>Join us from 15:00. All times are local.</p>
         </div>
