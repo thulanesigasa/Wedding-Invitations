@@ -15,7 +15,7 @@ export default function CityCeremony(){
   <main id="main">
    <CityJourney/>
    <section className="story shell section" id="our-story" aria-labelledby="story-title">
-    <h2 id="story-title">A city built<br/>our story</h2>
+    <div className="city-story-intro"><h2 id="story-title">A city built<br/>our story</h2><figure className="city-story-photo"><img src="/templates/city-ceremony/photo-skyline.webp" alt="The real Johannesburg skyline at dusk" width={1400} height={900} loading="lazy"/><figcaption>Johannesburg at dusk</figcaption></figure></div>
     <div className="story-text"><CityTicket/><p>What began with coffee on a rainy Saturday turned into eight years of getting wonderfully lost together. Johannesburg became our meeting place, our home and the backdrop to the life we’ve made.</p><p>Now we want our favourite people in the same room, in the city that brought us together. Come hungry, wear your dancing shoes and make another memory with us.</p><p className="signed">With love, Leila &amp; Sizwe</p></div>
    </section>
    <section className="day-section" id="the-day" aria-labelledby="day-title">
