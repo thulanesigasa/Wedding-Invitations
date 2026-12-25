@@ -121,7 +121,7 @@
  .journey-chapter.story-chapter{background:#ede2ce;}
  .journey-chapter.terrace-chapter{background:#d7e1d9;}
  .shore-canvas,.stage-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;}
- .stage-fallback{background:#b5c9cb url('/templates/coastal-vows/horizon.webp') 52% center/cover no-repeat;}
+ .stage-fallback{background:#b5c9cb url('/templates/coastal-vows/scene-horizon.webp') 52% center/cover no-repeat;}
  .shore-canvas{opacity:0;touch-action:pan-y;cursor:grab;transition:opacity 350ms var(--ease);}
  .shore-canvas.live{opacity:1;}
  .shore-canvas:active{cursor:grabbing;}
@@ -195,46 +195,46 @@
  .nav-rsvp .css-arrow::after{width:11px;top:3px;right:-2px;}
 }
 .coastal{
- .stage-fallback{background-image:url('/templates/coastal-vows/horizon.webp');}
- .stage-fallback[data-scene="1"]{background-image:url('/templates/coastal-vows/shore.webp');}
- .stage-fallback[data-scene="2"]{background-image:url('/templates/coastal-vows/terrace.webp');}
+ .stage-fallback{background-image:url('/templates/coastal-vows/scene-horizon.webp');}
+ .stage-fallback[data-scene="1"]{background-image:url('/templates/coastal-vows/scene-shore.webp');}
+ .stage-fallback[data-scene="2"]{background-image:url('/templates/coastal-vows/scene-terrace.webp');}
 }
-/* Real photographic relief is the main stage; the control rail sits beneath
-   its focal area instead of competing with the photographs. */
-.coastal{
- .journey-stage{background:#b8c4c0}
- .stage-fallback{background-size:cover;background-position:center}
- .stage-fallback[data-scene="1"]{background-position:49% 57%}
- .stage-fallback[data-scene="2"]{background-position:50% 45%}
- .journey[data-hydrated="false"]:has(#story:target) .stage-fallback{background-image:url('/templates/coastal-vows/shore.webp');background-position:49% 57%}
- .journey[data-hydrated="false"]:has(#terrace:target) .stage-fallback{background-image:url('/templates/coastal-vows/terrace.webp');background-position:50% 45%}
- .stage-top{top:22px;left:24px;right:24px;display:flex;justify-content:flex-start;text-shadow:none;align-items:flex-start}
- .stage-top .photo-caption{display:inline-block;background:var(--sand);padding:9px 13px;font-weight:750;color:var(--ink);font-size:.75rem;line-height:1.35}
- .stage-top .photo-credit{font-weight:500;color:var(--muted)}
- .scene-controls{left:0;right:0;bottom:0;padding:16px 24px 8px;box-shadow:none}
- .scene-heading span:first-child{font-size:1.55rem}
- .scene-buttons{padding-top:5px}
- .orbit-actions{gap:5px;justify-content:flex-end}
- @media(max-width:760px){
-  .stage-top{top:9px;left:10px;right:10px}
-  .stage-top .photo-caption{font-size:.65rem;padding:6px 8px}
-  .stage-top .photo-credit{display:inline}
-  .scene-controls{left:0;right:0;bottom:0;padding:9px 12px 2px}
-  .scene-heading span:first-child{font-size:1.24rem}
-  .scene-buttons{padding-top:2px}
- }
-}
-.coastal{
- .stage-top .photo-caption:not(.current){display:none;}
- .journey[data-hydrated="false"]:has(#story:target) .photo-caption,.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption{display:none}
- .journey[data-hydrated="false"]:has(#story:target) .photo-caption[data-photo="1"],.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption[data-photo="2"]{display:inline-block}
-}
+/* The original cinematic coast remains the uninterrupted scenic background.
+   The keepsake is a separate actual 3D foreground object, not a scene swap. */
 .coastal{
  .journey-stage{display:flex;flex-direction:column;}
  .journey-image{position:relative;flex:1;min-height:0;overflow:hidden;isolation:isolate}
- .scene-controls{position:relative;left:auto;right:auto;bottom:auto;flex:none}
- .stage-top span.photo-caption.current{display:inline-block}
- .stage-top span.photo-credit{display:inline}
- .journey[data-hydrated="false"]:has(#story:target) .photo-caption.current,.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption.current{display:none}
- .journey[data-hydrated="false"]:has(#story:target) .photo-caption[data-photo="1"],.journey[data-hydrated="false"]:has(#terrace:target) .photo-caption[data-photo="2"]{display:inline-block}
+ .scene-controls{position:relative;left:auto;right:auto;bottom:auto;flex:none;padding:13px 24px 8px;box-shadow:none}
+ .scene-buttons{padding-top:5px}
+ .stage-top{z-index:1}
+ .stage-fallback[data-scene="1"]{background-image:url('/templates/coastal-vows/scene-shore.webp')}
+ .stage-fallback[data-scene="2"]{background-image:url('/templates/coastal-vows/scene-terrace.webp')}
+ .journey[data-hydrated="false"]:has(#story:target) .stage-fallback{background-image:url('/templates/coastal-vows/scene-shore.webp')}
+ .journey[data-hydrated="false"]:has(#terrace:target) .stage-fallback{background-image:url('/templates/coastal-vows/scene-terrace.webp')}
+ .fallback-keepsake{display:none;position:absolute;left:11%;bottom:16%;width:33%;max-width:280px;aspect-ratio:1;border:7px solid #a78653;border-radius:50%;background:#f7eddb;padding:4px;overflow:hidden;box-shadow:0 2px 0 #816843}
+ .fallback-keepsake img{width:100%;height:100%;object-fit:cover;object-position:50% 54%;border-radius:50%;transform:scale(1.50)}
+ .stage-fallback[data-scene="1"] .fallback-keepsake,.journey[data-hydrated="false"]:has(#story:target) .fallback-keepsake{display:block}
+ .journey[data-hydrated="false"]:has(#terrace:target) .fallback-keepsake{display:none}
+ .journey-chapter p.keepsake-credit{font-size:.78rem;color:var(--muted);font-weight:550;margin-top:16px}
+ .day-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.43fr);gap:clamp(30px,5vw,75px);align-items:start}
+ .day-heading{align-items:flex-start}
+ .day-inner .timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+ .ceremony-photo,.travel-photo{margin:0}
+ .ceremony-photo img{width:100%;height:clamp(280px,32vw,470px);object-fit:cover;object-position:center 48%}
+ .ceremony-photo figcaption,.travel-photo figcaption{font-size:.75rem;line-height:1.4;margin-top:9px}
+ .ceremony-photo figcaption{color:#e2edf0}
+ .travel-photo{margin-top:30px}
+ .travel-photo img{width:100%;height:clamp(180px,24vw,320px);object-fit:cover;object-position:center 56%}
+ .travel-photo figcaption{color:var(--muted)}
+ @media(max-width:950px){.day-inner{gap:26px}.day-inner .timeline{gap:24px}.day-heading{flex-wrap:wrap}}
+ @media(max-width:760px){
+  .scene-controls{padding:9px 12px 2px}
+  .stage-top{top:12px;left:14px;right:14px}
+  .fallback-keepsake{border-width:4px;padding:2px;bottom:12%}
+  .day-inner{grid-template-columns:1fr;gap:30px}
+  .day-inner .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ceremony-photo img{height:clamp(220px,65vw,370px);object-position:center 44%}
+  .travel-photo{margin-top:22px}
+ }
+ @media(max-width:470px){.day-inner .timeline{grid-template-columns:1fr}}
 }

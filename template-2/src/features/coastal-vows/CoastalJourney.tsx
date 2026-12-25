@@ -20,9 +20,9 @@ export default function CoastalJourney(){
   }
   function render(now:number){if(disposed||!scene)return;const dt=Math.min(.3,(now-last)/1000||.016);last=now;
    const settling=!motion&&(Math.abs(progress-desired.current)>.0007||Math.abs(angle-azimuth.current)>.0007);
-   if(active.current&&!document.hidden&&(dirty||settling)){progress=motion?Math.round(desired.current):progress+(desired.current-progress)*(1-Math.exp(-dt*5));angle=motion?0:angle+(azimuth.current-angle)*(1-Math.exp(-dt*9));
+   if(active.current&&!document.hidden&&(!motion||dirty||settling)){progress=motion?Math.round(desired.current):progress+(desired.current-progress)*(1-Math.exp(-dt*5));angle=motion?0:angle+(azimuth.current-angle)*(1-Math.exp(-dt*9));
    if(Math.abs(progress-desired.current)<.001&&!motion)progress=desired.current;if(Math.abs(angle-azimuth.current)<.001)angle=azimuth.current;
-   scene.draw(progress,angle);dirty=false;}raf=requestAnimationFrame(render);}
+   scene.draw(progress,angle,motion?0:now/1000);dirty=false;}raf=requestAnimationFrame(render);}
   function onMotion(){motion=mq.matches;setStill(motion);dirty=true;azimuth.current=0;}
   function onVisibility(){dirty=true;}
   function lost(event:Event){event.preventDefault();contextLost=true;setReady(false);scene?.dispose();scene=null;sceneRef.current=null;cancelAnimationFrame(raf);}
@@ -49,6 +49,7 @@ export default function CoastalJourney(){
     <p className="story-lead">We met on a road trip along the coast, where an unplanned stop became the beginning of our story.</p>
     <p>Years later, our favourite days still start with coffee, a long walk beside the water and plans that grow into adventures. The ocean has always been our place to slow down and find each other again.</p>
     <p>This December we will be beside the sea with the people we love. We are so excited to share our favourite place, a beautiful meal and a lifetime's worth of happy memories with you.</p>
+    <p className="keepsake-credit">Photographic wedding-ring detail by Marcio Norris.</p>
    </div>
    <div className="journey-chapter terrace-chapter" id="terrace" data-chapter>
     <h2>Meet us at<br/>The Tide House</h2>
@@ -59,16 +60,16 @@ export default function CoastalJourney(){
   </div>
   <div className="journey-stage" ref={stage}>
    <div className="journey-image">
-   <div className="stage-fallback" aria-hidden="true" data-scene={chapter}></div>
+   <div className="stage-fallback" aria-hidden="true" data-scene={chapter}><div className="fallback-keepsake"><img src="/templates/coastal-vows/shore.webp" width="240" height="240" alt=""/></div></div>
    <canvas ref={canvas} className={'shore-canvas'+(ready?' live':'')} aria-hidden="true" tabIndex={-1}
     onPointerDown={e=>{if(still||!ready||!e.isPrimary||e.button!==0)return;drag.current={id:e.pointerId,x:e.clientX,start:azimuth.current};e.currentTarget.setPointerCapture(e.pointerId);}}
     onPointerMove={e=>{if(drag.current?.id===e.pointerId)azimuth.current=clamp(drag.current.start+(e.clientX-drag.current.x)*.004,-.36,.36);}}
     onPointerUp={e=>{if(drag.current?.id===e.pointerId){drag.current=null;if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}}
     onPointerCancel={()=>{drag.current=null;}} onLostPointerCapture={()=>{drag.current=null;}}/>
-   <div className="stage-top">{stops.map((stop,index)=><span key={stop.photo} data-photo={index} className={'photo-caption'+(chapter===index?' current':'')}>{stop.caption} <span className="photo-credit">· {stop.credit}</span></span>)}</div>
+   <div className="stage-top"><span>Hermanus, South Africa</span><span>34° 25′ S&nbsp; 19° 14′ E</span></div>
    </div>
-   <div className="scene-controls" aria-label="Coastal photo journey controls">
-    <div className="scene-heading"><span aria-live="polite">{stops[chapter].name}</span><span>{ready&&!still?'Drag to change perspective':'Photographic view'}</span></div>
+   <div className="scene-controls" aria-label="Coastal scene controls">
+    <div className="scene-heading"><span aria-live="polite">{stops[chapter].name}</span><span>{ready&&!still?'Drag to look around':'Coastal view'}</span></div>
     <div className="scene-buttons">{stops.map((stop,index)=><a key={stop.name} href={["#arrival","#story","#terrace"][index]} aria-current={chapter===index?'step':undefined} aria-label={'Visit '+stop.name} onClick={()=>{azimuth.current=0;}}>{stop.name}</a>)}</div>
     {ready&&!still&&<div className="orbit-actions"><button type="button" aria-label="Look left" onClick={()=>{azimuth.current=clamp(azimuth.current-.14,-.36,.36);}}>←</button><button type="button" aria-label="Reset view" onClick={()=>{azimuth.current=0;}}>Centre view</button><button type="button" aria-label="Look right" onClick={()=>{azimuth.current=clamp(azimuth.current+.14,-.36,.36);}}>→</button></div>}
    </div>
