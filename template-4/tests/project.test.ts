@@ -8,11 +8,11 @@ test('standalone source, local artwork, lockfile and static security exist',asyn
 });
 test('vineyard renderer and semantic sunlight controls leave content available in HTML',async()=>{
  const dial=await readFile('src/components/SunsetDial.tsx','utf8');
- assert.match(dial,/type="range"/);assert.match(dial,/phaseOverride.current=null/);assert.match(dial,/id="story"/);assert.match(dial,/prefers-reduced-motion/);assert.match(dial,/webglcontextlost/);assert.match(dial,/Explore the 3D garden/);assert.match(dial,/photoFrames/);assert.match(dial,/static.css/);
+ assert.match(dial,/type="range"/);assert.match(dial,/phaseOverride.current=null/);assert.match(dial,/id="story"/);assert.match(dial,/prefers-reduced-motion/);assert.match(dial,/webglcontextlost/);assert.doesNotMatch(dial,/Explore the 3D garden|Return to photographs/);assert.match(dial,/setHydrated\(true\);request\(\);void init\(\)/);assert.match(dial,/ring-keepsake/);assert.match(dial,/keepsakePose/);assert.match(dial,/photoFrames/);assert.match(dial,/static.css/);
  const scene=await readFile('src/features/golden-hour/scene/vineyard.ts','utf8');
  assert.match(scene,/PerspectiveCamera/);assert.match(scene,/WebGLRenderer/);assert.match(scene,/InstancedMesh/);assert.match(scene,/renderer.dispose/);
  const style=await readFile('src/features/golden-hour/style.css','utf8');
- assert.match(style,/position:sticky/);assert.match(style,/photo-stage/);assert.match(style,/photo-layer/);assert.match(style,/prefers-reduced-motion/);
+ assert.match(style,/position:sticky/);assert.match(style,/photo-stage/);assert.match(style,/photo-layer/);assert.match(style,/keepsake-bezel/);assert.match(style,/data-ready=true.*photo-stage/);assert.match(style,/prefers-reduced-motion/);
  const page=await readFile('src/features/golden-hour/GoldenHour.tsx','utf8');
  assert.match(page,/id="day"/);assert.match(page,/id="rsvp"/);
 });

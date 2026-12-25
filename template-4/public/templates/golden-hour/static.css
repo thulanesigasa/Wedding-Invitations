@@ -15,3 +15,9 @@
  .vineyard-journey[data-mode=photo] .journey-overlays{margin-top:0}
  .vineyard-journey[data-mode=photo] .opening.journey-chapter{min-height:0;padding:0}
 }
+.vineyard-journey .ring-keepsake{display:none!important}
+@media(max-width:680px){
+ .vineyard-journey .vineyard-stage{height:56svh}
+ .vineyard-journey .journey-overlays{margin-top:0}
+ .vineyard-journey .opening.journey-chapter{min-height:0;padding:0}
+}
