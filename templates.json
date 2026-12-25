@@ -40,6 +40,14 @@
       "description": "Deep navy and pearl formal stationery with a reversible wax-sealed envelope reveal and original country house ink engraving.",
       "status": "complete",
       "image": "template-5/public/templates/classic-affair/merewood-house.webp"
+    },
+    {
+      "id": 6,
+      "title": "Desert Promise",
+      "path": "template-6/",
+      "description": "Terracotta and cream desert editorial, original landscape prints and an interactive story trail.",
+      "status": "complete",
+      "image": "template-6/public/templates/desert-promise/dunes.webp"
     }
   ]
 }
