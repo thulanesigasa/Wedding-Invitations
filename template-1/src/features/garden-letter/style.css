@@ -94,3 +94,74 @@
 @keyframes garden-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes garden-reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes garden-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+/* A scroll-driven botanical journey and tactile stationery, with the content independent of WebGL. */
+.garden-letter {
+ .garden-journey{position:relative;min-height:165svh;background:#20382a}
+ .hero{position:sticky;top:0;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);min-height:min(860px,100svh);max-width:none;overflow:hidden;background:#20382a}
+ .hero-copy{padding-left:max(56px,calc((100vw - 1200px)/2));padding-right:12px;z-index:2}
+ .hero-copy h1{font-size:clamp(5.1rem,9vw,8.65rem);letter-spacing:normal}
+ .garden-experience{position:relative;isolation:isolate;align-self:stretch;min-height:540px;display:flex;align-items:flex-end;justify-content:flex-end;overflow:hidden;background:#20382a}
+ .garden-scene,.garden-fallback,.garden-canvas{position:absolute;inset:0;width:100%;height:100%}
+ .garden-scene{overflow:hidden}
+ .garden-fallback{display:grid;place-items:center;overflow:hidden}
+ .garden-fallback img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center;opacity:.64}
+ .garden-canvas{display:block;opacity:0;transition:opacity 420ms var(--ease-out)}
+ .garden-experience[data-rendered="webgl"] .garden-canvas{opacity:1}
+ .garden-experience[data-rendered="webgl"] .garden-fallback{visibility:hidden}
+ .fallback-mail{position:relative;width:min(60%,350px);aspect-ratio:1.48;perspective:1000px;transform:rotate(-4deg);background:#d4bea0;box-shadow:0 25px 48px #17241c}
+ .fallback-letter{position:absolute;inset:6%;display:grid;place-content:center;text-align:center;background:#f8efd8;color:#516548;font-family:'Cormorant Garamond Variable',Georgia,serif;font-size:clamp(1.4rem,3vw,2.35rem);transition:transform 720ms var(--ease-in-out)}
+ .fallback-letter small{display:block;font-size:.55em;margin-top:10px}
+ .fallback-pocket{position:absolute;inset:0;background:#e8d5b4;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+ .fallback-flap{position:absolute;inset:0 0 auto;height:65%;transform-origin:top;background:#e6ceac;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform 680ms var(--ease-in-out)}
+ .fallback-flap span{position:absolute;left:calc(50% - 15px);bottom:7px;width:30px;height:30px;border-radius:50%;background:#7d4b38;box-shadow:0 2px 2px #775943}
+ .garden-experience[data-open="true"] .fallback-flap{transform:rotateX(167deg)}
+ .garden-experience[data-open="true"] .fallback-letter{transform:translateY(-47%)}
+ .garden-scene-caption{position:relative;z-index:3;width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:20px clamp(22px,4.6vw,70px) 28px;color:#e7dfc9;background:#20382a;font-size:.88rem}
+ .garden-scene-caption .letter-toggle{color:#fff5dc;display:inline-flex;align-items:center;gap:13px;min-height:44px;background:none;border:0;border-bottom:1px solid #cdb78f;font-weight:600;padding:5px 0;white-space:nowrap}
+ .letter-toggle span{font-size:1.5rem;font-weight:400;line-height:1}
+ .garden-scene-caption .letter-toggle:hover{color:#e6b498}
+ .garden-scene-caption .letter-toggle:focus-visible{outline-color:#f8efd8}
+ @media(max-width:1000px){.hero-copy{padding-left:36px}.hero-copy h1{font-size:clamp(4.85rem,9vw,7rem)}}
+ @media(max-width:800px){
+  .garden-journey{min-height:auto}.hero{position:relative;grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:52px 24px 15px;max-width:600px}
+  .hero-copy h1{font-size:clamp(4.9rem,15vw,7rem)}
+  .garden-experience{height:clamp(360px,84vw,530px);min-height:0}
+  .garden-scene-caption{padding:12px 24px 20px}
+ }
+ @media(max-width:350px){.hero-copy h1{font-size:4.5rem}.garden-experience{height:340px}.garden-scene-caption{padding:9px 20px 14px;font-size:.78rem}}
+ @media(prefers-reduced-motion:reduce){.garden-journey{min-height:auto}.hero{position:relative}.garden-canvas,.fallback-letter,.fallback-flap{transition:none}}
+}
+.garden-letter {
+ .hero{min-height:calc(100svh - 88px)}
+ .hero-copy{padding-block:48px}
+ .hero-copy h1{font-size:clamp(4.7rem,7.25vw,7.2rem);line-height:.94;text-wrap:normal}
+ .garden-scene{bottom:76px;height:calc(100% - 76px)}
+ .garden-experience{min-height:510px}
+ .garden-canvas{mask-image:linear-gradient(to right,transparent 0,#000 7%)}
+ @media(max-width:1000px){.hero-copy h1{font-size:clamp(4.25rem,7.6vw,6.4rem)}}
+ @media(max-width:800px){
+  .hero{min-height:0}.hero-copy{padding:44px 24px 5px}
+  .hero-copy h1{font-size:clamp(4.15rem,13vw,6.8rem)}
+  .garden-experience{min-height:0}.garden-scene{bottom:64px;height:calc(100% - 64px)}
+  .garden-canvas{mask-image:none}
+ }
+ @media(max-width:350px){.hero-copy h1{font-size:3.84rem}}
+}
+.garden-letter{
+ .hero-messages{display:grid;align-items:end}
+ .opening-message,.arrival-message{grid-area:1/1;transition:opacity 340ms var(--ease-out),transform 430ms var(--ease-out);min-width:0}
+ .arrival-message{opacity:0;transform:translateY(24px);pointer-events:none}
+ .arrival-title{font-family:'Cormorant Garamond Variable',Georgia,serif;font-weight:500;font-size:clamp(4.45rem,6.5vw,6.5rem);line-height:.95;margin:0 0 20px}
+ .hero[data-act="garden"] .opening-message{opacity:0;transform:translateY(-16px);pointer-events:none}
+ .hero[data-act="garden"] .arrival-message{opacity:1;transform:translateY(0)}
+ @media(max-width:800px){.arrival-message{display:none}.opening-message{opacity:1!important;transform:none!important}}
+ @media(prefers-reduced-motion:reduce){.arrival-message{display:none}.opening-message{opacity:1!important;transform:none!important}}
+}
+.garden-letter{
+ .garden-label,.garden-continue{display:none}
+ .hero[data-act="garden"] .letter-label,.hero[data-act="garden"] .letter-toggle{display:none}
+ .hero[data-act="garden"] .garden-label,.hero[data-act="garden"] .garden-continue{display:inline-flex}
+ .garden-continue{align-items:center;gap:13px;min-height:44px;color:#fff5dc;text-decoration:none;border-bottom:1px solid #cdb78f;font-weight:600;padding:5px 0;white-space:nowrap}
+}

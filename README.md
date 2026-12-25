@@ -8,6 +8,8 @@
 
 Wedding Invitations is a collection of 25 individually designed, responsive invitation websites. Each numbered folder contains a fully independent Next.js application with its own composition, typography, colour palette, artwork and project configuration. Couples can choose an invitation design without deploying any other template.
 
+The collection is evolving toward original cinematic, interactive 3D invitation environments with purposeful motion, accessible static fallbacks and distinct spatial art direction.
+
 ## Features
 
 - Individually runnable, deployable Next.js App Router projects.
