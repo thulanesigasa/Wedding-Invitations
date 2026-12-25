@@ -235,7 +235,7 @@ export function createGarden(canvas: HTMLCanvasElement, inputs: () => Inputs, on
   const photo=new THREE.Mesh(new THREE.CircleGeometry(.875,80),photoMaterial);
   photo.scale.set(1.20,1,1);photo.position.z=.055;keepsake.add(photo);
   const ringTexture=new THREE.TextureLoader().load('/templates/garden-letter/wedding-rings.webp',()=>{
-    ringTexture.colorSpace=THREE.SRGBColorSpace;ringTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());ringTexture.repeat.set(.84,1);ringTexture.offset.set(.1,0);
+    ringTexture.colorSpace=THREE.SRGBColorSpace;ringTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());ringTexture.repeat.set(.61,.73);ringTexture.offset.set(.32,.13);
     photoMaterial.map=ringTexture;photoMaterial.needsUpdate=true;request();
   });
   // Bake stationary geometry by material into a small number of draw calls.
