@@ -17,3 +17,10 @@ test('scroll fraction is bounded at every viewport and no-scroll state',()=>{
  assert.equal(scrollFraction(-400,900,600),1);
  assert.equal(scrollFraction(0,600,600),0);
 });
+
+test('photographic movement remains bounded and respects reduced motion',async()=>{
+ const {photographicJourney}=await import('../src/features/garden-letter/motion.ts');
+ const closed=photographicJourney(0,false,false),opened=photographicJourney(0,true,false),arrived=photographicJourney(1,true,false);
+ assert.equal(closed.reveal,0);assert.ok(opened.ringScale>closed.ringScale);
+ assert.equal(arrived.reveal,1);assert.ok(arrived.aisleScale<closed.aisleScale);assert.equal(photographicJourney(1,true,true).reveal,0);
+});
