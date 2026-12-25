@@ -137,3 +137,78 @@ h2{font-size:clamp(56px,6.1vw,92px)}
 @media(max-width:350px){.site-header nav{gap:10px}.site-header nav a{font-size:12px}.hero h1{font-size:72px}.hero-actions{gap:4px 12px}.primary-button{font-size:14px;padding:12px 15px;gap:12px}.subtle-button{font-size:14px}.ticket-control{grid-template-columns:1fr 78px}.ticket-stub{padding-inline:5px}.ticket-title{font-size:19px}.rsvp-choices{grid-template-columns:1fr;gap:0}.ticket-details{grid-template-columns:auto 1fr;gap:5px 8px}.timeline li{grid-template-columns:64px 1fr;gap:10px}}
 
 @media(max-width:680px){.street{gap:7px}.street i{height:90%;width:6px}.street i:first-child{margin-right:7px}.street i:last-child{margin-left:7px}}
+
+/* Architectural journey — one responsive, spatial stage followed by the full invitation. */
+.site-header{min-height:76px}
+.city-journey{position:relative;background:#191918;color:#f7f4eb;min-height:165svh}
+.city-stage{position:sticky;top:0;min-height:calc(100svh - 5px);display:flex;flex-direction:column;justify-content:center;isolation:isolate;padding-block:32px 54px}
+.city-stage-grid{width:min(1440px,calc(100% - 80px));display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.5fr);align-items:center;gap:0}
+.journey-copy{position:relative;z-index:3;padding-block:30px}
+.journey-copy .hero-intro{font-size:15px;max-width:295px;color:#d6cbb9}
+.journey-copy h1{font-size:clamp(78px,10vw,157px);margin:22px 0 31px;position:relative;line-height:.88}
+.journey-copy h1 span{color:#ef6d58}
+.journey-copy .hero-date{font-size:18px}
+.journey-copy .hero-date span{color:#d3c7b5;font-size:15px}
+.journey-copy .hero-actions{margin-top:33px}
+.journey-copy .primary-button{background:#bc392b}
+.journey-copy .subtle-button{color:#f7f4eb}
+.journey-copy .subtle-button:hover{color:#ef6d58}
+.journey-scene{position:relative;min-width:0;margin-left:-28px;overflow:hidden;isolation:isolate}
+.world-frame{position:relative;width:100%;height:clamp(410px,66svh,730px);overflow:hidden;isolation:isolate;touch-action:pan-y;outline-offset:-3px}
+.world-frame[data-world="ready"]{cursor:grab}
+.world-frame.is-dragging{cursor:grabbing}
+.world-frame:focus-visible{outline:2px solid #ef6d58}
+.world-fallback,.world-canvas{position:absolute;inset:0;width:100%;height:100%}
+.world-fallback .city-art{height:100%;width:100%;background:#252421}
+.world-canvas{display:block;opacity:0;transition:opacity 500ms ease-out}
+.world-frame[data-world="ready"] .world-canvas{opacity:1}
+.scene-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;z-index:2;position:relative;padding:6px 0 0 25px}
+.scene-caption h2{font-size:clamp(25px,3.1vw,44px);font-weight:820;font-stretch:87%;line-height:1.07}
+.scene-caption p{font-size:15px;color:#d3c7b5;margin-top:6px}
+.scene-arrows{display:flex;gap:9px;flex:0 0 auto}
+.scene-arrows button{background:#eee8dc;color:#191918;border:0;border-radius:0;width:46px;height:46px;font-size:24px;line-height:1;display:grid;place-content:center;transition:transform 160ms ease-out,background 160ms ease-out}
+.scene-arrows button:not(:disabled):hover{background:#ef6d58}
+.scene-arrows button:not(:disabled):active{transform:scale(.97)}
+.scene-arrows button:disabled{background:#3b3a36;color:#bab0a1;cursor:default}
+.scene-arrows button:focus-visible,.city-exit:focus-visible,.journey-copy a:focus-visible,.journey-copy button:focus-visible{outline-color:#ef6d58}
+.journey-hint{margin:13px 0 0 25px;color:#b9ad9b;font-size:13px;line-height:1.25}
+.city-exit{position:absolute;bottom:18px;left:max(40px,calc((100% - 1440px)/2));display:inline-flex;align-items:center;min-height:44px;gap:20px;text-decoration:none;color:#f7f4eb;font-size:14px;font-weight:650}
+.city-exit span{font-size:19px}
+.city-exit:hover{text-decoration:underline}
+.story{border-top:0;padding-top:100px}
+.story-text>.city-ticket{margin-bottom:12px;max-width:560px}
+.city-ticket{perspective:1100px}
+.ticket-stub{backface-visibility:hidden;transform-style:preserve-3d}
+.is-open .ticket-control .ticket-stub{transform:translateX(9px) rotateY(-25deg) rotateZ(3deg)}
+.city-journey[data-motion="reduced"]{min-height:0}
+.city-journey[data-motion="reduced"] .city-stage{position:relative}
+@media(max-width:1100px){.city-stage-grid{grid-template-columns:minmax(285px,.85fr) minmax(0,1.3fr);width:calc(100% - 54px)}.journey-copy h1{font-size:clamp(80px,10vw,124px)}.journey-scene{margin-left:-10px}.city-exit{left:27px}.world-frame{height:clamp(375px,60svh,610px)}}
+@media(max-width:760px){.city-journey{min-height:0}.city-stage{position:relative;min-height:0;padding:26px 0 64px}.city-stage-grid{width:calc(100% - 36px);grid-template-columns:1fr}.journey-copy{padding:10px 0 0}.journey-copy .hero-intro{font-size:14px;max-width:250px}.journey-copy h1{font-size:clamp(71px,17vw,115px);margin:17px 0 21px}.journey-copy .hero-date{font-size:16px}.journey-copy .hero-date span{font-size:14px}.journey-copy .hero-actions{margin-top:20px;gap:9px 17px}.journey-scene{margin:8px -6px 0}.world-frame{height:clamp(285px,90vw,435px)}.scene-caption{padding:6px 7px 0;gap:8px}.scene-caption h2{font-size:26px}.scene-caption p{font-size:13px;max-width:200px}.journey-hint{margin-left:7px;font-size:12px}.city-exit{left:18px;bottom:8px}.story{padding-top:57px}.scene-arrows button{width:44px;height:44px}}
+@media(max-width:350px){.journey-copy h1{font-size:70px}.journey-copy .primary-button{gap:10px}.scene-caption h2{font-size:23px}.scene-caption p{font-size:12px}.scene-arrows{gap:6px}}
+@media(max-height:580px) and (min-width:761px){.city-journey{min-height:0}.city-stage{position:relative;min-height:0}.world-frame{height:390px}}
+@media(prefers-reduced-motion:reduce){.world-frame{cursor:default!important}.city-journey{min-height:0}.city-stage{position:relative}.world-canvas{transition:none}}
+@media(max-width:760px) and (min-height:700px){.city-journey:not([data-motion="reduced"]){min-height:153svh}.city-journey:not([data-motion="reduced"]) .city-stage{position:sticky;top:0}}
+.city-stage{min-height:calc(100svh - 76px)}
+.world-frame{height:clamp(390px,60svh,680px)}
+@media(max-width:760px){
+ .city-stage{min-height:0;padding:17px 0 54px}
+ .journey-copy{padding-top:0}
+ .journey-copy .hero-intro{font-size:13px;max-width:255px}
+ .journey-copy h1{font-size:clamp(64px,16vw,104px);margin:12px 0 14px}
+ .journey-copy .hero-date{font-size:15px;line-height:1.45}
+ .journey-copy .hero-date span{font-size:13px}
+ .journey-copy .hero-actions{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:7px;margin-top:17px}
+ .journey-copy .primary-button{font-size:12px;gap:7px;padding:12px 11px;min-height:44px;line-height:1.2}
+ .journey-copy .primary-button span{font-size:17px}
+ .journey-copy .subtle-button{font-size:12px;gap:7px;min-height:44px}
+ .world-frame{height:clamp(235px,69vw,320px)}
+ .journey-scene{margin-top:9px}
+ .scene-caption{padding-top:5px}
+ .journey-hint{font-size:11px;margin-top:8px}
+}
+@media(max-height:580px) and (min-width:761px){.city-stage{min-height:0}.world-frame{height:390px}}
+.world-fallback::after{content:"";position:absolute;inset:0;background:#191918 url('/templates/city-ceremony/view-0.webp') center/cover no-repeat}
+.world-frame[data-view="1"] .world-fallback::after{background-image:url('/templates/city-ceremony/view-1.webp')}
+.world-frame[data-view="2"] .world-fallback::after{background-image:url('/templates/city-ceremony/view-2.webp')}
+.world-frame[data-view="3"] .world-fallback::after{background-image:url('/templates/city-ceremony/view-3.webp')}
+.world-frame[data-world="loading"]+.scene-caption .scene-arrows{visibility:hidden}
