@@ -2,18 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 test('standalone source, local artwork, lockfile and static security exist',async()=>{
- for(const path of ['next.config.ts','tsconfig.json','package-lock.json','README.md','docs/SECURITY.md','src/app/page.tsx','src/app/layout.tsx','src/features/golden-hour/style.css','src/components/SunsetDial.tsx','src/components/GoldenRsvp.tsx','public/templates/golden-hour/valley-light.webp','public/templates/golden-hour/valley-evening.webp','public/templates/golden-hour/olive-light.webp','scripts/security-headers.mjs'])assert.equal((await stat(path)).isFile(),true,path);
+ for(const path of ['next.config.ts','tsconfig.json','package-lock.json','README.md','docs/SECURITY.md','src/app/page.tsx','src/app/layout.tsx','src/features/golden-hour/style.css','src/components/SunsetDial.tsx','src/features/golden-hour/scene/vineyard.ts','src/features/golden-hour/scene/journey.ts','src/components/GoldenRsvp.tsx','public/templates/golden-hour/valley-light.webp','public/templates/golden-hour/valley-evening.webp','public/templates/golden-hour/olive-light.webp','scripts/security-headers.mjs'])assert.equal((await stat(path)).isFile(),true,path);
  assert.match(await readFile('next.config.ts','utf8'),/output: 'export'/);
  assert.match(await readFile('src/app/page.tsx','utf8'),/GoldenHour/);
 });
-test('sun dial is a semantic reversible control; content and RSVP remain ungated',async()=>{
+test('vineyard renderer and semantic sunlight controls leave content available in HTML',async()=>{
  const dial=await readFile('src/components/SunsetDial.tsx','utf8');
- assert.match(dial,/type="button"/);assert.match(dial,/aria-pressed=\{evening\}/);assert.match(dial,/setEvening\(value=>!value\)/);assert.match(dial,/role="status"/);
+ assert.match(dial,/type="range"/);assert.match(dial,/phaseOverride.current=null/);assert.match(dial,/id="story"/);assert.match(dial,/prefers-reduced-motion/);assert.match(dial,/webglcontextlost/);
+ const scene=await readFile('src/features/golden-hour/scene/vineyard.ts','utf8');
+ assert.match(scene,/PerspectiveCamera/);assert.match(scene,/WebGLRenderer/);assert.match(scene,/InstancedMesh/);assert.match(scene,/renderer.dispose/);
  const style=await readFile('src/features/golden-hour/style.css','utf8');
- assert.match(style,/clip-path/);assert.match(style,/rotate\(-57deg\)/);assert.match(style,/rotate\(57deg\)/);
+ assert.match(style,/position:sticky/);assert.match(style,/day-poster/);assert.match(style,/prefers-reduced-motion/);
  const page=await readFile('src/features/golden-hour/GoldenHour.tsx','utf8');
  assert.match(page,/id="day"/);assert.match(page,/id="rsvp"/);
- assert.match(await readFile('src/app/globals.css','utf8'),/prefers-reduced-motion/);
 });
 test('form does not send or persist guest data; static policy blocks native submission',async()=>{
  const form=await readFile('src/components/GoldenRsvp.tsx','utf8');
