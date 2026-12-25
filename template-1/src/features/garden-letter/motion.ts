@@ -12,3 +12,13 @@ export function gardenProgress(scroll: number, opened: boolean) {
 export function scrollFraction(top: number, height: number, stageHeight: number) {
   return clamp(-top / Math.max(1, height - stageHeight));
 }
+
+/** Progress for an optical push through a photographic macro into the aisle.
+ * The aisle photograph travels across the frame while the macro recedes,
+ * and both maintain subtly different depths under the virtual camera.
+ */
+export function photographicJourney(scroll: number, opened: boolean, reduced: boolean) {
+ const state=gardenProgress(scroll,opened);
+ const reveal=reduced?0:state.journey;
+ return { reveal, ringScale:1+state.unfold*.035+reveal*.12, aisleScale:1.19-reveal*.09, ringShift:-reveal*10 };
+}
