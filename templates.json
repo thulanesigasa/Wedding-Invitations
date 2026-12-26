@@ -48,6 +48,14 @@
       "description": "Terracotta and cream desert editorial, original landscape prints and an interactive story trail.",
       "status": "complete",
       "image": "template-6/public/templates/desert-promise/dunes.webp"
+    },
+    {
+      "id": 7,
+      "title": "Modern Museum",
+      "path": "template-7/",
+      "description": "White and cobalt architectural gallery with an original cinematic 3D camera journey, interactive interlocking sculptures and authentic licensed rose-gold ring exhibit.",
+      "status": "complete",
+      "image": "template-7/public/templates/modern-museum/rings.webp"
     }
   ]
 }
