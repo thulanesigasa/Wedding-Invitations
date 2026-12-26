@@ -9,4 +9,4 @@ export function errors(v:Reply){const e:Partial<Record<keyof Reply,string>>={};i
 export function replyText(v:Reply){return [v.name.trim(),v.attendance==='attending'?'Joyfully attending':'Regretfully declining',...(v.attendance==='attending'?['Guests: '+v.guests,'Dietary requirements: '+(v.diet.trim()||'None')]:[])].join('\n')}
 export function calendar(){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Velvet Evening//Wedding Invitation//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:velvet-evening-20271023@example.invalid','DTSTAMP:20261226T160000Z','DTSTART:20271023T140000Z','DTEND:20271023T213000Z','SUMMARY:Amara and Julian - Wedding','LOCATION:The Bellamy Theatre (illustrative venue)\\, Cape Town','DESCRIPTION:Doors open 16:00 SAST. Ceremony at 17:00.','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
 export const clamp=(x:number)=>Math.max(0,Math.min(1,x));
-export const curtainProgress=(initial:number,dx:number,width:number)=>clamp(initial+dx/Math.max(1,width*.6));
+export const curtainProgress=(initial:number,dx:number,width:number)=>clamp(initial-dx/Math.min(180,Math.max(80,width*.3)));

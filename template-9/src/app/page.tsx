@@ -35,7 +35,7 @@ export default function Page(){
    <div className="stage-space">
     <div className="stage-label"><span>One evening.</span><span>Two hearts.</span></div>
     <button className="curtain-pull" aria-label={open>.5?'Close the curtain':'Open the curtain'} aria-pressed={open>.5} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={()=>drag.current=null} onClick={toggle}>
-    <span className="cord" aria-hidden="true"/><span className="tassel" aria-hidden="true"/><span className="pull-text">{open>.5?'Close curtain':'Pull to open'} <span aria-hidden="true">↔</span></span></button>
+    <span className="cord" aria-hidden="true"/><span className="tassel" aria-hidden="true"/><span className="pull-text">{open>.5?'Pull to close':'Pull to open'} <span aria-hidden="true">{open>.5?'→':'←'}</span></span></button>
    </div>
    <span className="hero-program">The Bellamy Theatre <span> / </span> Reception follows</span>
   </section>

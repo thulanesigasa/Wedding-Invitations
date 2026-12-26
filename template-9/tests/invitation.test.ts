@@ -12,5 +12,5 @@ test('prepare attending reply',()=>assert.match(replyText(valid),/Guests: 2\nDie
 test('decliner reply omits personal details',()=>assert.equal(replyText({...valid,attendance:'declining'}),'Amara\nRegretfully declining'));
 test('calendar CRLF and correct UTC conversion',()=>{assert.match(calendar(),/DTSTART:20271023T140000Z\r\n/);assert.match(calendar(),/END:VCALENDAR\r\n$/)});
 test('programme in temporal order',()=>assert.deepEqual(itinerary.map(x=>x.time),['16:00','17:00','18:15','20:00']));
-test('curtain movement proportional and bounded',()=>{assert.equal(curtainProgress(0,30,100),.5);assert.equal(curtainProgress(.5,-99,100),0);assert.equal(curtainProgress(.5,99,100),1)});
+test('curtain movement proportional and bounded',()=>{assert.equal(curtainProgress(0,-40,100),.5);assert.equal(curtainProgress(.5,99,100),0);assert.equal(curtainProgress(.5,-99,100),1)});
 test('clamp boundaries',()=>{assert.equal(clamp(-1),0);assert.equal(clamp(2),1);assert.equal(clamp(.4),.4)});
