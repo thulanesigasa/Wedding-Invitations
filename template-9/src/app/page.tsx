@@ -22,7 +22,7 @@ export default function Page(){
  const move=(e:PointerEvent<HTMLButtonElement>)=>{const v=drag.current;if(!v)return;const dx=e.clientX-v.x;if(Math.abs(dx)>5)v.moved=true;if(v.moved)setOpen(curtainProgress(v.value,dx,window.innerWidth))};
  const end=()=>{const v=drag.current;if(v?.moved)setOpen(n=>n>.49?1:0);drag.current=v?.moved?{...v,moved:true}:null};
  const toggle=(e:React.MouseEvent)=>{if(e.detail!==0&&drag.current?.moved){drag.current=null;return}drag.current=null;setOpen(v=>v>.5?0:1)};
- const submit=(e:React.FormEvent)=>{e.preventDefault();const v=errors(reply);setValidation(v);if(Object.keys(v).length){requestAnimationFrame(()=>formRef.current?.querySelector<HTMLElement>('input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]')?.focus());return}setReview(true);setCopy('')};
+ const submit=(e:React.FormEvent)=>{e.preventDefault();const v=errors(reply);setValidation(v);if(Object.keys(v).length){formRef.current?.querySelector<HTMLElement>(v.name?'#guest-name':v.attendance?'input[name="attendance"]':v.guests?'#guests-count':'#diet')?.focus();return}setReview(true);setCopy('')};
  const download=()=>{const blob=new Blob([calendar()],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='amara-and-julian.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  const copyReply=async()=>{try{await navigator.clipboard.writeText(replyText(reply));setCopy('Response copied. Share it directly with the couple.')}catch{setCopy('Select and copy the response below.')}};
  return <>

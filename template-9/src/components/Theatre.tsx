@@ -99,11 +99,11 @@ export default function Theatre({open}:Props){
   for(let i=0;i<12;i++){const a=(i/11-.5)*Math.PI;for(const s of [-1,1]){const x=Math.sin(a)*4.9,z=-7+s*Math.cos(a)*3.3;mesh(new THREE.CylinderGeometry(.095,.12,.32,10),ivory,x,.74,z);const flame=mesh(new THREE.SphereGeometry(.065,10,8),glow,x,.95,z);flame.scale.y=1.9}}
   // Distant theatre lanterns produce a genuine perspective field.
   for(let i=0;i<35;i++){const x=((i*37)%97/97-.5)*13,y=2+(i*23%81)/81*6,z=-17+(i*19%31)/31*4;mesh(new THREE.SphereGeometry(.04+(i%3)*.015,8,6),dimGlow,x,y,z)}
-  let raf=0,paused=false,scroll=0,px=0,py=0,current=.2,prev=0,scrollSmooth=0;
+  let raf=0,paused=false,scroll=0,px=0,py=0,current=.2,prev=0,scrollSmooth=0,covered=false;
   function resize(){const w=node!.clientWidth,h=node!.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}
-  function onScroll(){scroll=Math.min(1,window.scrollY/Math.max(1,window.innerHeight*1.7))}
+  function onScroll(){scroll=Math.min(1,window.scrollY/Math.max(1,window.innerHeight*1.7));covered=Array.from(document.querySelectorAll('.programme,.rsvp')).some(el=>{const r=el.getBoundingClientRect();return r.top<=0&&r.bottom>=window.innerHeight})}
   function pointer(e:PointerEvent){px=(e.clientX/window.innerWidth-.5)*2;py=(e.clientY/window.innerHeight-.5)*2}
-  function frame(t:number){raf=0;if(paused)return;const dt=Math.min(35,t-prev||16);prev=t;
+  function frame(t:number){raf=0;if(paused)return;if(covered){raf=requestAnimationFrame(frame);return}const dt=Math.min(35,t-prev||16);prev=t;
    current+=((target.current)-current)*Math.min(1,dt/170);
    scrollSmooth+=(scroll-scrollSmooth)*Math.min(1,dt/150);
    const value=Math.min(1,Math.max(current,scrollSmooth*.98));
