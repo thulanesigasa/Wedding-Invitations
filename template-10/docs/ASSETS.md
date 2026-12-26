@@ -1,0 +1,3 @@
+# Asset provenance
+- Daniel Ponomarev, [Green and White Flower on White Textile](https://www.pexels.com/photo/green-and-white-flower-on-white-textile-4802274/) (Canon EOS R, photographed 14 June 2020). Free photographer-supplied photo, source checked 26 December 2026. [Pexels License](https://www.pexels.com/license/) allows commercial websites and integrated template use; locally optimized WebP placed as an editorial photographic print, not standalone stock redistribution. It is not a photo of the fictional couple's rings.
+- Original Three.js geometry, chapel, garden, bell and interior; no imported models or remote runtime assets. Fontsource bundled variable fonts use SIL OFL.

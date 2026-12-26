@@ -72,6 +72,14 @@
       "description": "Aubergine and champagne theatre with interactive true 3D pleated curtains, architectural camera travel and an authentic wedding-ring exhibit.",
       "status": "complete",
       "image": "template-9/public/templates/velvet-evening/rings.webp"
+    },
+    {
+      "id": 10,
+      "title": "Little White Chapel",
+      "path": "template-10/",
+      "description": "White and charcoal single-column invitation with an original dimensional chapel and scroll journey from garden to nave, a tactile bell rope and an authentic ring photograph.",
+      "status": "complete",
+      "image": "template-10/public/templates/little-white-chapel/rings.webp"
     }
   ]
 }
