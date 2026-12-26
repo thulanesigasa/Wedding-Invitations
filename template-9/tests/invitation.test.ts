@@ -1,0 +1,16 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {errors,replyText,calendar,itinerary,curtainProgress,clamp,type Reply} from '../src/lib/invitation.ts';
+const valid:Reply={name:'Amara',attendance:'attending',guests:2,diet:'Vegetarian'};
+test('valid response',()=>assert.deepEqual(errors(valid),{}));
+test('blank name',()=>assert.ok(errors({...valid,name:' '}).name));
+test('long name',()=>assert.ok(errors({...valid,name:'a'.repeat(101)}).name));
+test('attendance required',()=>assert.ok(errors({...valid,attendance:''}).attendance));
+test('guest count integer',()=>assert.ok(errors({...valid,guests:1.5}).guests));
+test('guest count bounds',()=>{assert.ok(errors({...valid,guests:0}).guests);assert.ok(errors({...valid,guests:5}).guests)});
+test('diet length',()=>assert.ok(errors({...valid,diet:'a'.repeat(301)}).diet));
+test('decliner ignores guest details',()=>assert.deepEqual(errors({...valid,attendance:'declining',guests:0,diet:'a'.repeat(301)}),{}));
+test('prepare attending reply',()=>assert.match(replyText(valid),/Guests: 2\nDietary requirements: Vegetarian/));
+test('decliner reply omits personal details',()=>assert.equal(replyText({...valid,attendance:'declining'}),'Amara\nRegretfully declining'));
+test('calendar CRLF and correct UTC conversion',()=>{assert.match(calendar(),/DTSTART:20271023T140000Z\r\n/);assert.match(calendar(),/END:VCALENDAR\r\n$/)});
+test('programme in temporal order',()=>assert.deepEqual(itinerary.map(x=>x.time),['16:00','17:00','18:15','20:00']));
+test('curtain movement proportional and bounded',()=>{assert.equal(curtainProgress(0,30,100),.5);assert.equal(curtainProgress(.5,-99,100),0);assert.equal(curtainProgress(.5,99,100),1)});
+test('clamp boundaries',()=>{assert.equal(clamp(-1),0);assert.equal(clamp(2),1);assert.equal(clamp(.4),.4)});
