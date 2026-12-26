@@ -13,7 +13,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 07 | Modern Museum | White, black and cobalt; original cinematic gallery with scroll travel, sculpture rotation and real ring exhibit (complete) |
 | 08 | Mountain Weekend | Forest green and stone; cinematic mountain valley, scroll travel and tactile real ring keepsake (complete) |
 | 09 | The Velvet Evening | Aubergine and champagne; interactive 3D theatre, curtain reveal, physical ring exhibit and programme (complete) |
-| 10 | Little White Chapel | White and charcoal; intimate minimalist single-column |
+| 10 | Little White Chapel | White and charcoal; intimate minimalist single-column with original chapel, aisle travel, tactile bell rope and photographed rings (complete) |
 | 11 | Tropical Union | Emerald, coral and ivory; vibrant editorial image blocks |
 | 12 | Art Deco Soirée | Black and gold; restrained geometric architecture |
 | 13 | Country Table | Oat, cranberry and pine; warm rustic menu-like layout |
