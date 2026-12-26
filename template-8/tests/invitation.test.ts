@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {errors,replyText,calendar,itinerary,type Reply} from '../src/lib/invitation.ts';
+const valid:Reply={name:'Elena',attendance:'attending',guests:2,diet:'Vegetarian'};
+test('valid response accepted',()=>assert.deepEqual(errors(valid),{}));
+test('blank name rejected',()=>assert.ok(errors({...valid,name:' '}).name));
+test('long name rejected',()=>assert.ok(errors({...valid,name:'a'.repeat(101)}).name));
+test('missing attendance rejected',()=>assert.ok(errors({...valid,attendance:''}).attendance));
+test('invalid attendance rejected',()=>assert.ok(errors({...valid,attendance:'other'}).attendance));
+test('zero guests rejected',()=>assert.ok(errors({...valid,guests:0}).guests));
+test('fractional guests rejected',()=>assert.ok(errors({...valid,guests:1.5}).guests));
+test('too many guests rejected',()=>assert.ok(errors({...valid,guests:5}).guests));
+test('long diet message rejected',()=>assert.ok(errors({...valid,diet:'a'.repeat(301)}).diet));
+test('attending reply includes guests and diet',()=>assert.match(replyText(valid),/Guests: 2\nDietary requirements: Vegetarian/));
+test('declining response omits attendee details',()=>assert.equal(replyText({...valid,attendance:'declining'}),'Elena\nRegretfully declining'));
+test('calendar uses CRLF and UTC converted from SAST',()=>{assert.match(calendar(),/DTSTART:20271016T130000Z\r\n/);assert.match(calendar(),/END:VCALENDAR\r\n$/)});
+test('itinerary spans three days in order',()=>{assert.equal(itinerary.length,4);assert.match(itinerary[0].day,/Friday/);assert.match(itinerary[3].day,/Sunday/)});

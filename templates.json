@@ -56,6 +56,14 @@
       "description": "White and cobalt architectural gallery with an original cinematic 3D camera journey, interactive interlocking sculptures and authentic licensed rose-gold ring exhibit.",
       "status": "complete",
       "image": "template-7/public/templates/modern-museum/rings.webp"
+    },
+    {
+      "id": 8,
+      "title": "Mountain Weekend",
+      "path": "template-8/",
+      "description": "Forest green and stone with an immersive procedural 3D mountain valley, camera journey and tactile authentic ring keepsake.",
+      "status": "complete",
+      "image": "template-8/public/templates/mountain-weekend/rings.webp"
     }
   ]
 }
