@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitations//Celebration//EN
+BEGIN:VEVENT
+UID:lena-noah-20271016@modern-museum
+DTSTAMP:20261224T000000Z
+DTSTART:20271016T140000Z
+DTEND:20271016T210000Z
+SUMMARY:Lena & Noah — Wedding
+LOCATION:The Still Gallery\, Rosebank\, Johannesburg (fictional invitation venue)
+END:VEVENT
+END:VCALENDAR
