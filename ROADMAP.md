@@ -12,7 +12,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 06 | Desert Promise | Terracotta and cream; original desert landscape editorial and interactive story trail (complete) |
 | 07 | Modern Museum | White, black and cobalt; original cinematic gallery with scroll travel, sculpture rotation and real ring exhibit (complete) |
 | 08 | Mountain Weekend | Forest green and stone; cinematic mountain valley, scroll travel and tactile real ring keepsake (complete) |
-| 09 | The Velvet Evening | Aubergine and champagne; evening theatre-inspired flow |
+| 09 | The Velvet Evening | Aubergine and champagne; interactive 3D theatre, curtain reveal, physical ring exhibit and programme (complete) |
 | 10 | Little White Chapel | White and charcoal; intimate minimalist single-column |
 | 11 | Tropical Union | Emerald, coral and ivory; vibrant editorial image blocks |
 | 12 | Art Deco Soirée | Black and gold; restrained geometric architecture |

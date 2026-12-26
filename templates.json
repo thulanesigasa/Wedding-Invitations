@@ -64,6 +64,14 @@
       "description": "Forest green and stone with an immersive procedural 3D mountain valley, camera journey and tactile authentic ring keepsake.",
       "status": "complete",
       "image": "template-8/public/templates/mountain-weekend/rings.webp"
+    },
+    {
+      "id": 9,
+      "title": "The Velvet Evening",
+      "path": "template-9/",
+      "description": "Aubergine and champagne theatre with interactive true 3D pleated curtains, architectural camera travel and an authentic wedding-ring exhibit.",
+      "status": "complete",
+      "image": "template-9/public/templates/velvet-evening/rings.webp"
     }
   ]
 }
