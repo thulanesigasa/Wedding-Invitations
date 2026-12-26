@@ -11,7 +11,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 05 | A Classic Affair | Deep navy and pearl; formal centered stationery with reversible wax-sealed invitation reveal (complete) |
 | 06 | Desert Promise | Terracotta and cream; original desert landscape editorial and interactive story trail (complete) |
 | 07 | Modern Museum | White, black and cobalt; original cinematic gallery with scroll travel, sculpture rotation and real ring exhibit (complete) |
-| 08 | Mountain Weekend | Forest green and stone; outdoors itinerary journal |
+| 08 | Mountain Weekend | Forest green and stone; cinematic mountain valley, scroll travel and tactile real ring keepsake (complete) |
 | 09 | The Velvet Evening | Aubergine and champagne; evening theatre-inspired flow |
 | 10 | Little White Chapel | White and charcoal; intimate minimalist single-column |
 | 11 | Tropical Union | Emerald, coral and ivory; vibrant editorial image blocks |
