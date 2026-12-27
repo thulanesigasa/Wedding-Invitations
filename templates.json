@@ -88,6 +88,14 @@
       "description": "Emerald, coral and ivory coastal garden with original dimensional pavilion travel, directly hinged hibiscus and a genuine wedding ring keepsake.",
       "status": "complete",
       "image": "template-11/public/templates/tropical-union/rings.webp"
+    },
+    {
+      "id": 12,
+      "title": "Art Deco Soirée",
+      "path": "template-12/",
+      "description": "Black and brass geometric Art Deco foyer, physically hinged entry doors, chandelier-lit ballroom camera journey and an authentic wedding-ring photograph.",
+      "status": "complete",
+      "image": "template-12/public/templates/art-deco-soiree/rings.webp"
     }
   ]
 }
