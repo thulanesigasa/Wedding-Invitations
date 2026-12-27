@@ -6,3 +6,5 @@
 .sticky{pointer-events:none}.details,.guest-info,.rsvp,footer{position:relative;z-index:1}html{scroll-behavior:auto}
 
 @media(max-width:360px){.invitation h1{font-size:68px;line-height:.83}.invitation p{margin-top:20px}.flower-target{top:55%;height:24%}}
+
+.details,footer{background:var(--cream)}
