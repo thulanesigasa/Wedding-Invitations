@@ -17,7 +17,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 11 | Tropical Union | Emerald, coral and ivory; cinematic garden pavilion, hinged hibiscus and ring photograph (complete) |
 | 12 | Art Deco Soirée | Black and brass; hinged geometric doors, chandelier-lit ballroom and real ring photograph (complete) |
 | 13 | Country Table | Oat, cranberry and pine; orchard banquet, scroll camera travel, direct place-card reveal and real ring photograph (complete) |
-| 14 | Sundown on the Veld | Ochre and indigo; landscape-driven composition |
+| 14 | Sundown on the Veld | Ochre and indigo; immersive dusk terrain, scroll camera journey, tactile lantern and genuine ring photograph (complete) |
 | 15 | Modern Monogram | Cream and espresso; typographic identity-led front |
 | 16 | Spring in Bloom | Lilac, sage and white; airy botanical panels |
 | 17 | The Wedding Gazette | Cream, maroon and navy; newspaper-style columns |
