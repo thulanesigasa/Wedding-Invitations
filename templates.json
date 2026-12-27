@@ -80,6 +80,14 @@
       "description": "White and charcoal single-column invitation with an original dimensional chapel and scroll journey from garden to nave, a tactile bell rope and an authentic ring photograph.",
       "status": "complete",
       "image": "template-10/public/templates/little-white-chapel/rings.webp"
+    },
+    {
+      "id": 11,
+      "title": "Tropical Union",
+      "path": "template-11/",
+      "description": "Emerald, coral and ivory coastal garden with original dimensional pavilion travel, directly hinged hibiscus and a genuine wedding ring keepsake.",
+      "status": "complete",
+      "image": "template-11/public/templates/tropical-union/rings.webp"
     }
   ]
 }
