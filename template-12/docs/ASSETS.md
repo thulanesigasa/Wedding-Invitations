@@ -1,0 +1,4 @@
+# Media and provenance
+- Original authored geometry, materials, lighting and camera paths: tiled foyer, stepped architrave, brass sunburst, paired hinged door leaves, tiered chandeliers, tables, chairs, and a ballroom ceremony platform. Three.js geometry and transforms are contained in source. No third-party models or remote runtime assets.
+- Merlin Lightpainting, [Wedding Bands on Black Background](https://www.pexels.com/photo/wedding-bands-on-black-background-11309267/), Pexels. Source page and [Pexels license](https://www.pexels.com/license/) checked 27 December 2026; allows use on websites and in designed works, not resale of the photograph as stock. Local optimized WebP derivative; no human subjects are represented as the fictional couple.
+- Cormorant Garamond and DM Sans bundled via Fontsource under their included SIL Open Font Licenses.

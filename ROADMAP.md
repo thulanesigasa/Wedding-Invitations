@@ -15,7 +15,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 09 | The Velvet Evening | Aubergine and champagne; interactive 3D theatre, curtain reveal, physical ring exhibit and programme (complete) |
 | 10 | Little White Chapel | White and charcoal; intimate minimalist single-column with original chapel, aisle travel, tactile bell rope and photographed rings (complete) |
 | 11 | Tropical Union | Emerald, coral and ivory; cinematic garden pavilion, hinged hibiscus and ring photograph (complete) |
-| 12 | Art Deco Soirée | Black and gold; restrained geometric architecture |
+| 12 | Art Deco Soirée | Black and brass; hinged geometric doors, chandelier-lit ballroom and real ring photograph (complete) |
 | 13 | Country Table | Oat, cranberry and pine; warm rustic menu-like layout |
 | 14 | Sundown on the Veld | Ochre and indigo; landscape-driven composition |
 | 15 | Modern Monogram | Cream and espresso; typographic identity-led front |
