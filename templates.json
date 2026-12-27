@@ -104,6 +104,14 @@
       "description": "Oat, cranberry and pine orchard banquet, scroll-led dimensional scene, tactile sliding place card and authentic photographed wedding rings.",
       "status": "complete",
       "image": "template-13/public/templates/country-table/rings.webp"
+    },
+    {
+      "id": 14,
+      "title": "Sundown on the Veld",
+      "path": "template-14/",
+      "description": "Ochre and indigo immersive dusk veld, camera approach to the open-air ceremony, tactile carried lantern and authentic ring photography.",
+      "status": "complete",
+      "image": "template-14/public/templates/sundown-veld/rings.webp"
     }
   ]
 }
