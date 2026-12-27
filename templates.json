@@ -96,6 +96,14 @@
       "description": "Black and brass geometric Art Deco foyer, physically hinged entry doors, chandelier-lit ballroom camera journey and an authentic wedding-ring photograph.",
       "status": "complete",
       "image": "template-12/public/templates/art-deco-soiree/rings.webp"
+    },
+    {
+      "id": 13,
+      "title": "Country Table",
+      "path": "template-13/",
+      "description": "Oat, cranberry and pine orchard banquet, scroll-led dimensional scene, tactile sliding place card and authentic photographed wedding rings.",
+      "status": "complete",
+      "image": "template-13/public/templates/country-table/rings.webp"
     }
   ]
 }
