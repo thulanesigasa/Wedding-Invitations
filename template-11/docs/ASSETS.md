@@ -1,0 +1,4 @@
+# Media and provenance
+The original Three.js scene uses authored botanical mesh geometry: sectional palm trunks, ribbed leaves, five hinged hibiscus petals, sandstone walkway, pavilion, seating and floral arch. All scene geometry and material settings are contained in source; no third-party models or runtime requests.
+- Hardik Prajapati, [Elegant Wedding Rings on Vibrant Greenery](https://www.pexels.com/photo/elegant-wedding-rings-on-vibrant-greenery-34833779/), Pexels, source page verified 27 Dec 2026. [Pexels license](https://www.pexels.com/license/) allows use in websites and sold templates. Local cropped and resized WebP derivative; integrated into original editorial design, not redistributed as stock. No subjects are represented as the fictional couple.
+- Cormorant Garamond and DM Sans, bundled via Fontsource packages under their distributed SIL Open Font Licenses. All other art is original.
