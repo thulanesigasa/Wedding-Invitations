@@ -1,0 +1,4 @@
+# Media provenance
+- Original authored Three.js terrain meshes, dusk sky shader, distant mountains, procedural acacia trees, instanced grasses, ceremony hoop, benches, drapes, dimensional carried lantern and lighting. No external models or runtime assets.
+- Anton Mislawsky, [Gold Wedding Bond](https://www.pexels.com/photo/gold-wedding-bond-226143/), Pexels. Source and [license](https://www.pexels.com/license/) checked 27 December 2026, permitting website and designed template use. Locally resized and optimized WebP derivative. No pictured people; this photo does not depict the fictional wedding or venue.
+- Cormorant Garamond and DM Sans via Fontsource under included SIL Open Font Licenses. Georgia is a system fallback/heading type.
