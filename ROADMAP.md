@@ -16,7 +16,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 10 | Little White Chapel | White and charcoal; intimate minimalist single-column with original chapel, aisle travel, tactile bell rope and photographed rings (complete) |
 | 11 | Tropical Union | Emerald, coral and ivory; cinematic garden pavilion, hinged hibiscus and ring photograph (complete) |
 | 12 | Art Deco Soirée | Black and brass; hinged geometric doors, chandelier-lit ballroom and real ring photograph (complete) |
-| 13 | Country Table | Oat, cranberry and pine; warm rustic menu-like layout |
+| 13 | Country Table | Oat, cranberry and pine; orchard banquet, scroll camera travel, direct place-card reveal and real ring photograph (complete) |
 | 14 | Sundown on the Veld | Ochre and indigo; landscape-driven composition |
 | 15 | Modern Monogram | Cream and espresso; typographic identity-led front |
 | 16 | Spring in Bloom | Lilac, sage and white; airy botanical panels |

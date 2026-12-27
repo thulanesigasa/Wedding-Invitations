@@ -1,0 +1,4 @@
+# Media provenance
+- Banquet, timber canopy, lights, trees, chairs, table settings, terrain and foliage are original Three.js geometry and materials authored for this project. No external models.
+- Bruno Mattos, [Elegant Gold Wedding Rings on Rustic Wood Surface](https://www.pexels.com/photo/elegant-gold-wedding-rings-on-rustic-wood-surface-30206070/), Pexels. Source and [license](https://www.pexels.com/license/) checked 27 December 2026. Website and designed template usage expressly permitted. Local resized, optimized WebP; no identifiable people, no claim this is the fictional couple's own photo.
+- Cormorant Garamond and DM Sans local Fontsource packages under bundled SIL Open Font Licenses.

@@ -1,0 +1,2 @@
+# Security and privacy
+Static Next.js export, no APIs or server actions. Form values exist only in React memory; no analytics, local storage, cookies or automatic transmission. Clipboard and calendar file creation are guest-initiated. Hash-based CSP denies third-party resources, form submissions and framing. Serve with generated _headers or the included preview server. No camera, microphone, payment or location permissions. The illustrative couple and venue details are fictional.

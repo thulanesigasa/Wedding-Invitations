@@ -3,7 +3,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Templates](https://img.shields.io/badge/Templates-12%20of%2025-405843?style=flat-square)
+![Templates](https://img.shields.io/badge/Templates-13%20of%2025-405843?style=flat-square)
 ![Validation](https://github.com/thulanesigasa/Wedding-Invitations/actions/workflows/validate.yml/badge.svg?branch=main)
 
 Wedding Invitations is a collection of 25 individually designed, responsive invitation websites. Each numbered folder contains a fully independent Next.js application with its own composition, typography, colour palette, artwork and project configuration. Couples can choose an invitation design without deploying any other template.
@@ -34,7 +34,8 @@ The collection is evolving toward original cinematic, interactive 3D invitation 
 | `template-10/` | [Little White Chapel](template-10/README.md), complete standalone website |
 | `template-11/` | [Tropical Union](template-11/README.md), complete standalone website |
 | `template-12/` | [Art Deco Soirée](template-12/README.md), complete standalone website |
-| `template-13/` – `template-25/` | Reserved standalone website directories |
+| `template-13/` | [Country Table](template-13/README.md), complete standalone website |
+| `template-14/` – `template-25/` | Reserved standalone website directories |
 | `templates.json` | Portfolio inventory and completion status |
 | `ROADMAP.md` | Distinct design directions for the 25 invitations |
 | `AGENTS.md` | [Design and development quality standards](AGENTS.md) |
@@ -77,6 +78,7 @@ Inside each completed template, use `npm run typecheck`, `npm test`, `npm run bu
 | 10 | [Little White Chapel](template-10/) | White and charcoal; chapel aisle journey, bell rope and photographic keepsake | Complete |
 | 11 | [Tropical Union](template-11/) | Emerald and coral garden; hinged hibiscus, pavilion travel, photographic keepsake | Complete |
 | 12 | [Art Deco Soirée](template-12/) | Black and brass geometric foyer, hinged doors, chandelier ballroom and photographed rings | Complete |
-| 13–25 | Reserved | Independently designed | Planned |
+| 13 | [Country Table](template-13/) | Oat, cranberry and pine; orchard banquet, tactile place card and real rings | Complete |
+| 14–25 | Reserved | Independently designed | Planned |
 
 See [the design roadmap](ROADMAP.md) for all design directions and [the design standards](AGENTS.md) for the six reviewed UI/UX reference sources and quality gates. Invitation details are fictional and can be replaced for a real celebration.
