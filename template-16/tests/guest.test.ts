@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {blankGuest,errors,response,calendarEvent,waterAt,growthAt,cameraAt} from '../src/lib/guest.ts';
+test('blank name and attendance invalid',()=>{assert.ok(errors(blankGuest).name);assert.ok(errors(blankGuest).attendance)});
+test('valid attending guest',()=>assert.ok(!Object.values(errors({name:'Guest Test',attendance:'yes',guests:2,diet:'Vegan'})).some(Boolean)));
+test('decline excludes dietary data',()=>assert.ok(!response({name:'Guest Test',attendance:'no',guests:2,diet:'Vegan'}).includes('Vegan')));
+test('attending response contains seats',()=>assert.match(response({name:'Guest Test',attendance:'yes',guests:2,diet:'Vegan'}),/2 guests/));
+test('invalid attending guest count',()=>assert.ok(errors({name:'Guest Test',attendance:'yes',guests:3,diet:''}).guests));
+test('limits notes',()=>assert.ok(errors({name:'Guest Test',attendance:'yes',guests:1,diet:'a'.repeat(301)}).diet));
+test('water gesture clamps both directions',()=>{assert.equal(waterAt(0,200),1);assert.equal(waterAt(1,-200),0);assert.equal(waterAt(0,55),.5)});
+test('staggered flower growth',()=>{assert.equal(growthAt(0,0),0);assert.ok(growthAt(.3,0)>growthAt(.3,4));assert.equal(growthAt(1,7),1)});
+test('camera moves into conservatory',()=>assert.ok(cameraAt(1,false).z<cameraAt(0,false).z));
+test('mobile camera approaches aisle center',()=>{assert.equal(cameraAt(1,true).x,0);assert.ok(cameraAt(0,true).x>0)});
+test('calendar UTC',()=>{assert.match(calendarEvent(),/DTSTART:20271002T130000Z/);assert.match(calendarEvent(),/DTEND:20271002T210000Z/)});
