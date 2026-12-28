@@ -20,7 +20,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 14 | Sundown on the Veld | Ochre and indigo; immersive dusk terrain, scroll camera journey, tactile lantern and genuine ring photograph (complete) |
 | 15 | Modern Monogram | Cream and espresso; original cinematic letterpress studio, direct handle impression and photographed rings (complete) |
 | 16 | Spring in Bloom | Lilac, sage and white; original conservatory camera path, direct watering gesture, staggered spring flower growth and genuine rings (complete) |
-| 17 | The Wedding Gazette | Cream, maroon and navy; newspaper-style columns |
+| 17 | The Wedding Gazette | Cream, maroon and navy; original editorial newsroom, continuous curved newspaper page-turn and photographic keepsake (complete) |
 | 18 | A Night in Paris | Rose, charcoal and bone; elegant illustrated itinerary |
 | 19 | Mediterranean Terrace | Olive oil yellow, white and azure; tiled rhythm |
 | 20 | The Vinyl Invitation | Warm red, cream and charcoal; record sleeve-inspired |

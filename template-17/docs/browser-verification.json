@@ -1,0 +1,54 @@
+[
+  {
+    "width": 320,
+    "height": 720,
+    "gesture": "touch",
+    "turned": 100,
+    "reversed": 0,
+    "calendar": true,
+    "rsvp": true,
+    "clipboard": true,
+    "no_overflow": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "gesture": "touch",
+    "turned": 100,
+    "reversed": 0,
+    "calendar": true,
+    "rsvp": true,
+    "clipboard": true,
+    "no_overflow": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "height": 900,
+    "gesture": "pointer",
+    "turned": 100,
+    "reversed": 0,
+    "calendar": true,
+    "rsvp": true,
+    "clipboard": true,
+    "no_overflow": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "gesture": "pointer",
+    "turned": 100,
+    "reversed": 0,
+    "calendar": true,
+    "rsvp": true,
+    "clipboard": true,
+    "no_overflow": true,
+    "external": [],
+    "errors": []
+  }
+]
