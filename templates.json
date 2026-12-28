@@ -120,6 +120,14 @@
       "description": "Cream and espresso typographic identity; original cinematic letterpress studio, directly manipulated press handle, sliding monogram proof and authentic ring photography.",
       "status": "complete",
       "image": "template-15/public/templates/modern-monogram/rings.webp"
+    },
+    {
+      "id": 16,
+      "title": "Spring in Bloom",
+      "path": "template-16/",
+      "description": "Lilac, sage and white conservatory camera journey with an original directly tipped watering can, staggered flower growth and genuine lavender-and-rings photography.",
+      "status": "complete",
+      "image": "template-16/public/templates/spring-in-bloom/rings.webp"
     }
   ]
 }

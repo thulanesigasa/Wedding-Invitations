@@ -19,7 +19,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 13 | Country Table | Oat, cranberry and pine; orchard banquet, scroll camera travel, direct place-card reveal and real ring photograph (complete) |
 | 14 | Sundown on the Veld | Ochre and indigo; immersive dusk terrain, scroll camera journey, tactile lantern and genuine ring photograph (complete) |
 | 15 | Modern Monogram | Cream and espresso; original cinematic letterpress studio, direct handle impression and photographed rings (complete) |
-| 16 | Spring in Bloom | Lilac, sage and white; airy botanical panels |
+| 16 | Spring in Bloom | Lilac, sage and white; original conservatory camera path, direct watering gesture, staggered spring flower growth and genuine rings (complete) |
 | 17 | The Wedding Gazette | Cream, maroon and navy; newspaper-style columns |
 | 18 | A Night in Paris | Rose, charcoal and bone; elegant illustrated itinerary |
 | 19 | Mediterranean Terrace | Olive oil yellow, white and azure; tiled rhythm |
@@ -31,3 +31,5 @@ Every template has its own composition, palette, type choices and visual languag
 | 25 | A Celebration of Colour | Butter yellow, ink and ocean blue; playful modern composition |
 
 Build one unfinished template at a time. Update the catalog, README, and this roadmap as necessary after each verified delivery. Never duplicate a layout simply by swapping colours. Use locally hosted assets and system/type choices intentionally.
+
+Scheduling update: 29 December 2026 is reserved for completing the 28 December starts, #16 and #17. Remaining starts move forward 24 hours. #18 begins 30 December 2026 at 00:00 SAST (UTC+02), every six hours through #25 on 31 December at 18:00 SAST.
