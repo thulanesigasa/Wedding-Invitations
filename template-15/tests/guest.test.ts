@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {blankGuest,errors,response,calendarEvent,clamp,pressAt,eased,cameraAt} from '../src/lib/guest.ts';
+test('blank RSVP errors',()=>{assert.ok(errors(blankGuest).name);assert.ok(errors(blankGuest).attendance)});
+test('valid response',()=>{assert.deepEqual(Object.values(errors({...blankGuest,name:'Alex Guest',attendance:'yes'})),['','','',''])});
+test('rejects invalid seats',()=>{assert.ok(errors({...blankGuest,name:'Alex',attendance:'yes',guests:4}).guests)});
+test('rejects long notes',()=>assert.ok(errors({...blankGuest,diet:'a'.repeat(301)}).diet));
+test('attending message contains counts and notes',()=>assert.match(response({...blankGuest,name:'Alex',attendance:'yes',guests:2,diet:'Vegetarian'}),/2 guests\nDietary notes: Vegetarian/));
+test('declined message excludes irrelevant fields',()=>assert.doesNotMatch(response({...blankGuest,name:'Alex',attendance:'no',guests:2,diet:'A'}),/guest|Dietary notes/i));
+test('calendar uses correct local time in UTC and CRLF',()=>{const i=calendarEvent();assert.match(i,/DTSTART:20270918T133000Z\r\n/);assert.match(i,/END:VCALENDAR\r\n$/)});
+test('bounded pressure',()=>{assert.equal(pressAt(.5,120),1);assert.equal(pressAt(.5,-120),0);assert.equal(clamp(4),1)});
+test('direct press proportional',()=>assert.equal(pressAt(.1,60),.6));
+test('smooth camera endpoints',()=>{assert.equal(eased(0),0);assert.equal(eased(1),1);assert.ok(cameraAt(1,false).y>cameraAt(0,false).y);assert.notEqual(cameraAt(0,true).lookX,cameraAt(0,false).lookX)});
