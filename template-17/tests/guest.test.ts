@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {blankGuest,errors,response,calendarEvent,turnAt,pagePoint,cameraAt} from '../src/lib/guest.ts';
+test('blank RSVP invalid',()=>{assert.ok(errors(blankGuest).name);assert.ok(errors(blankGuest).attendance)});
+test('valid attendees',()=>assert.ok(!Object.values(errors({name:'Guest Test',attendance:'yes',guests:2,diet:'Vegan'})).some(Boolean)));
+test('decline excludes notes',()=>assert.ok(!response({name:'Guest Test',attendance:'no',guests:2,diet:'Vegan'}).includes('Vegan')));
+test('attending includes seats and dietary notes',()=>assert.match(response({name:'Guest Test',attendance:'yes',guests:2,diet:'Vegan'}),/2 guests/));
+test('limits seats and dietary data',()=>{assert.ok(errors({name:'Guest Test',attendance:'yes',guests:3,diet:'a'.repeat(301)}).guests);assert.ok(errors({name:'Guest Test',attendance:'yes',guests:1,diet:'a'.repeat(301)}).diet)});
+test('direct page gesture clamps both directions',()=>{assert.equal(turnAt(0,-200),1);assert.equal(turnAt(1,200),0);assert.equal(turnAt(0,-65),.5)});
+test('fold remains anchored',()=>assert.equal(pagePoint(.5,0).x,0));
+test('flat page right and final page left',()=>{assert.ok(Math.abs(pagePoint(0,1).x-3.15)<1e-8);assert.ok(Math.abs(pagePoint(1,1).x+3.15)<1e-8);assert.ok(pagePoint(.5,1).y>2.8)});
+test('midturn curvature',()=>assert.notEqual(pagePoint(.5,.5).x,pagePoint(.5,1).x/2));
+test('camera travels toward the newspaper',()=>assert.ok(cameraAt(1,false).z<cameraAt(0,false).z));
+test('actual UTC calendar',()=>{assert.match(calendarEvent(),/DTSTART:20271016T123000Z/);assert.match(calendarEvent(),/DTEND:20271016T210000Z/)});

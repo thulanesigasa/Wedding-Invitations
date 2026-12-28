@@ -128,6 +128,14 @@
       "description": "Lilac, sage and white conservatory camera journey with an original directly tipped watering can, staggered flower growth and genuine lavender-and-rings photography.",
       "status": "complete",
       "image": "template-16/public/templates/spring-in-bloom/rings.webp"
+    },
+    {
+      "id": 17,
+      "title": "The Wedding Gazette",
+      "path": "template-17/",
+      "description": "Cream, maroon and navy newspaper editorial, original dimensional newsroom and scroll camera, continuously curved reversible page-turn gesture, and authentic rings-on-book photography.",
+      "status": "complete",
+      "image": "template-17/public/templates/wedding-gazette/rings.webp"
     }
   ]
 }
