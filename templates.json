@@ -91,7 +91,7 @@
     },
     {
       "id": 12,
-      "title": "Art Deco Soirée",
+      "title": "Art Deco Soir\u00e9e",
       "path": "template-12/",
       "description": "Black and brass geometric Art Deco foyer, physically hinged entry doors, chandelier-lit ballroom camera journey and an authentic wedding-ring photograph.",
       "status": "complete",
@@ -112,6 +112,14 @@
       "description": "Ochre and indigo immersive dusk veld, camera approach to the open-air ceremony, tactile carried lantern and authentic ring photography.",
       "status": "complete",
       "image": "template-14/public/templates/sundown-veld/rings.webp"
+    },
+    {
+      "id": 15,
+      "title": "Modern Monogram",
+      "path": "template-15/",
+      "description": "Cream and espresso typographic identity; original cinematic letterpress studio, directly manipulated press handle, sliding monogram proof and authentic ring photography.",
+      "status": "complete",
+      "image": "template-15/public/templates/modern-monogram/rings.webp"
     }
   ]
 }
