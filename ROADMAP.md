@@ -21,7 +21,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 15 | Modern Monogram | Cream and espresso; original cinematic letterpress studio, direct handle impression and photographed rings (complete) |
 | 16 | Spring in Bloom | Lilac, sage and white; original conservatory camera path, direct watering gesture, staggered spring flower growth and genuine rings (complete) |
 | 17 | The Wedding Gazette | Cream, maroon and navy; original editorial newsroom, continuous curved newspaper page-turn and photographic keepsake (complete) |
-| 18 | A Night in Paris | Rose, charcoal and bone; elegant illustrated itinerary |
+| 18 | A Night in Paris | Rose, charcoal and bone; original dimensional riverside, camera travel, directly guided boat, photographed wedding rings and evening itinerary (complete) |
 | 19 | Mediterranean Terrace | Olive oil yellow, white and azure; tiled rhythm |
 | 20 | The Vinyl Invitation | Warm red, cream and charcoal; record sleeve-inspired |
 | 21 | Winter Assembly | Ice blue, pine and white; quiet seasonal photography |

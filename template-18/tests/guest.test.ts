@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {boatAt,dragAt,cameraAt,blankGuest,errors,response,calendarEvent} from '../src/lib/guest.ts';
+test('boat leaves the quay and arrives under the bridge',()=>{assert.equal(boatAt(0).x,2.8);assert.ok(boatAt(1).x< -2);assert.ok(boatAt(1).z<boatAt(0).z)});
+test('boat clamps progress and returns on reverse gesture',()=>{assert.deepEqual(boatAt(-2),boatAt(0));assert.deepEqual(boatAt(2),boatAt(1));assert.equal(dragAt(0,-190),1);assert.equal(dragAt(1,190),0)});
+test('smooth midpoint and clamped drag',()=>{assert.equal(boatAt(.5).x,0);assert.equal(dragAt(.3,300),0);assert.equal(dragAt(.3,-300),1)});
+test('camera advances toward bridge on both widths',()=>{for(const n of [false,true]) assert.ok(cameraAt(1,n).z<cameraAt(0,n).z)});
+test('mobile framing differs',()=>assert.notDeepEqual(cameraAt(0,true),cameraAt(0,false)));
+test('empty RSVP reports missing name and attendance',()=>{assert.ok(errors(blankGuest).name);assert.ok(errors(blankGuest).attendance)});
+test('only accepted one or two guests',()=>{const g={...blankGuest,name:'A Guest',attendance:'yes' as const,guests:3};assert.ok(errors(g).guests);assert.equal(errors({...g,guests:2}).guests,'')});
+test('decline suppresses retained seat and diet information',()=>{const v=response({...blankGuest,name:'A Guest',attendance:'no',guests:2,diet:'Vegan'});assert.match(v,/Regretfully declines/);assert.doesNotMatch(v,/Vegan|2 guests/)});
+test('accept copy is locally composed',()=>{const v=response({...blankGuest,name:' A Guest ',attendance:'yes',guests:2,diet:'Vegan'});assert.match(v,/A Guest\nJoyfully accepts\n2 guests\nDietary notes: Vegan/)});
+test('rejects overlong dietary notes',()=>assert.ok(errors({...blankGuest,diet:'a'.repeat(301)}).diet));
+test('calendar preserves Paris UTC date and end',()=>{const c=calendarEvent();assert.match(c,/DTSTART:20271009T150000Z/);assert.match(c,/DTEND:20271009T220000Z/);assert.match(c,/END:VCALENDAR\r\n$/)});
