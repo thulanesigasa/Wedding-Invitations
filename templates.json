@@ -136,6 +136,14 @@
       "description": "Cream, maroon and navy newspaper editorial, original dimensional newsroom and scroll camera, continuously curved reversible page-turn gesture, and authentic rings-on-book photography.",
       "status": "complete",
       "image": "template-17/public/templates/wedding-gazette/rings.webp"
+    },
+    {
+      "id": 18,
+      "title": "A Night in Paris",
+      "path": "template-18/",
+      "description": "Rose, charcoal and bone riverside invitation; original dimensional Parisian architecture, scroll camera, directly guided river launch with reversible route and genuine photographed wedding rings.",
+      "status": "complete",
+      "image": "template-18/public/templates/night-in-paris/rings.webp"
     }
   ]
 }

@@ -3,7 +3,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Templates](https://img.shields.io/badge/Templates-17%20of%2025-405843?style=flat-square)
+![Templates](https://img.shields.io/badge/Templates-18%20of%2025-405843?style=flat-square)
 ![Validation](https://github.com/thulanesigasa/Wedding-Invitations/actions/workflows/validate.yml/badge.svg?branch=main)
 
 Wedding Invitations is a collection of 25 individually designed, responsive invitation websites. Each numbered folder contains a fully independent Next.js application with its own composition, typography, colour palette, artwork and project configuration. Couples can choose an invitation design without deploying any other template.
@@ -37,7 +37,10 @@ The collection is evolving toward original cinematic, interactive 3D invitation 
 | `template-13/` | [Country Table](template-13/README.md), complete standalone website |
 | `template-14/` | [Sundown on the Veld](template-14/README.md), complete standalone website |
 | `template-15/` | [Modern Monogram](template-15/README.md), complete standalone website |
-| `template-16/` – `template-25/` | Reserved standalone website directories |
+| `template-16/` | [Spring in Bloom](template-16/README.md), complete standalone website |
+| `template-17/` | [The Wedding Gazette](template-17/README.md), complete standalone website |
+| `template-18/` | [A Night in Paris](template-18/README.md), complete standalone website |
+| `template-19/` – `template-25/` | Reserved standalone website directories |
 | `templates.json` | Portfolio inventory and completion status |
 | `ROADMAP.md` | Distinct design directions for the 25 invitations |
 | `AGENTS.md` | [Design and development quality standards](AGENTS.md) |
@@ -85,6 +88,7 @@ Inside each completed template, use `npm run typecheck`, `npm test`, `npm run bu
 | 15 | [Modern Monogram](template-15/) | Cream and espresso, tactile press and photographic keepsake | Complete |
 | 16 | [Spring in Bloom](template-16/) | Lilac and sage, cinematic conservatory and tactile watering | Complete |
 | 17 | [The Wedding Gazette](template-17/) | Cream, maroon and navy editorial newsroom; curved newspaper turn | Complete |
-| 18–25 | Reserved | Independently designed | Planned |
+| 18 | [A Night in Paris](template-18/) | Rose, charcoal and bone; cinematic riverside, tactile launch route and photographed rings | Complete |
+| 19–25 | Reserved | Independently designed | Planned |
 
 See [the design roadmap](ROADMAP.md) for all design directions and [the design standards](AGENTS.md) for the six reviewed UI/UX reference sources and quality gates. Invitation details are fictional and can be replaced for a real celebration.

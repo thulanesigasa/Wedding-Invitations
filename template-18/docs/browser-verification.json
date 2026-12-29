@@ -1,0 +1,76 @@
+[
+  {
+    "width": 320,
+    "height": 720,
+    "gesture": "touch",
+    "dragged_percent": 97,
+    "keyboard_end_home": true,
+    "reduced_motion": true,
+    "webgl": "ready",
+    "calendar": true,
+    "rsvp_accept_decline": true,
+    "copy": true,
+    "no_overflow": true,
+    "no_storage": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "gesture": "touch",
+    "dragged_percent": 97,
+    "keyboard_end_home": true,
+    "reduced_motion": true,
+    "webgl": "ready",
+    "calendar": true,
+    "rsvp_accept_decline": true,
+    "copy": true,
+    "no_overflow": true,
+    "no_storage": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "height": 900,
+    "gesture": "pointer",
+    "dragged_percent": 100,
+    "keyboard_end_home": true,
+    "reduced_motion": true,
+    "webgl": "ready",
+    "calendar": true,
+    "rsvp_accept_decline": true,
+    "copy": true,
+    "no_overflow": true,
+    "no_storage": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "gesture": "pointer",
+    "dragged_percent": 100,
+    "keyboard_end_home": true,
+    "reduced_motion": true,
+    "webgl": "ready",
+    "calendar": true,
+    "rsvp_accept_decline": true,
+    "copy": true,
+    "no_overflow": true,
+    "no_storage": true,
+    "external": [],
+    "errors": []
+  },
+  {
+    "webgl": "disabled fallback",
+    "keyboard_end_home": true,
+    "invitation_visible": true
+  },
+  {
+    "javascript": "disabled",
+    "guest_details_visible": true,
+    "honest_rsvp_note": true
+  }
+]
