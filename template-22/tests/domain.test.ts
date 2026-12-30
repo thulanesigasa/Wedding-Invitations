@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import{weaveDrag,rowLevel,shuttleX,pattern,ROWS,COLS,camera,clamp,smooth,guestErrors,initialGuest,composeResponse,calendarFile}from '../src/lib/guest.ts';
+test('shuttle drag continuous, bounded and reversible',()=>{assert.equal(weaveDrag(0,300,300),1);assert.equal(weaveDrag(1,-300,300),0);assert.equal(weaveDrag(.5,30,300),.6);assert.equal(weaveDrag(.3,-999,300),0)});
+test('shuttle travels over loom width',()=>{assert.ok(shuttleX(1)>shuttleX(.5));assert.equal(shuttleX(2),shuttleX(1));assert.equal(shuttleX(.5),0)});
+test('32 woven picks develop sequentially and reverse',()=>{for(let i=0;i<ROWS;i++){assert.equal(rowLevel(0,i),0);assert.equal(rowLevel(1,i),1);assert.equal(rowLevel((i+.5)/ROWS,i),.5);if(i)assert.ok(rowLevel(.5,i)<=rowLevel(.5,i-1))}});
+test('original pattern uses three colors and is horizontally symmetric',()=>{const seen=new Set();for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const n=pattern(r,c);assert.ok([0,1,2].includes(n));seen.add(n);if(r>=3&&r<ROWS-3&&c>=2&&c<COLS-2&&r!==7&&r!==24)assert.equal(n,pattern(r,COLS-1-c))}assert.equal(seen.size,3)});
+test('camera travels and easing is bounded',()=>{assert.ok(camera(1).z<camera(0).z);assert.equal(clamp(-1),0);assert.equal(clamp(2),1);assert.equal(smooth(.5),.5);assert.equal(clamp(NaN),0)});
+test('blank and too long names rejected',()=>{assert.ok(guestErrors(initialGuest).name);assert.ok(guestErrors({...initialGuest,name:'A'.repeat(101)}).name);assert.ok(guestErrors(initialGuest).attendance)});
+test('accept seat and diet validation',()=>{const g={...initialGuest,name:'Guest Name',attendance:'yes' as const,seats:3,diet:'a'.repeat(301)};assert.ok(guestErrors(g).seats);assert.ok(guestErrors(g).diet);assert.equal(guestErrors({...g,seats:2,diet:'Vegan'}).seats,'')});
+test('decline excludes seats and notes',()=>{const g={...initialGuest,name:' Guest Name ',attendance:'no' as const,seats:2,diet:'Vegan'};assert.match(composeResponse(g),/Guest Name\nRegretfully declines/);assert.doesNotMatch(composeResponse(g),/Vegan|2 seats/)});
+test('accept yields local response',()=>assert.match(composeResponse({...initialGuest,name:' Guest Name ',attendance:'yes',seats:2,diet:'Vegan'}),/Guest Name\nJoyfully accepts\n2 seats\nDietary notes: Vegan/));
+test('local calendar CRLF and UTC+2',()=>{assert.match(calendarFile(),/DTSTART:20270424T130000Z/);assert.match(calendarFile(),/DTEND:20270424T210000Z/);assert.match(calendarFile(),/END:VCALENDAR\r\n$/)});

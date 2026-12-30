@@ -168,6 +168,14 @@
       "description": "Ice-blue and pine winter glasshouse with original dimensional snow-covered architecture, a directly turned brass wheel lighting eight lanterns, scroll camera approach and genuine ring photography.",
       "status": "complete",
       "image": "template-21/public/winter/rings.webp"
+    },
+    {
+      "id": 22,
+      "title": "Heritage & Home",
+      "path": "template-22/",
+      "description": "Rust, cream and espresso textile atelier; original 3D timber loom, direct shuttle weaving of 1,280 instanced crossings, scroll camera travel and genuine woven-surface wedding ring photography.",
+      "status": "complete",
+      "image": "template-22/public/heritage/rings.webp"
     }
   ]
 }

@@ -1,0 +1,4 @@
+# Assets
+- Kenneth Surillo, “Gold Wedding Rings with Diamond Engagement Ring”, Pexels photo 21928772: https://www.pexels.com/photo/gold-wedding-rings-with-diamond-engagement-ring-21928772/ . The original source page identifies the photographer and free license. Pexels license (https://www.pexels.com/license/) permits website/template use; locally resized and encoded as WebP. No identifiable subjects or assertion these are this couple's real rings.
+- Bricolage Grotesque variable font, SIL Open Font License, included alongside `public/fonts/Bricolage-OFL.txt`; source https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque .
+- The loom, yarn crossings, shuttle, props, studio and architectural geometry are original procedural Three.js artwork. Fallback images are captures of the actual original scene. No recorded music, audio or externally loaded runtime assets.
