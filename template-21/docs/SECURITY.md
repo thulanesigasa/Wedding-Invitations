@@ -1,0 +1,6 @@
+# Security and privacy
+- Standalone static site: no backend, API, analytics, externally hosted runtime assets, authentication, guest data persistence, tracking or transmit action. The RSVP inputs use ephemeral React state only and are reset by reload. Copy is explicit; it prepares text, never reports a submitted RSVP. Declining suppresses retained seats and dietary fields in the response.
+- Inputs are length-limited and validated. React escapes values in review output. The page contains no dynamic HTML injection or remote guest content; no client-side copies to third parties.
+- The production export generates per-HTML hash-based Content Security Policies with self-only scripts, styles, images (and data), fonts and connections, form-action none, object-src none, base-uri none and frame-ancestors none. X-Content-Type-Options nosniff, no-referrer, X-Frame-Options DENY and Permissions-Policy disable camera, microphone, geolocation and payment.
+- The supplied local preview server applies the generated HTTP response headers and rejects non-GET/HEAD; production operators must apply equivalent headers. Next telemetry disabled during local build. Calendar is locally assembled and downloads via a temporary object URL, immediately revoked after click.
+- Illustrative people, venue and itinerary, not a live event reservation or real account.

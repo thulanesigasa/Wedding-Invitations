@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "height": 800,
+      "input": "touch",
+      "controls": "pass",
+      "webgl": "pass",
+      "requests_external": 0,
+      "errors": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "input": "touch",
+      "controls": "pass",
+      "webgl": "pass",
+      "requests_external": 0,
+      "errors": 0
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "input": "pointer",
+      "controls": "pass",
+      "webgl": "pass",
+      "requests_external": 0,
+      "errors": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "input": "pointer",
+      "controls": "pass",
+      "webgl": "pass",
+      "requests_external": 0,
+      "errors": 0
+    },
+    {
+      "mode": "reduced",
+      "pass": true,
+      "errors": 0
+    },
+    {
+      "mode": "nowebgl",
+      "pass": true,
+      "errors": 0
+    },
+    {
+      "mode": "nojs",
+      "pass": true,
+      "errors": 0
+    }
+  ],
+  "frames": 92,
+  "capture": "actual production browser",
+  "physical_device": false
+}

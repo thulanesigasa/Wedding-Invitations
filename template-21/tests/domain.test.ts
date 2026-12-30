@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import{wheelDrag,wheelRotation,lanternLevel,camera,clamp,smooth,guestErrors,initialGuest,composeResponse,calendarFile}from '../src/lib/guest.ts';
+test('wheel changes gradually and reverses',()=>{assert.equal(wheelDrag(0,150,150),1);assert.equal(wheelDrag(1,-150,150),0);assert.equal(wheelDrag(.5,15,150),.6);assert.equal(wheelDrag(.3,-999,150),0)});
+test('wheel angle bounded and continuous',()=>{assert.equal(wheelRotation(0),0);assert.ok(wheelRotation(.5)<wheelRotation(1));assert.equal(wheelRotation(2),wheelRotation(1))});
+test('eight bulbs light in order and are reversible',()=>{for(let i=0;i<8;i++){assert.equal(lanternLevel(0,i),0);assert.equal(lanternLevel(1,i),1);if(i)assert.ok(lanternLevel(.5,i)<=lanternLevel(.5,i-1))}});
+test('camera advances with separate mobile framing',()=>{for(const n of [true,false])assert.ok(camera(1,n).z<camera(0,n).z);assert.notEqual(camera(0,true).z,camera(0,false).z)});
+test('bounded easing',()=>{assert.equal(clamp(-1),0);assert.equal(clamp(2),1);assert.equal(smooth(.5),.5)});
+test('blank and too long names rejected',()=>{assert.ok(guestErrors(initialGuest).name);assert.ok(guestErrors({...initialGuest,name:'A'.repeat(101)}).name);assert.ok(guestErrors(initialGuest).attendance)});
+test('accept seat and diet validation',()=>{const g={...initialGuest,name:'Guest Name',attendance:'yes' as const,seats:3,diet:'a'.repeat(301)};assert.ok(guestErrors(g).seats);assert.ok(guestErrors(g).diet);assert.equal(guestErrors({...g,seats:2,diet:'Vegan'}).seats,'')});
+test('decline excludes seats and notes',()=>{const g={...initialGuest,name:' Guest Name ',attendance:'no' as const,seats:2,diet:'Vegan'};assert.match(composeResponse(g),/Guest Name\nRegretfully declines/);assert.doesNotMatch(composeResponse(g),/Vegan|2 seats/)});
+test('accept yields local response',()=>assert.match(composeResponse({...initialGuest,name:' Guest Name ',attendance:'yes',seats:2,diet:'Vegan'}),/Guest Name\nJoyfully accepts\n2 seats\nDietary notes: Vegan/));
+test('local calendar uses CRLF and UTC+2',()=>{assert.match(calendarFile(),/DTSTART:20270717T133000Z/);assert.match(calendarFile(),/DTEND:20270717T200000Z/);assert.match(calendarFile(),/END:VCALENDAR\r\n$/)});
