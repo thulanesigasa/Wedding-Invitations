@@ -1,0 +1,5 @@
+# Asset provenance
+- Hebert Santos, [A Close-Up Shot of Wedding Rings](https://www.pexels.com/photo/a-close-up-shot-of-wedding-rings-13174712/), Pexels photo 13174712. Source page and free [Pexels license](https://www.pexels.com/license/) verified on 30 December 2026. Exact CDN photograph downloaded at 1400 × 933, resized to 1200 × 800 WebP. Permitted website/template use; part of the editorial invitation design, not distributed as standalone stock. Ring subjects are not represented as belonging to the fictional couple.
+- All archive-room geometry, wood shelves, console, lamp, original abstract sleeve art, visual concentric record grooves, icon and record labels are created for this project. No copied recording, album cover, logo or artist name; no audio assets or audio playback. Visual record grooves do not encode a song or any sound.
+- Bebas Neue and DM Sans local fonts, respective SIL Open Font License texts supplied with them. No runtime external font requests.
+- Static fallback imagery is captured from the original scene for desktop and mobile.

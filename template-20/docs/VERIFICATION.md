@@ -1,0 +1,6 @@
+# Verification
+- Installed the independent locked dependencies with `npm ci`; strict TypeScript, 10 actual Node domain tests, production static export and CSP generator passed. Production `npm audit --omit=dev --audit-level=high` found zero vulnerabilities.
+- Actual Chromium 158 software WebGL, four widths 320/390/768/1440. Mobile used real CDP touch gestures; desktop used real pointer moves. Each reached 100% disc reveal; Home/End and arrow keys checked, reduced-motion, successful local calendar download, details/FAQ, required-field validation, accept/two seats/diet, review-copy, decline suppression. No horizontal overflow, external requests, POST, storage, failed runtime requests, page or console errors. Exact output in [browser-verification.json](browser-verification.json).
+- Forced no-WebGL mode retained the same functional slider and local closed/open images. No-JavaScript mode retained the visible static scene, readable invitation and explicit no-script RSVP notice.
+- Actual browser capture encoded 139 native 1440 × 900 frames at 12 fps, 11.583 s, H.264 video only, fully decoded. SHA-256 `038a13312526b206f14125c23d826abd5bde1bd2a5e2f39eb12e4f68f2a3a50d`. The video is provided separately and does not contain music.
+- No physical-device, live venue or actual guest transmission claimed. The wedding details are illustrative.

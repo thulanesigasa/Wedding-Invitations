@@ -152,6 +152,14 @@
       "description": "Azure, olive-oil yellow and chalk terrace; original dimensional colonnade, ceramic lamella shutters, coastal camera journey and genuine ring photography.",
       "status": "complete",
       "image": "template-19/public/terrace/rings.webp"
+    },
+    {
+      "id": 20,
+      "title": "The Vinyl Invitation",
+      "path": "template-20/",
+      "description": "Warm red, cream and charcoal archive room with original 3D record sleeve, direct sliding disc, scroll-dependent camera travel and genuine ring photography. Entirely silent.",
+      "status": "complete",
+      "image": "template-20/public/vinyl/rings.webp"
     }
   ]
 }
