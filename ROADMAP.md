@@ -24,7 +24,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 18 | A Night in Paris | Rose, charcoal and bone; original dimensional riverside, camera travel, directly guided boat, photographed wedding rings and evening itinerary (complete) |
 | 19 | Mediterranean Terrace | Olive-oil yellow, chalk and azure; original dimensional sea terrace, direct painted lamella shutter gesture, camera travel and photographed rings (complete) |
 | 20 | The Vinyl Invitation | Warm red, cream and charcoal; original dimensional archive, direct sliding record, genuine ring photograph (complete; silent) |
-| 21 | Winter Assembly | Ice blue, pine and white; quiet seasonal photography |
+| 21 | Winter Assembly | Ice blue and pine; dimensional glasshouse, tactile lantern wheel, genuine ring photograph (complete) |
 | 22 | Heritage & Home | Rust, cream and espresso; textile-inspired ornament |
 | 23 | Lakeside Letters | Slate, teal and ivory; conversational letter sequence |
 | 24 | The Grand Reception | Burgundy, cream and gold; luxurious grand-scale editorial |
