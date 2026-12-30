@@ -144,6 +144,14 @@
       "description": "Rose, charcoal and bone riverside invitation; original dimensional Parisian architecture, scroll camera, directly guided river launch with reversible route and genuine photographed wedding rings.",
       "status": "complete",
       "image": "template-18/public/templates/night-in-paris/rings.webp"
+    },
+    {
+      "id": 19,
+      "title": "Mediterranean Terrace",
+      "path": "template-19/",
+      "description": "Azure, olive-oil yellow and chalk terrace; original dimensional colonnade, ceramic lamella shutters, coastal camera journey and genuine ring photography.",
+      "status": "complete",
+      "image": "template-19/public/terrace/rings.webp"
     }
   ]
 }

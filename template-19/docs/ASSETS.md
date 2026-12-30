@@ -1,0 +1,5 @@
+# Asset provenance
+- Marcio Norris, [Gold Wedding Bands on Sand](https://www.pexels.com/photo/gold-wedding-bands-on-sand-3488259/), Pexels photo 3488259. Exact contributor and free license verified on December 30, 2026. [Pexels License](https://www.pexels.com/license/) permits website and template use. Downloaded exact CDN image as 1600 × 1067, resized and optimized to 1200 × 800 WebP. Used as the photographic keepsake within the designed invitation, not redistributed as standalone stock. Photographed rings do not belong to the fictional couple.
+- The terrace, arch mouldings, ceramic motif, pivot shutters, olive-tree foliage, urns, lemon table, islands, water shader and static scene captures are original geometry/art. No external model, texture or photography used for the fictional venue.
+- Fraunces and Jost bundled open-licensed local TrueType fonts; their respective SIL Open Font License texts are supplied next to the fonts. No external font requests.
+- No audio, copied reference footage, remote imagery at runtime or generated substitute claiming to be photography.

@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {initialGuest,guestErrors,composeResponse,calendarFile,shutterAngle,shutterDrag,terraceCamera,ease} from '../src/lib/guest.ts';
+test('shutters open continuously and reversibly within pivot limits',()=>{for(let i=0;i<12;i++){assert.ok(shutterAngle(.5,i)>shutterAngle(0,i));assert.ok(shutterAngle(1,i)>shutterAngle(.5,i));assert.equal(shutterAngle(-.5,i),shutterAngle(0,i));assert.equal(shutterAngle(1.5,i),shutterAngle(1,i))}});
+test('direct drag clamps and reverses',()=>{assert.equal(shutterDrag(0,-190),1);assert.equal(shutterDrag(1,190),0);assert.equal(shutterDrag(.5,-19),.6)});
+test('easing midpoint and bounds',()=>{assert.equal(ease(.5),.5);assert.equal(ease(-2),0);assert.equal(ease(2),1)});
+test('camera approaches sea and moves laterally',()=>{for(const narrow of [true,false]){const a=terraceCamera(0,narrow),b=terraceCamera(1,narrow);assert.ok(b.z<a.z);assert.ok(b.x>a.x);assert.ok(b.lookZ<a.lookZ)}});
+test('camera camera framing adapts to narrow viewport',()=>assert.notDeepEqual(terraceCamera(0,true),terraceCamera(0,false)));
+test('blank response requires full name and attendance',()=>{assert.ok(guestErrors(initialGuest).name);assert.ok(guestErrors(initialGuest).attendance)});
+test('accept limits seats and diet length',()=>{const g={...initialGuest,name:'Guest Name',attendance:'yes' as const,seats:3,diet:'a'.repeat(301)};assert.ok(guestErrors(g).seats);assert.ok(guestErrors(g).diet);assert.equal(guestErrors({...g,seats:2,diet:'Tea'}).seats,'')});
+test('decline suppresses retained seats and diet',()=>{const output=composeResponse({...initialGuest,name:' Guest Name ',attendance:'no',seats:2,diet:'Vegan'});assert.match(output,/Guest Name\nRegretfully declines/);assert.doesNotMatch(output,/Vegan|2 seats/)});
+test('accept composes exact local response',()=>assert.match(composeResponse({...initialGuest,name:' Guest Name ',attendance:'yes',seats:2,diet:'Vegan'}),/Guest Name\nJoyfully accepts\n2 seats\nDietary notes: Vegan/));
+test('calendar preserves Italy daylight time offset and CRLF',()=>{const c=calendarFile();assert.match(c,/DTSTART:20270918T143000Z/);assert.match(c,/DTEND:20270918T213000Z/);assert.match(c,/END:VCALENDAR\r\n$/)});
