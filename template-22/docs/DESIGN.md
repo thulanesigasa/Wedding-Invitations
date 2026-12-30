@@ -1,0 +1,6 @@
+# Heritage & Home
+A warmly lit textile atelier, grounded in handcraft and a family courtyard. Rust, cream and espresso frame a freestanding wooden loom with 40 warp threads and 32 rows of individually colored dimensional crossings. An off-centre editorial column faces the workshop rather than repeating a centered poster or card carousel. A bundled variable typeface gives it an independent typographic identity.
+
+Pull across the loom to move the wooden shuttle and reveal the fabric row by row. The diamond motif uses 1,280 instanced yarn segments in three colors, with alternating depth. Position reverses without accumulating state; an accessible slider supports pointer/touch and keyboard arrows, Home/End, Space/Enter. Scroll within the sticky workshop to approach the textile; reduced motion holds the camera still and updates cloth immediately. Rendering pauses while offscreen and redraws on change, with DPR capped and resources disposed. Static actual original scene stills support no-WebGL/no-JS, with before/after fallback states.
+
+The authentic ring photo is a woven-surface close-up in an oversized keepsake composition, without claiming real couple identity. Invitation information, schedule, FAQ, calendar and copy-only RSVP remain accessible independently of the gesture. No external runtime assets or networked guest information.

@@ -25,7 +25,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 19 | Mediterranean Terrace | Olive-oil yellow, chalk and azure; original dimensional sea terrace, direct painted lamella shutter gesture, camera travel and photographed rings (complete) |
 | 20 | The Vinyl Invitation | Warm red, cream and charcoal; original dimensional archive, direct sliding record, genuine ring photograph (complete; silent) |
 | 21 | Winter Assembly | Ice blue and pine; dimensional glasshouse, tactile lantern wheel, genuine ring photograph (complete) |
-| 22 | Heritage & Home | Rust, cream and espresso; textile-inspired ornament |
+| 22 | Heritage & Home | Rust, cream and espresso original dimensional textile atelier, direct wooden shuttle weaving, photographed rings (complete) |
 | 23 | Lakeside Letters | Slate, teal and ivory; conversational letter sequence |
 | 24 | The Grand Reception | Burgundy, cream and gold; luxurious grand-scale editorial |
 | 25 | A Celebration of Colour | Butter yellow, ink and ocean blue; playful modern composition |
