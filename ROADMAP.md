@@ -27,7 +27,7 @@ Every template has its own composition, palette, type choices and visual languag
 | 21 | Winter Assembly | Ice blue and pine; dimensional glasshouse, tactile lantern wheel, genuine ring photograph (complete) |
 | 22 | Heritage & Home | Rust, cream and espresso original dimensional textile atelier, direct wooden shuttle weaving, photographed rings (complete) |
 | 23 | Lakeside Letters | Pine, ivory and brass original dimensional jetty, direct hinged letter lift, real photographed rings (complete) |
-| 24 | The Grand Reception | Burgundy, cream and gold; luxurious grand-scale editorial |
+| 24 | The Grand Reception | Burgundy, cream and gold; grand dimensional ballroom, direct ceremonial runner, scroll approach and real photographed rings (complete) |
 | 25 | A Celebration of Colour | Butter yellow, ink and ocean blue; playful modern composition |
 
 Build one unfinished template at a time. Update the catalog, README, and this roadmap as necessary after each verified delivery. Never duplicate a layout simply by swapping colours. Use locally hosted assets and system/type choices intentionally.

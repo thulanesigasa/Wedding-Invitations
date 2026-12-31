@@ -3,7 +3,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Templates](https://img.shields.io/badge/Templates-23%20of%2025-405843?style=flat-square)
+![Templates](https://img.shields.io/badge/Templates-24%20of%2025-405843?style=flat-square)
 ![Validation](https://github.com/thulanesigasa/Wedding-Invitations/actions/workflows/validate.yml/badge.svg?branch=main)
 
 Wedding Invitations is a collection of 25 individually designed, responsive invitation websites. Each numbered folder contains a fully independent Next.js application with its own composition, typography, colour palette, artwork and project configuration. Couples can choose an invitation design without deploying any other template.
@@ -45,7 +45,8 @@ The collection is evolving toward original cinematic, interactive 3D invitation 
 | `template-21/` | [Winter Assembly](template-21/README.md), complete standalone website |
 | `template-22/` | [Heritage & Home](template-22/README.md), complete standalone website |
 | `template-23/` | [Lakeside Letters](template-23/README.md), complete standalone website |
-| `template-24/` – `template-25/` | Reserved standalone website directories |
+| `template-24/` | [The Grand Reception](template-24/README.md), complete standalone website |
+| `template-25/` | Reserved standalone website directory |
 | `templates.json` | Portfolio inventory and completion status |
 | `ROADMAP.md` | Distinct design directions for the 25 invitations |
 | `AGENTS.md` | [Design and development quality standards](AGENTS.md) |
@@ -99,6 +100,7 @@ Inside each completed template, use `npm run typecheck`, `npm test`, `npm run bu
 | 21 | [Winter Assembly](template-21/) | Ice blue and pine; dimensional glasshouse and lantern wheel | Complete |
 | 22 | [Heritage & Home](template-22/) | Rust and cream atelier, direct loom weaving and real photographed rings | Complete |
 | 23 | [Lakeside Letters](template-23/) | Pine and ivory lakeside, hinged letter chest and photographed rings | Complete |
-| 24–25 | Reserved | Independently designed | Planned |
+| 24 | [The Grand Reception](template-24/) | Burgundy, cream and gold ballroom, direct ceremonial runner and photographed rings | Complete |
+| 25 | Reserved | Independently designed | Planned |
 
 See [the design roadmap](ROADMAP.md) for all design directions and [the design standards](AGENTS.md) for the six reviewed UI/UX reference sources and quality gates. Invitation details are fictional and can be replaced for a real celebration.
