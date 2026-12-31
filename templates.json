@@ -176,6 +176,14 @@
       "description": "Rust, cream and espresso textile atelier; original 3D timber loom, direct shuttle weaving of 1,280 instanced crossings, scroll camera travel and genuine woven-surface wedding ring photography.",
       "status": "complete",
       "image": "template-22/public/heritage/rings.webp"
+    },
+    {
+      "id": 23,
+      "title": "Lakeside Letters",
+      "path": "template-23/",
+      "description": "Pine, ivory and brass lakeside invitation, original dimensional cedar jetty and lacquer letter chest, direct reversible letter lift and scroll camera with authentic photographed rings.",
+      "status": "complete",
+      "image": "template-23/public/lakeside/rings.webp"
     }
   ]
 }

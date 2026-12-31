@@ -1,0 +1,2 @@
+# Security and privacy
+Static Next.js export, no backend, credentials, analytics, guest storage, real RSVP transmission or external runtime assets. The RSVP prepares a response in memory; copy is explicit. The calendar download contains only fictional event details. Generated per-page CSP hashes local inline script/style, restricts network to same origin, blocks form submission and framing; preview server applies security headers. No runtime HTML evaluation. Native form text is React-escaped.
