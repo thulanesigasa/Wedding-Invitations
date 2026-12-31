@@ -184,6 +184,14 @@
       "description": "Pine, ivory and brass lakeside invitation, original dimensional cedar jetty and lacquer letter chest, direct reversible letter lift and scroll camera with authentic photographed rings.",
       "status": "complete",
       "image": "template-23/public/lakeside/rings.webp"
+    },
+    {
+      "id": 24,
+      "title": "The Grand Reception",
+      "path": "template-24/",
+      "description": "Burgundy, cream and gold full-scale reception hall, directly unrolled ceremonial runner, cinematic scroll travel and authentic photographed rings.",
+      "status": "complete",
+      "image": "template-24/public/reception/rings.webp"
     }
   ]
 }
