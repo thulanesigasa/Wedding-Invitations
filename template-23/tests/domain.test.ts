@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {letterDrag,letterMotion,ease,lakeCamera,guestErrors,composeResponse,calendarFile,initialGuest} from '../src/lib/guest.ts';
+test('drag bounds and reversal',()=>{assert.equal(letterDrag(0,180),1);assert.equal(letterDrag(1,-180),0);assert.equal(letterDrag(.5,1000),1)});
+test('lid and letter motion',()=>{assert.ok(letterMotion(1).lid<0);assert.ok(letterMotion(1).height>letterMotion(.5).height);assert.deepEqual(letterMotion(-2),letterMotion(0));assert.deepEqual(letterMotion(4),letterMotion(1))});
+test('smooth easing',()=>{assert.equal(ease(.5),.5);assert.equal(ease(-1),0);assert.equal(ease(2),1)});
+test('camera movement bounded',()=>{assert.ok(lakeCamera(1,false).z<lakeCamera(0,false).z);assert.ok(lakeCamera(0,true).z>lakeCamera(0,false).z);assert.deepEqual(lakeCamera(2,false),lakeCamera(1,false))});
+test('initial errors',()=>{assert.ok(guestErrors(initialGuest).name);assert.ok(guestErrors(initialGuest).attendance)});
+test('valid accepting guest',()=>assert.ok(Object.values(guestErrors({name:'Jamie Guest',attendance:'yes',seats:2,diet:'Vegetarian'})).every(x=>!x)));
+test('seats bounded',()=>assert.ok(guestErrors({name:'Jamie Guest',attendance:'yes',seats:3,diet:''}).seats));
+test('diet bounded',()=>assert.ok(guestErrors({name:'Jamie Guest',attendance:'yes',seats:1,diet:'x'.repeat(301)}).diet));
+test('reply formatting and decline suppression',()=>{const g={name:' Jamie Guest ',attendance:'yes' as const,seats:2,diet:'Vegetarian'};assert.match(composeResponse(g),/Jamie Guest\nJoyfully accepts\n2 seats\nDietary notes: Vegetarian/);assert.doesNotMatch(composeResponse({...g,attendance:'no'}),/seats|Dietary/)});
+test('calendar UTC CRLF',()=>{const c=calendarFile();assert.ok(c.includes('DTSTART:20270925T143000Z\r\nDTEND:20270925T210000Z'));assert.ok(c.endsWith('END:VCALENDAR\r\n'))});

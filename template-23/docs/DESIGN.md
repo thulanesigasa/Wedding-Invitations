@@ -1,0 +1,2 @@
+# Design
+A quiet editorial invitation surrounded by a continuous lake and jetty. The user's action is physically situated on the letter chest; the lid hinges first, then a vellum page raises as the user drags. Position is reversible and keyboard-controlled; reduced-motion rendering changes immediately. The wide composition places the editorial paper at left and chest at right, the phone composition uses scene first, info next. Real licensed ring photography appears in the story foreground; UI remains readable independently of the scene.
