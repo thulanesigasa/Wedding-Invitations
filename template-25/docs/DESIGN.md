@@ -1,0 +1,5 @@
+# A Celebration of Colour
+
+A sunlit, dimensional colour courtyard, with butter-yellow paper typography on one side and ocean-blue architecture on the other. The brass ceremonial flower is a real twelve-part original 3D object, rather than a button over an illustration. Drag horizontally across it to unfold or close its coloured metal petals. Alternating richly coloured panel surfaces and gold detail form a radially spaced flower; its corresponding inlaid platform pattern also opens. The stage is sticky on desktop while the story moves alongside and camera travels in and sideways. The phone layout stacks an editorial invitation above a full-width interactive courtyard. Reduced motion fixes the camera and directly reflects slider state. Captured opening and folded scene images provide the non-WebGL/no-JavaScript paths. Real orange chrysanthemum and rings photography complements the original scene in the story.
+
+All event details and names are fictional. No invitation data is transmitted or stored. Guest response is explicitly prepared and copied.

@@ -91,7 +91,7 @@
     },
     {
       "id": 12,
-      "title": "Art Deco Soir\u00e9e",
+      "title": "Art Deco Soirée",
       "path": "template-12/",
       "description": "Black and brass geometric Art Deco foyer, physically hinged entry doors, chandelier-lit ballroom camera journey and an authentic wedding-ring photograph.",
       "status": "complete",
@@ -192,6 +192,14 @@
       "description": "Burgundy, cream and gold full-scale reception hall, directly unrolled ceremonial runner, cinematic scroll travel and authentic photographed rings.",
       "status": "complete",
       "image": "template-24/public/reception/rings.webp"
+    },
+    {
+      "id": 25,
+      "title": "A Celebration of Colour",
+      "path": "template-25/",
+      "description": "Butter yellow, ink and ocean blue; original 3D courtyard, articulated twelve-petal colour flower, direct reversible opening gesture, cinematic scroll travel and authentic ring photography.",
+      "status": "complete",
+      "image": "template-25/public/colour/rings.webp"
     }
   ]
 }
